@@ -1031,3 +1031,31 @@
     text-align: center;
   }
 }
+/* ACHIEVEMENT AWARD PHOTOGRAPHS */
+.achievement-image {
+  width: 100%;
+  height: 280px;
+  margin-bottom: 25px;
+  overflow: hidden;
+  background-color: #0A1428;
+}
+
+.achievement-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.achievement-presenter {
+  color: #1E90FF;
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 18px;
+}
+
+@media (max-width: 768px) {
+  .achievement-image {
+    height: 240px;
+  }
+}
