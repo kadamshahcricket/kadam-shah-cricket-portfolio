@@ -1,0 +1,1033 @@
+/* Main App */
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Portfolio */
+.portfolio {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #0A1428;
+  color: #ffffff;
+}
+
+/* Hero Section */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 80px 10%;
+}
+
+/* Hero Content */
+.hero-content {
+  max-width: 850px;
+}
+
+/* Small Heading */
+.hero-label {
+  color: #1E90FF;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  margin-bottom: 25px;
+}
+
+/* Main Name */
+.hero h1 {
+  font-size: clamp(55px, 9vw, 110px);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 25px;
+  letter-spacing: -3px;
+}
+
+.hero h1 span {
+  color: #C1121F;
+}
+
+/* Cricket Role */
+.hero h2 {
+  font-size: 25px;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+/* Description */
+.hero-description {
+  font-size: 19px;
+  color: #b8c2d1;
+  max-width: 650px;
+  margin-bottom: 35px;
+}
+
+/* Buttons */
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.hero-buttons button {
+  padding: 15px 28px;
+  font-size: 15px;
+  font-weight: 700;
+  border: 2px solid #C1121F;
+  background-color: #C1121F;
+  color: #ffffff;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.hero-buttons button:hover {
+  background-color: transparent;
+  color: #ffffff;
+}
+
+.hero-buttons button:last-child {
+  background-color: transparent;
+  border-color: #ffffff;
+}
+
+.hero-buttons button:last-child:hover {
+  background-color: #ffffff;
+  color: #0A1428;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .hero {
+    padding: 60px 7%;
+  }
+
+  .hero h2 {
+    font-size: 20px;
+  }
+
+  .hero-description {
+    font-size: 16px;
+  }
+
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+  .hero-buttons button {
+    width: 100%;
+  }
+}
+/* =========================
+   NAVIGATION BAR
+========================= */
+
+.navbar {
+  width: 100%;
+  background-color: #0A1428;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 22px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+/* Logo */
+
+.navbar-logo {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.navbar-logo span {
+  color: #C1121F;
+}
+
+/* Navigation Links */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-links a {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #1E90FF;
+}
+/* =========================
+   RESPONSIVE NAVIGATION
+========================= */
+
+/* Hide hamburger on desktop */
+.menu-toggle {
+  display: none;
+}
+
+/* Tablet and Mobile */
+@media (max-width: 900px) {
+
+  .navbar-container {
+    position: relative;
+  }
+
+  /* Show hamburger */
+  .menu-toggle {
+    display: block;
+    background: transparent;
+    border: 1px solid #1E90FF;
+    color: #ffffff;
+    font-size: 25px;
+    padding: 5px 12px;
+    cursor: pointer;
+  }
+
+  /* Hide navigation by default */
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: #0A1428;
+    padding: 25px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+    border-top: 1px solid #26354d;
+  }
+
+  /* Show navigation when opened */
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-links a {
+    font-size: 16px;
+    width: 100%;
+  }
+}
+/* =========================
+   FOOTER SECTION
+========================= */
+
+.footer {
+  background-color: #07101f;
+  color: #ffffff;
+  padding: 65px 10% 25px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 60px;
+  padding-bottom: 45px;
+}
+
+/* Footer Brand */
+
+.footer-logo {
+  display: inline-block;
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  margin-bottom: 18px;
+}
+
+.footer-logo span {
+  color: #C1121F;
+}
+
+.footer-brand p {
+  max-width: 400px;
+  color: #b8c2d1;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* Footer Navigation */
+
+.footer-navigation {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.footer-navigation h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.footer-navigation a {
+  color: #b8c2d1;
+  font-size: 14px;
+  transition: color 0.3s ease;
+}
+
+.footer-navigation a:hover {
+  color: #1E90FF;
+}
+
+/* Copyright */
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footer-bottom p {
+  color: #8995a7;
+  font-size: 13px;
+}
+
+/* Mobile Footer */
+
+@media (max-width: 768px) {
+  .footer {
+    padding: 50px 7% 25px;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+/* =========================
+   ABOUT SECTION
+========================= */
+
+.about-section {
+  background-color: #0d1b32;
+  color: #ffffff;
+  padding: 100px 10%;
+}
+
+.about-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Section Heading */
+
+.about-heading {
+  margin-bottom: 55px;
+}
+
+.section-label {
+  color: #1E90FF;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  margin-bottom: 15px;
+}
+
+.about-heading h2 {
+  font-size: clamp(36px, 5vw, 58px);
+  font-weight: 800;
+}
+
+.about-heading h2 span {
+  color: #C1121F;
+}
+
+/* Main Content */
+
+.about-content {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 70px;
+  align-items: start;
+}
+
+.about-text h3 {
+  font-size: 25px;
+  margin-bottom: 25px;
+}
+
+.about-text p {
+  color: #b8c2d1;
+  font-size: 16px;
+  line-height: 1.9;
+  margin-bottom: 20px;
+}
+
+/* Cricket Highlights */
+
+.about-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.highlight-item {
+  background-color: #142640;
+  border-left: 4px solid #C1121F;
+  padding: 25px;
+}
+
+.highlight-item h3 {
+  color: #1E90FF;
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.highlight-item p {
+  color: #b8c2d1;
+  font-size: 14px;
+}
+
+/* Responsive Layout */
+
+@media (max-width: 768px) {
+  .about-section {
+    padding: 70px 7%;
+  }
+
+  .about-content {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .about-heading {
+    margin-bottom: 35px;
+  }
+
+  .about-text h3 {
+    font-size: 21px;
+  }
+}
+/* PLAYING CAREER SECTION */
+.playing-career-section {
+  background-color: #0A1428;
+  color: #ffffff;
+  padding: 100px 10%;
+}
+
+.career-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.career-heading {
+  max-width: 750px;
+  margin-bottom: 60px;
+}
+
+.career-heading h2 {
+  font-size: clamp(36px, 5vw, 58px);
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.career-heading h2 span {
+  color: #C1121F;
+}
+
+.career-heading > p:last-child {
+  color: #b8c2d1;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.career-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  max-width: 900px;
+}
+
+.career-item {
+  display: grid;
+  grid-template-columns: 55px 1fr;
+  gap: 25px;
+  align-items: start;
+}
+
+.career-marker {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #C1121F;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  border-radius: 50%;
+}
+
+.career-card {
+  background-color: #142640;
+  padding: 28px 32px;
+  border-left: 3px solid #1E90FF;
+}
+
+.career-period {
+  display: inline-block;
+  color: #1E90FF;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.career-card h3 {
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.career-card p {
+  color: #b8c2d1;
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 18px;
+}
+
+.career-category {
+  display: inline-block;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 6px 10px;
+}
+
+@media (max-width: 768px) {
+  .playing-career-section {
+    padding: 70px 7%;
+  }
+
+  .career-heading {
+    margin-bottom: 40px;
+  }
+
+  .career-item {
+    grid-template-columns: 38px 1fr;
+    gap: 14px;
+  }
+
+  .career-marker {
+    width: 36px;
+    height: 36px;
+    font-size: 11px;
+  }
+
+  .career-card {
+    padding: 22px 18px;
+  }
+
+  .career-card h3 {
+    font-size: 19px;
+  }
+}
+/* ACHIEVEMENTS SECTION */
+.achievements-section {
+  background-color: #0d1b32;
+  color: #ffffff;
+  padding: 100px 10%;
+}
+
+.achievements-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.achievements-heading {
+  max-width: 750px;
+  margin-bottom: 55px;
+}
+
+.achievements-heading h2 {
+  font-size: clamp(36px, 5vw, 58px);
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.achievements-heading h2 span {
+  color: #C1121F;
+}
+
+.achievements-heading > p:last-child {
+  color: #b8c2d1;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.achievement-card {
+  background-color: #142640;
+  padding: 35px;
+  border-top: 4px solid #C1121F;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.achievement-card:hover {
+  transform: translateY(-5px);
+  border-color: #1E90FF;
+}
+
+.achievement-year {
+  display: inline-block;
+  color: #1E90FF;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.achievement-card h3 {
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.achievement-organization {
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.achievement-description {
+  color: #b8c2d1;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+@media (max-width: 768px) {
+  .achievements-section {
+    padding: 70px 7%;
+  }
+
+  .achievements-heading {
+    margin-bottom: 35px;
+  }
+
+  .achievements-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .achievement-card {
+    padding: 25px;
+  }
+
+  .achievement-card h3 {
+    font-size: 22px;
+  }
+}
+/* COACHING SECTION */
+.coaching-section {
+  background-color: #0A1428;
+  color: #ffffff;
+  padding: 100px 10%;
+}
+
+.coaching-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.coaching-heading {
+  max-width: 750px;
+  margin-bottom: 55px;
+}
+
+.coaching-heading h2 {
+  font-size: clamp(36px, 5vw, 58px);
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.coaching-heading h2 span {
+  color: #C1121F;
+}
+
+.coaching-heading > p:last-child {
+  color: #b8c2d1;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.coaching-intro {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 30px;
+  align-items: stretch;
+}
+
+.coaching-main-card {
+  background-color: #142640;
+  padding: 40px;
+  border-bottom: 4px solid #C1121F;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.coaching-year {
+  color: #1E90FF;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.coaching-main-card h3 {
+  font-size: 30px;
+  margin-bottom: 20px;
+}
+
+.coaching-main-card p {
+  color: #b8c2d1;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.coaching-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.coaching-highlight-card {
+  background-color: #142640;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 45px 1fr;
+  gap: 18px;
+  align-items: start;
+  border-left: 3px solid #1E90FF;
+}
+
+.coaching-highlight-card > span {
+  color: #C1121F;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.coaching-highlight-card h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.coaching-highlight-card p {
+  color: #b8c2d1;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+@media (max-width: 768px) {
+  .coaching-section {
+    padding: 70px 7%;
+  }
+
+  .coaching-heading {
+    margin-bottom: 35px;
+  }
+
+  .coaching-intro {
+    grid-template-columns: 1fr;
+  }
+
+  .coaching-main-card {
+    padding: 30px;
+  }
+
+  .coaching-main-card h3 {
+    font-size: 25px;
+  }
+}
+/* CRICKET INDUSTRY SECTION */
+.cricket-industry-section {
+  background-color: #0d1b32;
+  color: #ffffff;
+  padding: 100px 10%;
+}
+
+.industry-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.industry-heading {
+  max-width: 800px;
+  margin-bottom: 55px;
+}
+
+.industry-heading h2 {
+  font-size: clamp(36px, 5vw, 58px);
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.industry-heading h2 span {
+  color: #C1121F;
+}
+
+.industry-heading > p:last-child {
+  color: #b8c2d1;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.industry-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.industry-card {
+  background-color: #142640;
+  padding: 32px;
+  border-top: 4px solid #1E90FF;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.industry-card:hover {
+  transform: translateY(-5px);
+  border-color: #C1121F;
+}
+
+.industry-number {
+  display: inline-block;
+  color: #C1121F;
+  font-size: 28px;
+  font-weight: 900;
+  margin-bottom: 25px;
+}
+
+.industry-card h3 {
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.industry-card h4 {
+  color: #1E90FF;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.industry-card p {
+  color: #b8c2d1;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+@media (max-width: 900px) {
+  .industry-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .cricket-industry-section {
+    padding: 70px 7%;
+  }
+
+  .industry-heading {
+    margin-bottom: 35px;
+  }
+
+  .industry-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .industry-card {
+    padding: 26px;
+  }
+}
+/* CONTACT SECTION */
+.contact-section {
+  background-color: #0A1428;
+  color: #ffffff;
+  padding: 100px 10%;
+}
+
+.contact-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.contact-heading {
+  max-width: 750px;
+  margin-bottom: 55px;
+}
+
+.contact-heading h2 {
+  font-size: clamp(36px, 5vw, 58px);
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.contact-heading h2 span {
+  color: #C1121F;
+}
+
+.contact-heading > p:last-child {
+  color: #b8c2d1;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.contact-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.contact-message,
+.contact-opportunities {
+  background-color: #142640;
+  padding: 35px;
+}
+
+.contact-message {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-left: 4px solid #C1121F;
+}
+
+.contact-message h3 {
+  font-size: 28px;
+  line-height: 1.4;
+  margin-bottom: 20px;
+}
+
+.contact-message p {
+  color: #b8c2d1;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.contact-opportunities h3 {
+  font-size: 20px;
+  margin-bottom: 25px;
+}
+
+.contact-opportunity {
+  display: grid;
+  grid-template-columns: 35px 1fr;
+  gap: 15px;
+  align-items: start;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.contact-opportunity:last-child {
+  border-bottom: none;
+}
+
+.contact-opportunity span {
+  color: #1E90FF;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.contact-opportunity p {
+  color: #b8c2d1;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+@media (max-width: 768px) {
+  .contact-section {
+    padding: 70px 7%;
+  }
+
+  .contact-heading {
+    margin-bottom: 35px;
+  }
+
+  .contact-content {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-message,
+  .contact-opportunities {
+    padding: 25px;
+  }
+
+  .contact-message h3 {
+    font-size: 23px;
+  }
+}
+/* HERO LINKS AS BUTTONS */
+.hero-buttons a {
+  display: inline-block;
+  padding: 15px 28px;
+  font-size: 15px;
+  font-weight: 700;
+  border: 2px solid #C1121F;
+  background-color: #C1121F;
+  color: #ffffff;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.hero-buttons a:hover {
+  background-color: transparent;
+  color: #ffffff;
+}
+
+.hero-buttons a:last-child {
+  background-color: transparent;
+  border-color: #ffffff;
+}
+
+.hero-buttons a:last-child:hover {
+  background-color: #ffffff;
+  color: #0A1428;
+}
+
+@media (max-width: 768px) {
+  .hero-buttons a {
+    width: 100%;
+    text-align: center;
+  }
+}
