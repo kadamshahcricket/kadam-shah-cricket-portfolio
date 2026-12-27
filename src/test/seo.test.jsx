@@ -4,8 +4,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { describe, expect, it } from 'vitest';
 import App from '../App.jsx';
-
-const siteUrl = 'https://kadam-shah-cricket-portfolio.vercel.app';
+import { SITE_URL } from '../config/site';
 
 const routes = [
   ['/', 'Kadam Shah', 'Kadam Shah | Cricketer, Coach in Development & Cricket Entrepreneur'],
@@ -29,8 +28,8 @@ describe('search metadata and page semantics', () => {
     expect(await screen.findByRole('heading', { name: heading, exact: true, level: 1 })).toBeTruthy();
     await waitFor(() => expect(document.title).toBe(title));
     expect(document.querySelector('meta[name="description"]')?.content.length).toBeGreaterThan(40);
-    expect(document.querySelector('link[rel="canonical"]')?.href).toBe(`${siteUrl}${path}`);
-    expect(document.querySelector('meta[property="og:url"]')?.content).toBe(`${siteUrl}${path}`);
+    expect(document.querySelector('link[rel="canonical"]')?.href).toBe(`${SITE_URL}${path}`);
+    expect(document.querySelector('meta[property="og:url"]')?.content).toBe(`${SITE_URL}${path}`);
   });
 
   it('marks unknown routes as noindex and removes the homepage canonical', async () => {
@@ -58,8 +57,8 @@ describe('search metadata and page semantics', () => {
     const person = entities.find((entity) => entity['@type'] === 'Person');
     expect(person.name).toBe('Kadam Shah');
     expect(person.sameAs).toEqual(['https://www.linkedin.com/in/kadamshahh/']);
-    expect(person.url).toBe(`${siteUrl}/about`);
-    expect(html).toContain(`${siteUrl}/images/kadam-shah-about-share.jpg`);
+    expect(person.url).toBe(`${SITE_URL}/about`);
+    expect(html).toContain(`${SITE_URL}/images/kadam-shah-about-share.jpg`);
     expect(html).toContain('<meta property="og:image:type" content="image/jpeg" />');
   });
 });

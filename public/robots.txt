@@ -1,1 +1,1 @@
-Sitemap: https://kadam-shah-cricket-portfolio.vercel.app/sitemap.xml
+Sitemap: https://kadamshah.vercel.app/sitemap.xml

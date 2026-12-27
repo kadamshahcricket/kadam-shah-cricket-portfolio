@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { SITE_URL } from '../src/config/site.js';
 
 const pages = [
   ['/', 'Kadam Shah', 'Kadam Shah | Cricketer, Coach in Development & Cricket Entrepreneur'],
@@ -20,7 +21,7 @@ test.describe('portfolio routes', () => {
       await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /.+/);
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
         'href',
-        `https://kadam-shah-cricket-portfolio.vercel.app${path}`,
+        `${SITE_URL}${path}`,
       );
       if (path === '/about') {
         const portrait = page.getByRole('img', { name: 'Portrait of Kadam Shah' });
@@ -78,14 +79,14 @@ test('robots.txt and sitemap expose the approved public routes', async ({ reques
   expect(robotsResponse.ok()).toBe(true);
   const robotsText = await robotsResponse.text();
   expect(robotsText).not.toContain('Disallow:');
-  expect(robotsText).toContain('Sitemap: https://kadam-shah-cricket-portfolio.vercel.app/sitemap.xml');
+  expect(robotsText).toContain(`Sitemap: ${SITE_URL}/sitemap.xml`);
 
   const sitemapResponse = await request.get('/sitemap.xml');
   expect(sitemapResponse.ok()).toBe(true);
   const sitemapText = await sitemapResponse.text();
   expect((sitemapText.match(/<url>/g) ?? [])).toHaveLength(8);
   for (const [path] of pages) {
-    expect(sitemapText).toContain(`https://kadam-shah-cricket-portfolio.vercel.app${path}`);
+    expect(sitemapText).toContain(`${SITE_URL}${path}`);
   }
 
   const sharingImage = await request.get('/images/kadam-shah-about-share.jpg');

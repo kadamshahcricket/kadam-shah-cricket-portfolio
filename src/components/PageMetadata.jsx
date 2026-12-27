@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router';
-
-const siteUrl = 'https://kadam-shah-cricket-portfolio.vercel.app';
+import { SITE_URL } from '../config/site';
 
 const pageMetadata = {
   '/': {
@@ -89,7 +88,7 @@ function PageMetadata() {
       canonical.rel = 'canonical';
       document.head.append(canonical);
     }
-    canonical.href = `${siteUrl}${pagePath}`;
+    canonical.href = `${SITE_URL}${pagePath}`;
     setMeta('meta[property="og:url"]', 'property', 'og:url', canonical.href);
 
     document.head.querySelector('meta[name="robots"]')?.remove();
