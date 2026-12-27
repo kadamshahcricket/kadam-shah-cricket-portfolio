@@ -1,7 +1,30 @@
+import { NavLink, useInRouterContext } from 'react-router';
+
 const currentYear = new Date().getFullYear();
 
-function Footer() {
+function RouteLink({ to, fallbackHref, className, children }) {
+  const insideRouter = useInRouterContext();
 
+  if (!insideRouter) {
+    return (
+      <a href={fallbackHref} className={className}>
+        {children}
+      </a>
+    );
+  }
+
+  return (
+    <NavLink
+      to={to}
+      end
+      className={({ isActive }) => [className, isActive && 'active'].filter(Boolean).join(' ')}
+    >
+      {children}
+    </NavLink>
+  );
+}
+
+function Footer() {
   return (
     <footer className="footer">
 
@@ -9,9 +32,9 @@ function Footer() {
 
         {/* Brand Identity */}
         <div className="footer-brand">
-          <a href="#home" className="footer-logo">
+          <RouteLink to="/" fallbackHref="#home" className="footer-logo">
             KADAM<span>SHAH</span>
-          </a>
+          </RouteLink>
 
           <p>
             A journey through cricket, leadership,
@@ -23,12 +46,14 @@ function Footer() {
         <div className="footer-navigation">
           <h3>Explore</h3>
 
-          <a href="#about">About</a>
-          <a href="#playing-career">Playing Career</a>
-          <a href="#achievements">Achievements</a>
-          <a href="#coaching">Coaching</a>
-          <a href="#cricket-industry">Cricket Industry</a>
-          <a href="#contact">Contact</a>
+          <RouteLink to="/" fallbackHref="#home">Home</RouteLink>
+          <RouteLink to="/about" fallbackHref="#about">About</RouteLink>
+          <RouteLink to="/playing-career" fallbackHref="#playing-career">Playing Career</RouteLink>
+          <RouteLink to="/achievements" fallbackHref="#achievements">Achievements</RouteLink>
+          <RouteLink to="/coaching" fallbackHref="#coaching">Coaching</RouteLink>
+          <RouteLink to="/cricket-industry" fallbackHref="#cricket-industry">Cricket Industry</RouteLink>
+          <RouteLink to="/it-experience" fallbackHref="#it-experience">IT Experience</RouteLink>
+          <RouteLink to="/contact" fallbackHref="#contact">Contact</RouteLink>
         </div>
 
       </div>

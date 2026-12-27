@@ -1,0 +1,196 @@
+import { render, screen, waitFor, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { Link, MemoryRouter, useNavigate } from 'react-router'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import App from '../App.jsx'
+
+function renderAtPath(path, additionalContent = null) {
+  return render(
+    <MemoryRouter initialEntries={[path]}>
+      <App />
+      {additionalContent}
+    </MemoryRouter>,
+  )
+}
+
+function HistoryControls() {
+  const navigate = useNavigate()
+
+  return (
+    <div>
+      <button onClick={() => navigate(-1)}>Test Back</button>
+      <button onClick={() => navigate(1)}>Test Forward</button>
+    </div>
+  )
+}
+
+function HashNavigationLink() {
+  return <Link to="/#home-about">Jump to About preview</Link>
+}
+
+function setScrollY(top) {
+  Object.defineProperty(window, 'scrollY', {
+    configurable: true,
+    value: top,
+  })
+  window.dispatchEvent(new Event('scroll'))
+}
+
+function mockScrollTo() {
+  return vi.spyOn(window, 'scrollTo').mockImplementation((position, top) => {
+    setScrollY(typeof position === 'number' ? top : position.top);
+  })
+}
+
+beforeEach(() => {
+  setScrollY(0)
+})
+
+afterEach(() => {
+  vi.restoreAllMocks()
+  setScrollY(0)
+})
+
+describe('portfolio routes', () => {
+  it('renders the concise homepage previews with one shared layout', () => {
+    const { container } = renderAtPath('/')
+
+    expect(screen.getByRole('heading', { name: 'Kadam Shah' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'About Me' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'My Cricket Journey' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Recognition & Achievements' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Coaching & Academy Experience' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Cricket Industry & Entrepreneurship' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Technology & Professional Experience' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: "Let's Connect" })).toBeTruthy()
+    expect(container.querySelector('.career-timeline')).toBeNull()
+    expect(container.querySelector('.achievements-grid')).toBeNull()
+    expect(container.querySelectorAll('.navbar')).toHaveLength(1)
+    expect(container.querySelectorAll('.footer')).toHaveLength(1)
+  })
+
+  it('links homepage previews and Hero calls to their dedicated routes', () => {
+    renderAtPath('/')
+
+    const expectedLinks = [
+      ['Read More', '/about'],
+      ['Explore Playing Career', '/playing-career'],
+      ['View Achievements', '/achievements'],
+      ['Explore Coaching', '/coaching'],
+      ['Explore Cricket Industry', '/cricket-industry'],
+      ['View IT Experience', '/it-experience'],
+      ['Explore My Journey', '/playing-career'],
+    ]
+
+    for (const [name, href] of expectedLinks) {
+      expect(screen.getByRole('link', { name }).getAttribute('href')).toBe(href)
+    }
+
+    expect(
+      screen.getAllByRole('link', { name: 'Contact Me' }).every((link) => link.getAttribute('href') === '/contact'),
+    ).toBe(true)
+  })
+
+  it.each([
+    ['/about', 'About Kadam Shah'],
+    ['/playing-career', 'Cricket Journey'],
+    ['/achievements', 'Achievements & Recognition'],
+    ['/coaching', 'Coaching & Academy Journey'],
+    ['/cricket-industry', 'Cricket Industry & Entrepreneurship'],
+    ['/it-experience', 'IT Experience'],
+    ['/contact', 'Have a Conversation'],
+  ])('renders %s directly with the shared layout', (path, heading) => {
+    const { container } = renderAtPath(path)
+
+    expect(screen.getByRole('heading', { name: heading })).toBeTruthy()
+    expect(container.querySelectorAll('.navbar')).toHaveLength(1)
+    expect(container.querySelectorAll('.footer')).toHaveLength(1)
+  })
+
+  it('presents the About page with one H1 and distinct mentor groups', () => {
+    renderAtPath('/about')
+
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
+    expect(screen.getByRole('heading', { level: 1, name: 'About Kadam Shah' })).toBeTruthy()
+    const portrait = screen.getByRole('img', { name: 'Portrait of Kadam Shah' })
+    expect(portrait.getAttribute('src')).toBe('/images/kadam-shah-about.jpg')
+    expect(screen.getByRole('heading', { level: 2, name: 'A Journey Shaped by Cricket' })).toBeTruthy()
+    expect(screen.getByRole('heading', { level: 2, name: 'Coaches & Mentors' })).toBeTruthy()
+    expect(screen.getByRole('heading', { level: 2, name: 'Beyond the Cricket Field' })).toBeTruthy()
+    expect(screen.getByRole('heading', { level: 2, name: 'My Direction Today' })).toBeTruthy()
+
+    const cricketJourney = screen.getByRole('region', { name: 'A Journey Shaped by Cricket' })
+    expect(within(cricketJourney).getByText(/Sardar Patel Stadium in Ahmedabad in 2002/)).toBeTruthy()
+    expect(within(cricketJourney).getByText('Right-arm fast bowler', { exact: true })).toBeTruthy()
+    expect(within(cricketJourney).getByText('Bowling-first all-rounder', { exact: true })).toBeTruthy()
+    expect(within(cricketJourney).getByText('Nos. 4, 5 and 6', { exact: true })).toBeTruthy()
+
+    const personalCoaches = screen.getByRole('region', { name: 'Coaches I trained and played under' })
+    const gcaStaff = screen.getByRole('region', { name: 'Gujarat Cricket Association coaching staff' })
+    expect(within(personalCoaches).getByText('Valera Sir')).toBeTruthy()
+    expect(within(personalCoaches).getByText('Govind Panchasra')).toBeTruthy()
+    expect(within(personalCoaches).getByText('Kishor Sir')).toBeTruthy()
+    expect(within(personalCoaches).getByText('Kalpesh Sir')).toBeTruthy()
+    expect(within(gcaStaff).getByText('Mukund Parmar')).toBeTruthy()
+    expect(within(gcaStaff).getByText('Anshuman Gaekwad')).toBeTruthy()
+    expect(within(gcaStaff).getByText('Chetan Sir')).toBeTruthy()
+    expect(within(gcaStaff).getByText('Bhavin Mehta')).toBeTruthy()
+    expect(screen.getByText(/more than 15 years of experience in the IT industry/i)).toBeTruthy()
+  })
+
+  it('renders a not-found page with a working home link', () => {
+    renderAtPath('/unknown-route')
+
+    expect(screen.getByRole('heading', { name: 'Page Not Found' })).toBeTruthy()
+    expect(screen.getByRole('link', { name: 'Return to Home' }).getAttribute('href')).toBe('/')
+  })
+
+  it('scrolls to the top and focuses main content after route navigation', async () => {
+    const user = userEvent.setup()
+    const scrollTo = mockScrollTo()
+    renderAtPath('/')
+    setScrollY(420)
+
+    const navigation = within(screen.getByRole('navigation', { name: 'Main navigation' }))
+    await user.click(navigation.getByRole('link', { name: 'About' }))
+
+    await waitFor(() => {
+      expect(scrollTo).toHaveBeenCalledWith({ left: 0, top: 0, behavior: 'instant' })
+    })
+    expect(document.activeElement).toBe(document.getElementById('main-content'))
+  })
+
+  it('captures scroll events by history entry and restores them on Back and Forward', async () => {
+    const user = userEvent.setup()
+    const scrollTo = mockScrollTo()
+    renderAtPath('/', <HistoryControls />)
+    setScrollY(360)
+
+    const navigation = within(screen.getByRole('navigation', { name: 'Main navigation' }))
+    await user.click(navigation.getByRole('link', { name: 'About' }))
+    await waitFor(() => expect(scrollTo).toHaveBeenCalledWith({ left: 0, top: 0, behavior: 'instant' }))
+
+    setScrollY(210)
+    await user.click(screen.getByRole('button', { name: 'Test Back' }))
+    await waitFor(() => expect(scrollTo).toHaveBeenLastCalledWith({ left: 0, top: 360, behavior: 'instant' }))
+
+    setScrollY(480)
+    await user.click(screen.getByRole('button', { name: 'Test Forward' }))
+    await waitFor(() => expect(scrollTo).toHaveBeenLastCalledWith({ left: 0, top: 210, behavior: 'instant' }))
+  })
+
+  it('scrolls to hash targets without moving focus to the main content', async () => {
+    const user = userEvent.setup()
+    const scrollTo = mockScrollTo()
+    const { container } = renderAtPath('/', <HashNavigationLink />)
+    const target = container.querySelector('#home-about')
+    target.scrollIntoView = vi.fn()
+    const hashLink = screen.getByRole('link', { name: 'Jump to About preview' })
+
+    await user.click(hashLink)
+
+    await waitFor(() => expect(target.scrollIntoView).toHaveBeenCalledOnce())
+    expect(document.activeElement).toBe(hashLink)
+    expect(scrollTo).not.toHaveBeenCalled()
+  })
+})

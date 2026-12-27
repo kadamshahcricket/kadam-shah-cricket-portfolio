@@ -1,6 +1,9 @@
 import './App.css';
-import Navbar from './components/Navbar';
-import Footer from './components/Footer';
+import { Route, Routes } from 'react-router';
+import MainLayout from './layouts/MainLayout';
+import HomePage from './pages/HomePage';
+import NotFoundPage from './pages/NotFoundPage';
+import ITExperiencePage from './pages/ITExperiencePage';
 import About from './sections/About';
 import PlayingCareer from './sections/PlayingCareer';
 import Achievements from './sections/Achievements';
@@ -10,46 +13,19 @@ import Contact from './sections/Contact';
 
 function App() {
   return (
-    <div className="portfolio">
-      <Navbar />
-      <section id="home" className="hero">
-
-        <div className="hero-content">
-
-          <p className="hero-label">
-            CRICKET • PASSION • PERFORMANCE
-          </p>
-
-          <h1>
-            KADAM <span>SHAH</span>
-          </h1>
-
-          <h2>
-            Cricketer | Fast-Bowling All-Rounder
-          </h2>
-
-          <p className="hero-description">
-            A cricket journey built on passion, discipline,
-            performance and leadership.
-          </p>
-
-          <div className="hero-buttons">
-            <a href="#playing-career">Explore My Journey</a>
-            <a href="#contact">Contact Me</a>
-          </div>
-           
-
-        </div>
-
-      </section>
-      <About />
-      <PlayingCareer />
-      <Achievements />
-      <Coaching />
-      <CricketIndustry />
-      <Contact />
-      <Footer />
-    </div>
+    <Routes>
+      <Route element={<MainLayout />}>
+        <Route index element={<HomePage />} />
+        <Route path="about" element={<About />} />
+        <Route path="playing-career" element={<PlayingCareer />} />
+        <Route path="achievements" element={<Achievements />} />
+        <Route path="coaching" element={<Coaching />} />
+        <Route path="cricket-industry" element={<CricketIndustry />} />
+        <Route path="it-experience" element={<ITExperiencePage />} />
+        <Route path="contact" element={<Contact />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
   );
 }
 

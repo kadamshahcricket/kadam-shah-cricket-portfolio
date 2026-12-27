@@ -1,30 +1,167 @@
-/* Global Reset */
-* {
+/* Theme-ready design tokens. Dark is the current default; the light values
+   are activated later by setting data-theme="light" on the document root. */
+:root {
+  color-scheme: dark;
+
+  /* Colours */
+  --color-page: #0A1428;
+  --color-surface: #14243B;
+  --color-surface-raised: #142640;
+  --color-text: #FFFFFF;
+  --color-text-muted: #AAB7C8;
+  --color-text-subtle: #8995a7;
+  --color-accent-red: #C1121F;
+  --color-accent-blue: #1E90FF;
+  --color-accent-blue-ink: #1E90FF;
+  --color-border: rgb(255 255 255 / 12%);
+  --color-border-strong: rgb(255 255 255 / 25%);
+  --color-footer: #07101f;
+  --color-footer-text: #FFFFFF;
+  --color-footer-muted: #AAB7C8;
+  --color-footer-link-hover: #1E90FF;
+  --color-footer-border: rgb(255 255 255 / 12%);
+
+  /* Typography */
+  --font-body: Arial, Helvetica, sans-serif;
+  --font-display: Arial, Helvetica, sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-section: clamp(2.25rem, 5vw, 3.625rem);
+  --text-hero: clamp(3.4375rem, 9vw, 6.875rem);
+  --line-body: 1.7;
+  --line-heading: 1.12;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-section: clamp(4.375rem, 7vw, 6.25rem);
+  --space-section-mobile: clamp(3.75rem, 10vw, 4.5rem);
+  --page-gutter: clamp(1.5rem, 7vw, 10rem);
+
+  /* Content widths */
+  --content-wide: 75rem;
+  --content-nav: 87.5rem;
+  --content-reading: 46.875rem;
+  --content-hero: 53.125rem;
+
+  /* Shape, elevation, and motion */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.875rem;
+  --radius-pill: 999px;
+  --shadow-card: 0 1rem 2.5rem rgb(0 0 0 / 16%);
+  --shadow-focus: 0 0 0 0.2rem rgb(30 144 255 / 32%);
+  --transition-fast: 160ms ease;
+  --transition-base: 240ms ease;
+  --transition-theme: 280ms ease-in-out;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --color-page: #F5F7FA;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #FFFFFF;
+  --color-text: #0A1428;
+  --color-text-muted: #526176;
+  --color-text-subtle: #526176;
+  --color-accent-blue-ink: #075FA4;
+  --color-border: rgb(10 20 40 / 12%);
+  --color-border-strong: rgb(10 20 40 / 24%);
+  --color-footer: #0A1428;
+  --color-footer-text: #FFFFFF;
+  --color-footer-muted: #AAB7C8;
+  --color-footer-link-hover: #8CC8FF;
+  --color-footer-border: rgb(255 255 255 / 12%);
+  --shadow-card: 0 1rem 2.5rem rgb(10 20 40 / 9%);
+}
+
+/* Global reset and document defaults */
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-/* Website Base Styling */
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  background: var(--color-page);
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background-color: #ffffff;
-  color: #111111;
-  line-height: 1.6;
+  min-width: 320px;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--line-body);
+  background-color: var(--color-page);
+  color: var(--color-text);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Remove default link styling */
+html,
+body,
+.portfolio,
+.portfolio * {
+  transition: background-color var(--transition-theme),
+    color var(--transition-theme), border-color var(--transition-theme);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
 a {
-  text-decoration: none;
   color: inherit;
+  text-decoration: none;
 }
 
-/* Responsive Images */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--color-accent-blue);
+  outline-offset: 3px;
+  box-shadow: var(--shadow-focus);
+}
+
 img {
-  max-width: 100%;
   display: block;
+  max-width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

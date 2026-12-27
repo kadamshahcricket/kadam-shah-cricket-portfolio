@@ -1,74 +1,114 @@
 function About() {
   return (
-    <section id="about" className="about-section">
-
+    <section id="about" className="about-section" aria-labelledby="about-title">
       <div className="about-container">
-
-        {/* Section Heading */}
-        <div className="about-heading">
-          <p className="section-label">ABOUT ME</p>
-          <h2>
-            More Than <span>Just Cricket</span>
-          </h2>
-        </div>
-
-        {/* About Content */}
-        <div className="about-content">
-
-          <div className="about-text">
-            <h3>My Journey. My Passion. My Identity.</h3>
-
-            <p>
-              My cricket journey began at the age of 13
-              at Sardar Patel Stadium, Ahmedabad, under
-              the guidance of Valera Sir.
-            </p>
-
-            <p>
-              Over the years, cricket has taken me through
-              competitive playing experiences, selections,
-              recognitions and opportunities to grow both
-              on and off the field.
-            </p>
-
-            <p>
-              Beyond playing, my involvement in cricket
-              has expanded into academy development,
-              leadership, sports entrepreneurship and
-              the cricket equipment industry.
-            </p>
-
-            <p>
-              Today, I see cricket as more than a sport.
-              It is a journey of discipline, learning,
-              teamwork and continuous development.
+        <header className="about-intro">
+          <img
+            className="about-portrait"
+            src="/images/kadam-shah-about.jpg"
+            alt="Portrait of Kadam Shah"
+          />
+          <div className="about-intro-copy">
+            <p className="section-label">ABOUT ME</p>
+            <h1 id="about-title">About Kadam Shah</h1>
+            <p className="about-lead">
+              Cricket has been part of my life since 2002. My journey brings
+              together playing experience, a career in IT and an interest in
+              contributing to cricket beyond the field.
             </p>
           </div>
+        </header>
 
-          {/* Cricket Identity */}
-          <div className="about-highlights">
-
-            <div className="highlight-item">
-              <h3>13</h3>
-              <p>Age when my cricket journey began</p>
-            </div>
-
-            <div className="highlight-item">
-              <h3>Fast Bowler</h3>
-              <p>Primary playing role</p>
-            </div>
-
-            <div className="highlight-item">
-              <h3>All-Rounder</h3>
-              <p>Cricket playing identity</p>
-            </div>
-
+        <section className="about-editorial-row" aria-labelledby="about-cricket-title">
+          <div className="about-editorial-heading">
+            <p className="section-label">THE GAME</p>
+            <h2 id="about-cricket-title">A Journey Shaped by Cricket</h2>
           </div>
+          <div className="about-editorial-body">
+            <p>
+              I began training at Sardar Patel Stadium in Ahmedabad in 2002,
+              at the age of 13. I played as a right-arm fast bowler and
+              bowling-first all-rounder, batting at Nos. 4, 5 and 6.
+            </p>
+            <dl className="about-playing-profile">
+              <div>
+                <dt>Primary role</dt>
+                <dd>Right-arm fast bowler</dd>
+              </div>
+              <div>
+                <dt>Playing style</dt>
+                <dd>Bowling-first all-rounder</dd>
+              </div>
+              <div>
+                <dt>Batting positions</dt>
+                <dd>Nos. 4, 5 and 6</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
 
-        </div>
+        <section className="about-editorial-row" aria-labelledby="about-mentors-title">
+          <div className="about-editorial-heading">
+            <p className="section-label">PEOPLE WHO HELPED SHAPE MY JOURNEY</p>
+            <h2 id="about-mentors-title">Coaches &amp; Mentors</h2>
+          </div>
+          <div className="about-mentor-groups">
+            <section className="about-mentor-group" aria-labelledby="about-personal-coaches">
+              <h3 id="about-personal-coaches">Coaches I trained and played under</h3>
+              <ul>
+                <li>Valera Sir</li>
+                <li>Govind Panchasra</li>
+                <li>Kishor Sir</li>
+                <li>Kalpesh Sir</li>
+              </ul>
+            </section>
 
+            <section className="about-mentor-group" aria-labelledby="about-gca-staff">
+              <h3 id="about-gca-staff">Gujarat Cricket Association coaching staff</h3>
+              <p>
+                I also had the opportunity to learn from members of the Gujarat
+                Cricket Association coaching staff.
+              </p>
+              <ul>
+                <li>Mukund Parmar</li>
+                <li>Anshuman Gaekwad</li>
+                <li>Chetan Sir</li>
+                <li>Bhavin Mehta</li>
+              </ul>
+            </section>
+          </div>
+        </section>
+
+        <section className="about-editorial-row" aria-labelledby="about-professional-title">
+          <div className="about-editorial-heading">
+            <p className="section-label">PROFESSIONAL EXPERIENCE</p>
+            <h2 id="about-professional-title">Beyond the Cricket Field</h2>
+          </div>
+          <div className="about-editorial-body">
+            <p>
+              Alongside cricket, I bring more than 15 years of experience in
+              the IT industry. My professional experience includes project
+              management, quality assurance, Agile practice, team
+              collaboration, planning and stakeholder coordination.
+            </p>
+          </div>
+        </section>
+
+        <section className="about-editorial-row" aria-labelledby="about-direction-title">
+          <div className="about-editorial-heading">
+            <p className="section-label">LOOKING AHEAD</p>
+            <h2 id="about-direction-title">My Direction Today</h2>
+          </div>
+          <div className="about-editorial-body">
+            <p>
+              I am interested in cricket coaching development, academy
+              management and sports management, as well as cricket business
+              collaborations and partnerships involving sports technology and
+              IT.
+            </p>
+          </div>
+        </section>
       </div>
-
     </section>
   );
 }

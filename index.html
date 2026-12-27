@@ -5,6 +5,30 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>cricket-portfolio</title>
+    <script>
+      (() => {
+        let theme = 'dark';
+
+        try {
+          if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+            theme = 'light';
+          }
+        } catch {
+          // Keep the dark default if system preference detection is unavailable.
+        }
+
+        try {
+          const savedTheme = window.localStorage.getItem('theme');
+          if (savedTheme === 'dark' || savedTheme === 'light') {
+            theme = savedTheme;
+          }
+        } catch {
+          // Storage may be unavailable; use the system preference or dark default.
+        }
+
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
