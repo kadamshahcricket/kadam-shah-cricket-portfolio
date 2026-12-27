@@ -6,7 +6,7 @@ function NotFoundPage() {
       <div className="contact-container">
         <div className="contact-heading">
           <p className="section-label">404</p>
-          <h2>Page Not Found</h2>
+          <h1>Page Not Found</h1>
           <p>The page you are looking for could not be found.</p>
           <div className="hero-buttons">
             <Link to="/">Return to Home</Link>

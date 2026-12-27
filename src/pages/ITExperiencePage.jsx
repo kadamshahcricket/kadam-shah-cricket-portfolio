@@ -61,7 +61,7 @@ function ITExperiencePage() {
       <div className="it-experience-container">
         <header className="it-experience-heading">
           <p className="section-label">TECHNOLOGY &amp; DELIVERY</p>
-          <h2>IT Experience</h2>
+          <h1>IT Experience</h1>
           <p>
             An IT career across project management, Scrum, quality assurance
             and SEO. These professional capabilities complement my cricket

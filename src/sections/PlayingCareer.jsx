@@ -84,9 +84,9 @@ function PlayingCareer() {
       <div className="career-container">
         <div className="career-heading">
           <p className="section-label">PLAYING CAREER</p>
-          <h2>
+          <h1>
             Cricket <span>Journey</span>
-          </h2>
+          </h1>
           <p>
             From early school cricket and representative play to net-bowling,
             coaching and academy management.

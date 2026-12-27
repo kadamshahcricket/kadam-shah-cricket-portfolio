@@ -14,9 +14,9 @@ function Contact() {
         <div className="contact-heading">
           <p className="section-label">LET'S CONNECT</p>
 
-          <h2>
+          <h1>
             Have a <span>Conversation</span>
-          </h2>
+          </h1>
 
           <p>
             I welcome conversations with cricket associations, academies,

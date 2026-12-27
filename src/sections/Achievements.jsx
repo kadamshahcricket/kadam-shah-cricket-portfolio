@@ -31,9 +31,9 @@ function Achievements() {
         <div className="achievements-heading">
           <p className="section-label">CBCA AWARDS</p>
 
-          <h2>
+          <h1>
             Achievements <span>& Recognition</span>
-          </h2>
+          </h1>
 
           <p>
             Two CBCA performance awards: Highest Run Scorer in 2010–2011 and

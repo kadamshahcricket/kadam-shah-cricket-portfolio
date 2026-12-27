@@ -1,21 +1,27 @@
 import { expect, test } from '@playwright/test';
 
 const pages = [
-  ['/', 'Kadam Shah'],
-  ['/about', 'About Kadam Shah'],
-  ['/playing-career', 'Cricket Journey'],
-  ['/achievements', 'Achievements & Recognition'],
-  ['/coaching', 'Coaching & Academy Journey'],
-  ['/cricket-industry', 'Cricket Industry & Entrepreneurship'],
-  ['/it-experience', 'IT Experience'],
-  ['/contact', 'Have a Conversation'],
+  ['/', 'Kadam Shah', 'Kadam Shah | Cricketer, Coach in Development & Cricket Entrepreneur'],
+  ['/about', 'About Kadam Shah', 'About Kadam Shah | Cricket and Professional Journey'],
+  ['/playing-career', 'Cricket Journey', 'Playing Career | Kadam Shah Cricket Portfolio'],
+  ['/achievements', 'Achievements & Recognition', 'Cricket Awards and Achievements | Kadam Shah'],
+  ['/coaching', 'Coaching & Academy Journey', 'Cricket Coaching and Academy Experience | Kadam Shah'],
+  ['/cricket-industry', 'Cricket Industry & Entrepreneurship', 'Cricket Industry and Entrepreneurship | Kadam Shah'],
+  ['/it-experience', 'IT Experience', 'IT Experience and Professional Skills | Kadam Shah'],
+  ['/contact', 'Have a Conversation', 'Contact Kadam Shah | Cricket and Sports Collaboration'],
 ];
 
 test.describe('portfolio routes', () => {
-  for (const [path, heading] of pages) {
+  for (const [path, heading, title] of pages) {
     test(`loads and refreshes ${path}`, async ({ page }) => {
       await page.goto(path);
-      await expect(page.getByRole('heading', { name: heading, exact: true })).toBeVisible();
+      await expect(page.getByRole('heading', { name: heading, exact: true, level: 1 })).toBeVisible();
+      await expect(page).toHaveTitle(title);
+      await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /.+/);
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+        'href',
+        `https://kadam-shah-cricket-portfolio.vercel.app${path}`,
+      );
       if (path === '/about') {
         const portrait = page.getByRole('img', { name: 'Portrait of Kadam Shah' });
         await expect(portrait).toHaveAttribute('src', '/images/kadam-shah-about.webp');
@@ -23,7 +29,8 @@ test.describe('portfolio routes', () => {
       }
 
       await page.reload();
-      await expect(page.getByRole('heading', { name: heading, exact: true })).toBeVisible();
+      await expect(page.getByRole('heading', { name: heading, exact: true, level: 1 })).toBeVisible();
+      await expect(page).toHaveTitle(title);
       if (path === '/about') {
         const portrait = page.getByRole('img', { name: 'Portrait of Kadam Shah' });
         await expect.poll(() => portrait.evaluate((image) => image.complete && image.naturalWidth > 0)).toBe(true);
@@ -31,6 +38,60 @@ test.describe('portfolio routes', () => {
       await expect(page).toHaveURL(new RegExp(`${path === '/' ? '/$' : `${path}/?$`}`));
     });
   }
+});
+
+test('all public routes remain responsive and load without browser or resource errors', async ({ page }) => {
+  const problems = [];
+  page.on('pageerror', (error) => problems.push(`page: ${error.message}`));
+  page.on('console', (message) => {
+    if (message.type() === 'error') problems.push(`console: ${message.text()}`);
+  });
+  page.on('requestfailed', (request) => problems.push(`request: ${request.url()}`));
+  page.on('response', (response) => {
+    if (response.status() >= 400) problems.push(`HTTP ${response.status()}: ${response.url()}`);
+  });
+
+  for (const [path] of pages) {
+    await page.goto(path);
+
+    for (const width of [320, 390, 768, 1440]) {
+      await page.setViewportSize({ width, height: 844 });
+      await expect.poll(() => page.evaluate(
+        () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+      ), { message: `${path} has horizontal overflow at ${width}px` }).toBe(true);
+    }
+
+    const images = page.locator('main img');
+    for (let index = 0; index < await images.count(); index += 1) {
+      const image = images.nth(index);
+      await image.scrollIntoViewIfNeeded();
+      await expect.poll(() => image.evaluate((element) => element.complete && element.naturalWidth > 0))
+        .toBe(true);
+    }
+  }
+
+  expect(problems).toEqual([]);
+});
+
+test('robots.txt and sitemap expose the approved public routes', async ({ request }) => {
+  const robotsResponse = await request.get('/robots.txt');
+  expect(robotsResponse.ok()).toBe(true);
+  const robotsText = await robotsResponse.text();
+  expect(robotsText).not.toContain('Disallow:');
+  expect(robotsText).toContain('Sitemap: https://kadam-shah-cricket-portfolio.vercel.app/sitemap.xml');
+
+  const sitemapResponse = await request.get('/sitemap.xml');
+  expect(sitemapResponse.ok()).toBe(true);
+  const sitemapText = await sitemapResponse.text();
+  expect((sitemapText.match(/<url>/g) ?? [])).toHaveLength(8);
+  for (const [path] of pages) {
+    expect(sitemapText).toContain(`https://kadam-shah-cricket-portfolio.vercel.app${path}`);
+  }
+
+  const sharingImage = await request.get('/images/kadam-shah-about-share.jpg');
+  expect(sharingImage.ok()).toBe(true);
+  expect(sharingImage.headers()['content-type']).toContain('image/jpeg');
+  expect((await sharingImage.body()).byteLength).toBeGreaterThan(100_000);
 });
 
 test('homepage previews and Hero calls to action reach their pages', async ({ page }) => {
@@ -67,7 +128,6 @@ test('About portrait loads and follows the responsive intro layout', async ({ pa
   await page.goto('/about');
 
   const portrait = page.getByRole('img', { name: 'Portrait of Kadam Shah' });
-  const intro = page.locator('.about-intro-copy');
   await expect.poll(() => portrait.evaluate((image) => image.complete && image.naturalWidth > 0)).toBe(true);
 
   const mobileLayout = await page.evaluate(() => {
@@ -262,7 +322,7 @@ test('Entrepreneurship stays on one line at mobile and desktop widths', async ({
     expect(previewWordLayout.lines).toBe(1);
 
     await page.goto('/cricket-industry');
-    const pageHeading = page.locator('.industry-heading h2');
+    const pageHeading = page.locator('.industry-heading h1');
     await expect(pageHeading).toBeVisible();
     const pageWordLayout = await getWordLayout(pageHeading, 'Entrepreneurship');
     expect(pageWordLayout.lines).toBe(1);

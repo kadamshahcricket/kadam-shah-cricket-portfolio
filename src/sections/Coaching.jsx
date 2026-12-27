@@ -47,9 +47,9 @@ function Coaching() {
         <div className="coaching-heading">
           <p className="section-label">COACHING & ACADEMY MANAGEMENT</p>
 
-          <h2>
+          <h1>
             Coaching & <span>Academy Journey</span>
-          </h2>
+          </h1>
 
           <p className="coaching-role">Cricket Coach in Development</p>
           <p>

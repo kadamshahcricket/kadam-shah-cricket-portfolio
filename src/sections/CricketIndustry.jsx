@@ -37,9 +37,9 @@ function CricketIndustry() {
         <div className="industry-heading">
           <p className="section-label">CRICKET INDUSTRY</p>
 
-          <h2>
+          <h1>
             Cricket Industry & <span>Entrepreneurship</span>
-          </h2>
+          </h1>
 
           <p>
             Previous venture experience, an early-stage brand initiative and
