@@ -2,26 +2,26 @@ import highestWicketAward from '../assets/cbca-highest-wicket-taker-2012-13.jpg'
 import highestRunAward from '../assets/cbca-highest-run-scorer-2010-11.jpg';
 
 function Achievements() {
-  const achievements = [
+  const awards = [
     {
       year: '2010–2011',
       title: 'Highest Run Scorer',
-      organization: 'CBCA Awards',
+      organization: 'CBCA Award',
       presentedBy: 'Narendra Modi',
       image: highestRunAward,
       alt: 'Kadam Shah receiving the CBCA Highest Run Scorer Award from Narendra Modi.',
       description:
-        'Recognised for achieving the highest run tally during the award period.',
+        'CBCA recognition as Highest Run Scorer for the 2010–2011 award period.',
     },
     {
       year: '2012–2013',
       title: 'Highest Wicket Taker',
-      organization: 'CBCA Awards',
+      organization: 'CBCA Award',
       presentedBy: 'Narhari Amin',
       image: highestWicketAward,
       alt: 'Kadam Shah receiving the CBCA Highest Wicket Taker Award from Narhari Amin.',
       description:
-        'Recognised for taking the highest number of wickets during the award period.',
+        'CBCA recognition as Highest Wicket Taker for the 2012–2013 award period.',
     },
   ];
 
@@ -29,50 +29,48 @@ function Achievements() {
     <section id="achievements" className="achievements-section">
       <div className="achievements-container">
         <div className="achievements-heading">
-          <p className="section-label">
-            RECOGNITION & MILESTONES
-          </p>
+          <p className="section-label">CBCA AWARDS</p>
 
           <h2>
             Achievements <span>& Recognition</span>
           </h2>
 
           <p>
-            Recognition earned through performance,
-            dedication and years of involvement in cricket.
+            Two CBCA performance awards: Highest Run Scorer in 2010–2011 and
+            Highest Wicket Taker in 2012–2013.
           </p>
         </div>
 
         <div className="achievements-grid">
-          {achievements.map((achievement) => (
+          {awards.map((award) => (
             <article
               className="achievement-card"
-              key={achievement.year}
+              key={award.year}
             >
               <div className="achievement-image">
                 <img
-                  src={achievement.image}
-                  alt={achievement.alt}
+                  src={award.image}
+                  alt={award.alt}
                   loading="lazy"
                 />
               </div>
 
               <span className="achievement-year">
-                {achievement.year}
+                {award.year}
               </span>
 
-              <h3>{achievement.title}</h3>
+              <h3>{award.title}</h3>
 
               <p className="achievement-organization">
-                {achievement.organization}
+                {award.organization}
               </p>
 
               <p className="achievement-description">
-                {achievement.description}
+                {award.description}
               </p>
 
               <p className="achievement-presenter">
-                Presented by: {achievement.presentedBy}
+                Presented by: {award.presentedBy}
               </p>
             </article>
           ))}

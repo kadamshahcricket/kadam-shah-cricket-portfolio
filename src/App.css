@@ -731,8 +731,7 @@
   min-width: 0;
 }
 
-.playing-profile,
-.career-highlight-card {
+.playing-profile {
   background-color: var(--color-surface-raised);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
@@ -743,8 +742,7 @@
   border-top: 3px solid var(--color-accent-red);
 }
 
-.playing-profile h3,
-.career-highlights > h3 {
+.playing-profile h3 {
   margin-bottom: var(--space-4);
   font-size: var(--text-xl);
 }
@@ -776,39 +774,13 @@
   font-weight: 700;
 }
 
-.career-highlight-list {
-  display: grid;
-  gap: var(--space-3);
-}
-
-.career-highlight-card {
-  padding: var(--space-4) var(--space-5);
-  border-left: 3px solid var(--color-accent-blue-ink);
-}
-
-.career-highlight-card h4 {
-  margin-bottom: var(--space-2);
-  font-size: var(--text-base);
-}
-
-.career-highlight-card p,
-.career-additional {
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-  line-height: var(--line-body);
-}
-
-.career-additional {
-  margin-top: var(--space-4);
-}
-
 @media (max-width: 900px) {
   .career-layout {
     grid-template-columns: 1fr;
   }
 
   .career-sidebar {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
     align-items: start;
   }
 }

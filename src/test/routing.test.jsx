@@ -138,6 +138,41 @@ describe('portfolio routes', () => {
     expect(screen.getByText(/more than 15 years of experience in the IT industry/i)).toBeTruthy()
   })
 
+  it('presents the approved Playing Career milestones without implying trial selection', () => {
+    renderAtPath('/playing-career')
+
+    const timeline = screen.getByRole('list', { name: 'Career milestones' })
+    expect(within(timeline).getByText(/Sardar Patel Stadium in Ahmedabad under Valera Sir/)).toBeTruthy()
+    expect(within(timeline).getByText(/January 2003/)).toBeTruthy()
+    expect(within(timeline).getByText(/May 2003/)).toBeTruthy()
+    expect(within(timeline).getByText(/September 2003 and again in September 2004/)).toBeTruthy()
+    expect(within(timeline).getByText(/Under-15, Under-19 and Senior District cricket/)).toBeTruthy()
+    expect(within(timeline).getByText(/Gujarat University in competitive cricket/)).toBeTruthy()
+    expect(within(timeline).getByText(/private\/open tournaments across Gujarat/)).toBeTruthy()
+    expect(within(timeline).getByText(/received a Certificate of Participation/)).toBeTruthy()
+    expect(within(timeline).getByText(/net-bowling duties during the 2011 ICC Cricket World Cup/)).toBeTruthy()
+    expect(within(timeline).getByText(/Balance Cricket Academy, later known as GETABAT Cricket Academy/)).toBeTruthy()
+    expect(within(timeline).getByText(/personally conducted coaching sessions and managed academy operations/)).toBeTruthy()
+    expect(within(timeline).getByText(/gradually ended before COVID-19/)).toBeTruthy()
+    expect(screen.getByText('Right-handed batsman')).toBeTruthy()
+    expect(screen.getByText('Bowling-first all-rounder')).toBeTruthy()
+    expect(screen.getByText('Nos. 4, 5 and 6')).toBeTruthy()
+    expect(timeline.textContent).not.toMatch(/selected for the Gujarat Under-15 team|KKR squad/i)
+  })
+
+  it('presents the two CBCA awards separately from career milestones', () => {
+    const { container } = renderAtPath('/achievements')
+
+    expect(screen.getByText('CBCA AWARDS')).toBeTruthy()
+    expect(container.querySelectorAll('.achievement-card')).toHaveLength(2)
+    expect(screen.getByRole('heading', { name: 'Highest Run Scorer' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Highest Wicket Taker' })).toBeTruthy()
+    expect(screen.getByText('Presented by: Narendra Modi')).toBeTruthy()
+    expect(screen.getByText('Presented by: Narhari Amin')).toBeTruthy()
+    expect(screen.getByRole('img', { name: /Highest Run Scorer Award from Narendra Modi/ })).toBeTruthy()
+    expect(screen.getByRole('img', { name: /Highest Wicket Taker Award from Narhari Amin/ })).toBeTruthy()
+  })
+
   it('renders a not-found page with a working home link', () => {
     renderAtPath('/unknown-route')
 

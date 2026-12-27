@@ -1,48 +1,81 @@
 function PlayingCareer() {
   const careerMilestones = [
     {
-      period: '2002–03',
+      period: '2002',
+      title: 'Cricket Beginnings',
+      description:
+        'Began the cricket journey at Sardar Patel Stadium in Ahmedabad under Valera Sir.',
+      category: 'Playing Career',
+    },
+    {
+      period: 'January 2003',
       title: 'Under-14 National School Games',
       description:
-        'Represented Gujarat at the Under-14 National School Games held in Vijayawada, Andhra Pradesh, in January 2003.',
+        'Represented Gujarat at the Under-14 National School Games in Vijayawada, Andhra Pradesh.',
       category: 'School Games',
     },
     {
-      period: '2003',
-      title: 'Sports Authority of Gujarat Coaching Camp',
-      description: 'Attended a coaching camp run by the Sports Authority of Gujarat.',
+      period: 'May 2003',
+      title: 'Sports Authority of Gujarat Cricket Camp',
+      description:
+        'Attended the Sports Authority of Gujarat cricket coaching camp.',
       category: 'Coaching Camp',
     },
     {
-      period: '2003–04',
-      title: 'Gujarat Under-15 Selection-Trial Invitations',
+      period: 'September 2003 & September 2004',
+      title: 'Gujarat Under-15 Selection Trials',
       description:
-        'Received invitations to attend Gujarat Under-15 selection trials.',
+        'Attended Gujarat Under-15 selection trials in September 2003 and again in September 2004.',
+      category: 'Selection Trials',
+    },
+    {
+      period: 'Dates not specified',
+      title: 'Ahmedabad District Cricket',
+      description:
+        'Represented Ahmedabad District in Under-15, Under-19 and Senior District cricket.',
+      category: 'District Representation',
+    },
+    {
+      period: 'Dates not specified',
+      title: 'Gujarat University Cricket',
+      description:
+        'Represented Gujarat University in competitive cricket.',
+      category: 'University Representation',
+    },
+    {
+      period: 'Across Gujarat · dates not specified',
+      title: 'GCA and Open Tournaments',
+      description:
+        'Participated in Gujarat Cricket Association-organised tournaments and private/open tournaments across Gujarat.',
+      category: 'Tournament Participation',
+    },
+    {
+      period: 'Ahmedabad · date not specified',
+      title: 'Kolkata Knight Riders Selection Trials',
+      description:
+        'Attended Kolkata Knight Riders selection trials in Ahmedabad and received a Certificate of Participation.',
       category: 'Selection Trials',
     },
     {
       period: '2011',
-      title: '2011 Cricket World Cup Net-Bowling Experience',
+      title: 'ICC Cricket World Cup Net-Bowling',
       description:
-        'Selected as a net bowler through the Gujarat Cricket Association for the 2011 Cricket World Cup. Net-bowling experience involved participating international teams, including India.',
-      category: 'Net-Bowling Experience',
-    },
-  ];
-
-  const careerHighlights = [
-    {
-      title: 'Under-14 National School Games',
-      detail: 'Participation in Vijayawada, January 2003.',
+        'Selected through the Gujarat Cricket Association for net-bowling duties during the 2011 ICC Cricket World Cup, including opportunities involving international teams such as India.',
+      category: 'Net-Bowling',
     },
     {
-      title: 'District & University Cricket',
-      detail:
-        'Represented Ahmedabad District and Gujarat University in competitive cricket.',
+      period: 'April 2017',
+      title: 'Founded Balance Cricket Academy',
+      description:
+        'Founded Balance Cricket Academy, later known as GETABAT Cricket Academy. Alongside playing, personally conducted coaching sessions and managed academy operations.',
+      category: 'Academy & Coaching',
     },
     {
-      title: '2011 Cricket World Cup',
-      detail:
-        'Net-bowling experience through the Gujarat Cricket Association, including sessions involving India.',
+      period: 'Before COVID-19 and afterward',
+      title: 'A Gradual Shift from Competitive Cricket',
+      description:
+        'Regular competitive playing gradually ended before COVID-19. Occasional casual cricket continued afterward.',
+      category: 'Playing Career',
     },
   ];
 
@@ -55,13 +88,13 @@ function PlayingCareer() {
             Cricket <span>Journey</span>
           </h2>
           <p>
-            A record of school-level participation, coaching opportunities,
-            competitive representation and net-bowling experience.
+            From early school cricket and representative play to net-bowling,
+            coaching and academy management.
           </p>
         </div>
 
         <div className="career-layout">
-          <ol className="career-timeline" aria-label="Dated career milestones">
+          <ol className="career-timeline" aria-label="Career milestones">
             {careerMilestones.map((milestone, index) => (
               <li className="career-item" key={milestone.title}>
                 <span className="career-marker" aria-hidden="true">
@@ -78,7 +111,7 @@ function PlayingCareer() {
             ))}
           </ol>
 
-          <aside className="career-sidebar" aria-label="Playing profile and highlights">
+          <aside className="career-sidebar" aria-label="Playing profile">
             <section className="playing-profile" aria-labelledby="playing-profile-heading">
               <h3 id="playing-profile-heading">Playing Profile</h3>
               <dl>
@@ -91,10 +124,9 @@ function PlayingCareer() {
                   <dd>Right-arm fast bowler</dd>
                 </div>
                 <div>
-                  <dt>Batting style</dt>
-                  <dd>Right-handed</dd>
+                  <dt>Batting</dt>
+                  <dd>Right-handed batsman</dd>
                 </div>
-                
                 <div>
                   <dt>Playing style</dt>
                   <dd>Bowling-first all-rounder</dd>
@@ -104,22 +136,6 @@ function PlayingCareer() {
                   <dd>Nos. 4, 5 and 6</dd>
                 </div>
               </dl>
-            </section>
-
-            <section className="career-highlights" aria-labelledby="career-highlights-heading">
-              <h3 id="career-highlights-heading">Career Highlights</h3>
-              <div className="career-highlight-list">
-                {careerHighlights.map((highlight) => (
-                  <article className="career-highlight-card" key={highlight.title}>
-                    <h4>{highlight.title}</h4>
-                    <p>{highlight.detail}</p>
-                  </article>
-                ))}
-              </div>
-              <p className="career-additional">
-                Also participated in KKR selection trials in Ahmedabad. Date not
-                specified.
-              </p>
             </section>
           </aside>
         </div>
