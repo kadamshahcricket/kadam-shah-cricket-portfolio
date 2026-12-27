@@ -13,6 +13,7 @@
   --color-accent-red: #C1121F;
   --color-accent-blue: #1E90FF;
   --color-accent-blue-ink: #1E90FF;
+  --color-on-accent: #FFFFFF;
   --color-border: rgb(255 255 255 / 12%);
   --color-border-strong: rgb(255 255 255 / 25%);
   --color-footer: #07101f;
@@ -27,13 +28,20 @@
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-base: 1rem;
+  --text-intro: clamp(1.0625rem, 1.35vw, 1.25rem);
   --text-lg: 1.1875rem;
   --text-xl: 1.375rem;
   --text-2xl: 1.75rem;
-  --text-section: clamp(2.25rem, 5vw, 3.625rem);
-  --text-hero: clamp(3.4375rem, 9vw, 6.875rem);
+  --text-section: clamp(1.625rem, 3vw, 2.75rem);
+  --text-page: clamp(2rem, 4.8vw, 3.75rem);
+  --text-hero: clamp(2.5rem, 7.2vw, 6.5rem);
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
   --line-body: 1.7;
-  --line-heading: 1.12;
+  --line-heading: 1.2;
 
   /* Spacing */
   --space-1: 0.25rem;
@@ -47,14 +55,14 @@
   --space-12: 3rem;
   --space-16: 4rem;
   --space-20: 5rem;
-  --space-section: clamp(4.375rem, 7vw, 6.25rem);
-  --space-section-mobile: clamp(3.75rem, 10vw, 4.5rem);
+  --space-section: clamp(4rem, 6vw, 6rem);
+  --space-section-mobile: clamp(2.5rem, 9vw, 3.5rem);
   --page-gutter: clamp(1.5rem, 7vw, 10rem);
 
   /* Content widths */
   --content-wide: 75rem;
   --content-nav: 87.5rem;
-  --content-reading: 46.875rem;
+  --content-reading: 45rem;
   --content-hero: 53.125rem;
 
   /* Shape, elevation, and motion */
@@ -64,8 +72,8 @@
   --radius-pill: 999px;
   --shadow-card: 0 1rem 2.5rem rgb(0 0 0 / 16%);
   --shadow-focus: 0 0 0 0.2rem rgb(30 144 255 / 32%);
-  --transition-fast: 160ms ease;
-  --transition-base: 240ms ease;
+  --transition-fast: 140ms ease-out;
+  --transition-base: 180ms ease-in-out;
   --transition-theme: 280ms ease-in-out;
 }
 
@@ -113,6 +121,15 @@ body {
   color: var(--color-text);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  line-height: var(--line-heading);
 }
 
 html,

@@ -152,6 +152,37 @@ test('About portrait loads and follows the responsive intro layout', async ({ pa
   expect(desktopLayout.imageLeft).toBeGreaterThanOrEqual(desktopLayout.introRight);
 });
 
+test('Hero spacing stays content-led across viewport sizes and themes', async ({ page }) => {
+  const viewports = [
+    [320, 568], [390, 844], [440, 956], [768, 1024],
+    [1024, 768], [1366, 768], [1440, 900],
+  ];
+
+  for (const [width, height] of viewports) {
+    for (const theme of ['dark', 'light']) {
+      await page.setViewportSize({ width, height });
+      await page.emulateMedia({ colorScheme: theme });
+      await page.goto('/');
+      await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+      await expect(page.getByRole('heading', { name: 'Kadam Shah', level: 1 })).toBeVisible();
+
+      const layout = await page.evaluate(() => {
+        const navbarBottom = document.querySelector('.navbar').getBoundingClientRect().bottom;
+        const headingTop = document.querySelector('.hero h1').getBoundingClientRect().top;
+        return {
+          gap: Math.round(headingTop - navbarBottom),
+          overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+        };
+      });
+      const spacingRange = width <= 768 ? [28, 54] : width <= 900 ? [36, 70] : [60, 100];
+
+      expect(layout.gap, `${width}x${height} ${theme} navbar-to-Hero gap`).toBeGreaterThanOrEqual(spacingRange[0]);
+      expect(layout.gap, `${width}x${height} ${theme} navbar-to-Hero gap`).toBeLessThanOrEqual(spacingRange[1]);
+      expect(layout.overflow, `${width}x${height} ${theme} horizontal overflow`).toBe(false);
+    }
+  }
+});
+
 test('Coaching and Cricket Industry pages fit mobile width without horizontal overflow', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
 
