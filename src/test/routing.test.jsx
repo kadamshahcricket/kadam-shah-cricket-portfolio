@@ -212,6 +212,42 @@ describe('portfolio routes', () => {
     expect(within(industryCards[2]).getByText('Sports technology and digital transformation')).toBeTruthy()
   })
 
+  it('presents the approved IT history, capabilities, certifications and education', () => {
+    renderAtPath('/it-experience')
+
+    const employmentHistory = screen.getByRole('list', { name: 'Employment history' })
+    expect(within(employmentHistory).getByText('Project Manager')).toBeTruthy()
+    expect(within(employmentHistory).getByText('September 2025 – February 2026')).toBeTruthy()
+    expect(within(employmentHistory).getByText('Assistant Project Manager')).toBeTruthy()
+    expect(within(employmentHistory).getByText('Project Manager / Scrum Master')).toBeTruthy()
+    expect(within(employmentHistory).getByText('Senior Quality Analyst')).toBeTruthy()
+    expect(within(employmentHistory).getByText('Voing Technologies (formerly Dash Technologies)')).toBeTruthy()
+    expect(within(employmentHistory).getAllByText('IndiaNIC Infotech Ltd.')).toHaveLength(2)
+    expect(within(employmentHistory).getByText('SEO Executive to Senior SEO')).toBeTruthy()
+
+    expect(screen.getByText('Generative AI in project management')).toBeTruthy()
+    expect(screen.getByText(/Certified ScrumMaster \(CSM\) — Scrum Alliance/)).toBeTruthy()
+    expect(screen.getByText(/Scrum Fundamentals Certified \(SFC\) — SCRUMstudy/)).toBeTruthy()
+    expect(screen.getByText('AI & Agility — Scrum Alliance')).toBeTruthy()
+    expect(screen.getByText('PMI-CPMAI')).toBeTruthy()
+    expect(screen.getByText('Bachelor of Commerce — Gujarat University, 2010')).toBeTruthy()
+    expect(screen.getByText(/not completed sports-technology projects/)).toBeTruthy()
+  })
+
+  it('provides accessible functional email and LinkedIn contact links', () => {
+    renderAtPath('/contact')
+
+    expect(screen.getByRole('link', { name: 'Email Kadam Shah at kadamshahcric@gmail.com' }).getAttribute('href'))
+      .toBe('mailto:kadamshahcric@gmail.com')
+    expect(screen.getByRole('link', { name: 'Connect with Kadam Shah on LinkedIn' }).getAttribute('href'))
+      .toBe('https://www.linkedin.com/in/kadamshahh/')
+    expect(screen.getByText('Cricket coaching and player development')).toBeTruthy()
+    expect(screen.getByText('Sports management and event coordination')).toBeTruthy()
+    expect(screen.getByText('Cricket equipment and sportswear business collaborations')).toBeTruthy()
+    expect(screen.getByText('Sports technology and IT partnerships')).toBeTruthy()
+    expect(screen.getByText('Cricket business development')).toBeTruthy()
+  })
+
   it('renders a not-found page with a working home link', () => {
     renderAtPath('/unknown-route')
 

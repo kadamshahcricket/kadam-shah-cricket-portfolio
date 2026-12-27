@@ -106,6 +106,25 @@ test('Coaching and Cricket Industry pages fit mobile width without horizontal ov
   }
 });
 
+test('IT Experience and Contact routes fit mobile width and expose working contact links', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/it-experience');
+  await expect(page.getByRole('heading', { name: 'IT Experience' })).toBeVisible();
+  await expect.poll(() => page.evaluate(
+    () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+  )).toBe(true);
+
+  await page.goto('/contact');
+  await expect(page.getByRole('heading', { name: 'Have a Conversation' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Email Kadam Shah at kadamshahcric@gmail.com' }))
+    .toHaveAttribute('href', 'mailto:kadamshahcric@gmail.com');
+  await expect(page.getByRole('link', { name: 'Connect with Kadam Shah on LinkedIn' }))
+    .toHaveAttribute('href', 'https://www.linkedin.com/in/kadamshahh/');
+  await expect.poll(() => page.evaluate(
+    () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+  )).toBe(true);
+});
+
 test('Navbar and Footer links navigate and indicate the active route', async ({ page }) => {
   await page.goto('/');
 
