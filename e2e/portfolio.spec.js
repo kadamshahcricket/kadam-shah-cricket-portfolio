@@ -18,7 +18,7 @@ test.describe('portfolio routes', () => {
       await expect(page.getByRole('heading', { name: heading, exact: true })).toBeVisible();
       if (path === '/about') {
         const portrait = page.getByRole('img', { name: 'Portrait of Kadam Shah' });
-        await expect(portrait).toHaveAttribute('src', '/images/kadam-shah-about.jpg');
+        await expect(portrait).toHaveAttribute('src', '/images/kadam-shah-about.webp');
         await expect.poll(() => portrait.evaluate((image) => image.complete && image.naturalWidth > 0)).toBe(true);
       }
 

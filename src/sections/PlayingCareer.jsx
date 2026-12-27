@@ -4,7 +4,7 @@ function PlayingCareer() {
       period: '2002–03',
       title: 'Under-14 National School Games',
       description:
-        'Participated in the Under-14 National School Games in Vijayawada in January 2003.',
+        'Represented Gujarat at the Under-14 National School Games held in Vijayawada, Andhra Pradesh, in January 2003.',
       category: 'School Games',
     },
     {
@@ -90,6 +90,11 @@ function PlayingCareer() {
                   <dt>Primary role</dt>
                   <dd>Right-arm fast bowler</dd>
                 </div>
+                <div>
+                  <dt>Batting style</dt>
+                  <dd>Right-handed</dd>
+                </div>
+                
                 <div>
                   <dt>Playing style</dt>
                   <dd>Bowling-first all-rounder</dd>

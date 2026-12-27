@@ -113,7 +113,7 @@ describe('portfolio routes', () => {
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
     expect(screen.getByRole('heading', { level: 1, name: 'About Kadam Shah' })).toBeTruthy()
     const portrait = screen.getByRole('img', { name: 'Portrait of Kadam Shah' })
-    expect(portrait.getAttribute('src')).toBe('/images/kadam-shah-about.jpg')
+    expect(portrait.getAttribute('src')).toBe('/images/kadam-shah-about.webp')
     expect(screen.getByRole('heading', { level: 2, name: 'A Journey Shaped by Cricket' })).toBeTruthy()
     expect(screen.getByRole('heading', { level: 2, name: 'Coaches & Mentors' })).toBeTruthy()
     expect(screen.getByRole('heading', { level: 2, name: 'Beyond the Cricket Field' })).toBeTruthy()
