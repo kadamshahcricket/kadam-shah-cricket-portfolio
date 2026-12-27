@@ -173,6 +173,45 @@ describe('portfolio routes', () => {
     expect(screen.getByRole('img', { name: /Highest Wicket Taker Award from Narhari Amin/ })).toBeTruthy()
   })
 
+  it('presents coaching experience, academy management and learning accurately', () => {
+    renderAtPath('/coaching')
+
+    expect(screen.getByText('Cricket Coach in Development')).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Practical Coaching Experience' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Professional Learning' })).toBeTruthy()
+    expect(screen.getByText(/FOUNDED APRIL 2017/)).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Balance Cricket Academy' })).toBeTruthy()
+    expect(screen.getByText(/later known as GETABAT Cricket Academy/)).toBeTruthy()
+    expect(screen.getByText(/personally conducted coaching sessions and managed academy operations while continuing my playing career/)).toBeTruthy()
+    expect(screen.getByText('Player Development')).toBeTruthy()
+    expect(screen.getByText('Training Sessions')).toBeTruthy()
+    expect(screen.getByText('Admissions & Operations')).toBeTruthy()
+    expect(screen.getByText(/Approximately 50 students across the academy management period/)).toBeTruthy()
+    expect(screen.getByText('Completed 17 December 2026.')).toBeTruthy()
+    expect(screen.getByText(/Completed through Beep Learning and passed the skill test/)).toBeTruthy()
+    expect(screen.getByText('Completed a course through Beep.')).toBeTruthy()
+    expect(screen.queryByText(/ICC Level 2|Level 3|current academy owner|active coaching appointment/i)).toBeNull()
+  })
+
+  it('presents Sportsgood as a past venture and KhelXI as an unlaunched initiative', () => {
+    const { container } = renderAtPath('/cricket-industry')
+
+    const industryCards = container.querySelectorAll('.industry-card')
+    expect(industryCards).toHaveLength(3)
+    expect(screen.getByRole('heading', { name: 'Sportsgood' })).toBeTruthy()
+    expect(within(industryCards[0]).getByText(/Previous venture · circa 2012–2018\/19/)).toBeTruthy()
+    expect(within(industryCards[0]).getByText(/operated approximately until 2018–2019/)).toBeTruthy()
+    expect(within(industryCards[0]).getByText(/sourcing, procurement, manufacturing coordination, sales, marketing, customer relationships and business management/)).toBeTruthy()
+
+    expect(screen.getByRole('heading', { name: 'KhelXI Sports' })).toBeTruthy()
+    expect(within(industryCards[1]).getByText(/has not commercially launched/)).toBeTruthy()
+    expect(within(industryCards[1]).getByText(/exploring cricket equipment, sportswear and sports-business opportunities/)).toBeTruthy()
+
+    expect(screen.getByRole('heading', { name: 'Areas of Professional Interest' })).toBeTruthy()
+    expect(within(industryCards[2]).getByRole('list').children).toHaveLength(5)
+    expect(within(industryCards[2]).getByText('Sports technology and digital transformation')).toBeTruthy()
+  })
+
   it('renders a not-found page with a working home link', () => {
     renderAtPath('/unknown-route')
 

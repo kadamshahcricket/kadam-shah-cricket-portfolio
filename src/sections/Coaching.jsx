@@ -1,22 +1,43 @@
 function Coaching() {
-  const coachingHighlights = [
+  const coachingResponsibilities = [
     {
       number: '01',
-      title: 'Academy Development',
+      title: 'Player Development',
       description:
-        'Co-founded Balance Cricket Academy in April 2017, which later became GETABAT Cricket Academy.',
+        'Worked with players as part of the academy coaching experience.',
     },
     {
       number: '02',
-      title: 'Academy Operations',
+      title: 'Training Sessions',
       description:
-        'Contributed to academy administration, student admissions and day-to-day coordination.',
+        'Personally conducted cricket coaching sessions while continuing to play.',
     },
     {
       number: '03',
-      title: 'Student Development',
+      title: 'Admissions & Operations',
       description:
-        'Was involved in an academy environment that supported approximately 50 students.',
+        'Managed student admissions and academy operations alongside playing.',
+    },
+    {
+      number: '04',
+      title: 'Academy Experience',
+      description:
+        'Approximately 50 students across the academy management period.',
+    },
+  ];
+
+  const professionalLearning = [
+    {
+      title: 'ICC Coaching Foundation Certificate',
+      detail: 'Completed 17 December 2026.',
+    },
+    {
+      title: 'Cricket Coach Skills Programme',
+      detail: 'Completed through Beep Learning and passed the skill test.',
+    },
+    {
+      title: 'Sports Management Course',
+      detail: 'Completed a course through Beep.',
     },
   ];
 
@@ -24,49 +45,76 @@ function Coaching() {
     <section id="coaching" className="coaching-section">
       <div className="coaching-container">
         <div className="coaching-heading">
-          <p className="section-label">BEYOND THE BOUNDARY</p>
+          <p className="section-label">COACHING & ACADEMY MANAGEMENT</p>
 
           <h2>
             Coaching & <span>Academy Journey</span>
           </h2>
 
+          <p className="coaching-role">Cricket Coach in Development</p>
           <p>
-            My involvement in cricket extends beyond playing
-            into academy development, administration and
-            supporting the growth of young cricketers.
+            Practical coaching experience and academy management alongside
+            continued playing, supported by ongoing professional learning.
           </p>
         </div>
 
-        <div className="coaching-intro">
-          <div className="coaching-main-card">
-            <span className="coaching-year">EST. APRIL 2017</span>
+        <section
+          className="coaching-experience"
+          aria-labelledby="coaching-experience-heading"
+        >
+          <h3 className="coaching-subheading" id="coaching-experience-heading">
+            Practical Coaching Experience
+          </h3>
 
-            <h3>Balance Cricket Academy</h3>
+          <div className="coaching-intro">
+            <div className="coaching-main-card">
+              <span className="coaching-year">FOUNDED APRIL 2017</span>
 
-            <p>
-              Co-founded Balance Cricket Academy, which was
-              later renamed GETABAT Cricket Academy. The
-              initiative became an important part of my
-              journey beyond competitive cricket.
-            </p>
+              <h4>Balance Cricket Academy</h4>
+
+              <p>
+                I founded Balance Cricket Academy, later known as GETABAT
+                Cricket Academy. I personally conducted coaching sessions and
+                managed academy operations while continuing my playing career.
+              </p>
+            </div>
+
+            <div className="coaching-highlights">
+              {coachingResponsibilities.map((responsibility) => (
+                <article
+                  className="coaching-highlight-card"
+                  key={responsibility.number}
+                >
+                  <span aria-hidden="true">{responsibility.number}</span>
+
+                  <div>
+                    <h4>{responsibility.title}</h4>
+                    <p>{responsibility.description}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section
+          className="coaching-learning"
+          aria-labelledby="coaching-learning-heading"
+        >
+          <div className="coaching-learning-heading">
+            <p className="section-label">COACH DEVELOPMENT</p>
+            <h3 id="coaching-learning-heading">Professional Learning</h3>
           </div>
 
-          <div className="coaching-highlights">
-            {coachingHighlights.map((highlight) => (
-              <article
-                className="coaching-highlight-card"
-                key={highlight.number}
-              >
-                <span>{highlight.number}</span>
-
-                <div>
-                  <h3>{highlight.title}</h3>
-                  <p>{highlight.description}</p>
-                </div>
+          <div className="coaching-learning-grid">
+            {professionalLearning.map((item) => (
+              <article className="coaching-learning-card" key={item.title}>
+                <h4>{item.title}</h4>
+                <p>{item.detail}</p>
               </article>
             ))}
           </div>
-        </div>
+        </section>
       </div>
     </section>
   );

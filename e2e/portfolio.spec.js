@@ -91,6 +91,21 @@ test('About portrait loads and follows the responsive intro layout', async ({ pa
   expect(desktopLayout.imageLeft).toBeGreaterThanOrEqual(desktopLayout.introRight);
 });
 
+test('Coaching and Cricket Industry pages fit mobile width without horizontal overflow', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+
+  for (const [path, heading] of [
+    ['/coaching', 'Coaching & Academy Journey'],
+    ['/cricket-industry', 'Cricket Industry & Entrepreneurship'],
+  ]) {
+    await page.goto(path);
+    await expect(page.getByRole('heading', { name: heading })).toBeVisible();
+    await expect.poll(() => page.evaluate(
+      () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+    )).toBe(true);
+  }
+});
+
 test('Navbar and Footer links navigate and indicate the active route', async ({ page }) => {
   await page.goto('/');
 
