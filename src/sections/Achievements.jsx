@@ -1,83 +1,118 @@
-import highestWicketAward from '../assets/cbca-highest-wicket-taker-2012-13.jpg';
-import highestRunAward from '../assets/cbca-highest-run-scorer-2010-11.jpg';
-
-function Achievements() {
-  const awards = [
-    {
-      year: '2010–2011',
-      title: 'Highest Run Scorer',
-      organization: 'CBCA Award',
-      presentedBy: 'Narendra Modi',
-      image: highestRunAward,
-      alt: 'Kadam Shah receiving the CBCA Highest Run Scorer Award from Narendra Modi.',
-      description:
-        'CBCA recognition as Highest Run Scorer for the 2010–2011 award period.',
-    },
-    {
-      year: '2012–2013',
-      title: 'Highest Wicket Taker',
-      organization: 'CBCA Award',
-      presentedBy: 'Narhari Amin',
-      image: highestWicketAward,
-      alt: 'Kadam Shah receiving the CBCA Highest Wicket Taker Award from Narhari Amin.',
-      description:
-        'CBCA recognition as Highest Wicket Taker for the 2012–2013 award period.',
-    },
-  ];
-
+import { Link } from "react-router";
+import Social from "../components/Social";
+import { useRef, useState } from "react";
+import runs from "../assets/cbca-highest-run-scorer-2010-11.jpg";
+import wickets from "../assets/cbca-highest-wicket-taker-2012-13.jpg";
+const photos = ["/images/kadam-shah-cricket-hero.webp", null, runs, wickets];
+const awards = ["Highest Run Scorer", "Highest Wicket Taker"];
+const captions = [
+  "CBCA · 2010–11 · Presented by Narendra Modi",
+  "CBCA · 2012–13 · Presented by Narhari Amin",
+];
+export default function Achievements({ preview = false }) {
+  const [opened, show] = useState(false);
+  const ref = useRef(),
+    [index, set] = useState(0);
+  function move(d) {
+    set((i) => (i + d + 3) % 3);
+  }
   return (
-    <section id="achievements" className="achievements-section">
-      <div className="achievements-container">
-        <div className="achievements-heading">
-          <p className="section-label">CBCA AWARDS</p>
-
-          <h1>
-            Achievements <span>& Recognition</span>
-          </h1>
-
-          <p>
-            Two CBCA performance awards: Highest Run Scorer in 2010–2011 and
-            Highest Wicket Taker in 2012–2013.
-          </p>
+    <section id="home-achievements">
+      <div className="wrap">
+        <div className="row">
+          <div>
+            <div className="label">Recognition</div>
+            {preview ? (
+              <h2>Earned on the field.</h2>
+            ) : (
+              <h1 className="archive">Achievements &amp; Recognition</h1>
+            )}
+          </div>
+          <Social ids={[4]} />
         </div>
-
-        <div className="achievements-grid">
-          {awards.map((award) => (
-            <article
-              className="achievement-card"
-              key={award.year}
-            >
-              <div className="achievement-image">
+        <div className="awards">
+          {awards.map((name, i) => (
+            <figure className="achievement-card" key={name}>
+              <button
+                aria-label={"Enlarge " + name}
+                onClick={() => {
+                  set(i);
+                  show(true);
+                  ref.current.showModal();
+                }}
+              >
                 <img
-                  src={award.image}
-                  alt={award.alt}
-                  loading="lazy"
+                  loading={preview ? "lazy" : "eager"}
+                  width={i ? 960 : 2048}
+                  height={i ? 640 : 1360}
+                  sizes="(max-width:740px) 90vw, 48vw"
+                  srcSet={
+                    i
+                      ? "/images/ball-600.webp 600w, " + wickets + " 960w"
+                      : "/images/bat-600.webp 600w, /images/bat-1000.webp 1000w, " +
+                        runs +
+                        " 2048w"
+                  }
+                  src={photos[i + 2]}
+                  alt={
+                    "Kadam Shah receiving the CBCA " +
+                    name +
+                    " Award from " +
+                    (i ? "Narhari Amin" : "Narendra Modi")
+                  }
                 />
-              </div>
-
-              <span className="achievement-year">
-                {award.year}
-              </span>
-
-              <h3>{award.title}</h3>
-
-              <p className="achievement-organization">
-                {award.organization}
-              </p>
-
-              <p className="achievement-description">
-                {award.description}
-              </p>
-
-              <p className="achievement-presenter">
-                Presented by: {award.presentedBy}
-              </p>
-            </article>
+                <span>⤢</span>
+              </button>
+              <figcaption>
+                <h2 className="award-title">{name}</h2>
+                {captions[i]}
+              </figcaption>
+            </figure>
           ))}
         </div>
+        <button
+          className="text"
+          onClick={() => {
+            set(2);
+            show(true);
+            ref.current.showModal();
+          }}
+        >
+          View cricket gallery · 3 photographs ↗
+        </button>
+        {preview && (
+          <Link className="text" to="/achievements">
+            Award archive ↗
+          </Link>
+        )}
+        <dialog
+          aria-label="Cricket photographs"
+          ref={ref}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowRight") move(1);
+            if (e.key === "ArrowLeft") move(-1);
+          }}
+        >
+          <div className="row">
+            <b>{index + 1} / 3</b>
+            <button onClick={() => ref.current.close()}>Close ×</button>
+          </div>
+          {opened && (
+            <img
+              key={index}
+              src={opened ? photos[[2, 3, 0][index]] : undefined}
+              alt={awards[index] || "Kadam tossing a cricket ball"}
+            />
+          )}
+          <p aria-live="polite">
+            {captions[index] || "From the playing years · Kadam Shah"}
+          </p>
+          <div className="row">
+            <button onClick={() => move(-1)}>← Previous</button>
+            <button onClick={() => move(1)}>Next →</button>
+          </div>
+        </dialog>
       </div>
     </section>
   );
 }
-
-export default Achievements;

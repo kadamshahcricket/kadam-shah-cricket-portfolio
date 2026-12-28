@@ -1,0 +1,9 @@
+original-assets/
+test-results/
+e2e/
+.ssr/
+dist/
+node_modules/
+qa/
+.env*
+.vercel/

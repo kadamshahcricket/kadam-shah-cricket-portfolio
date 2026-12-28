@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/render.jsx --outDir .ssr && node scripts/prerender.js",
     "lint": "oxlint",
     "test": "vitest run",
     "test:e2e": "playwright test",

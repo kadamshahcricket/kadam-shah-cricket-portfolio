@@ -5,7 +5,7 @@ function About() {
         <header className="about-intro">
           <img
             className="about-portrait"
-            src="/images/kadam-shah-about.webp"
+            srcSet="/images/profile-480.webp 480w, /images/kadam-shah-about.webp 1200w" sizes="(max-width:740px) 60vw, 340px" src="/images/kadam-shah-about.webp"
             alt="Portrait of Kadam Shah"
           />
           <div className="about-intro-copy">

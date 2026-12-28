@@ -1,162 +1,204 @@
-import { Link } from 'react-router';
-import highestRunAward from '../assets/cbca-highest-run-scorer-2010-11.jpg';
-import highestWicketAward from '../assets/cbca-highest-wicket-taker-2012-13.jpg';
-import Hero from '../sections/Hero';
-
-function HomePreview({
-  id,
-  eyebrow,
-  title,
-  summary,
-  to,
-  linkText,
-  children,
-  surface = false,
-}) {
-  const headingId = `${id}-heading`;
-  const layoutClass = children
-    ? 'home-preview-layout'
-    : 'home-preview-layout home-preview-layout--text-only';
-
+import { Link } from "react-router";
+import Social from "../components/Social";
+import Hero from "../sections/Hero";
+import Achievements from "../sections/Achievements";
+import WhatsApp from "../components/WhatsApp";
+export default function HomePage() {
   return (
-    <section
-      id={id}
-      className={`home-preview-section${surface ? ' home-preview-section--surface' : ''}`}
-      aria-labelledby={headingId}
-    >
-      <div className="home-preview-container">
-        <div className={layoutClass}>
-          <div className="home-preview-copy">
-            <p className="section-label">{eyebrow}</p>
-            <h2 id={headingId}>{title}</h2>
-            <p>{summary}</p>
-            <Link className="home-preview-link" to={to}>
-              {linkText} <span aria-hidden="true">→</span>
+    <>
+      <Hero />
+      <section className="tint" id="playing-career">
+        <div className="wrap">
+          <div className="row heading">
+            <div>
+              <div className="label">Playing career</div>
+              <h2>Built on the game.</h2>
+            </div>
+            <p>
+              Right-arm fast bowler. Bowling-first all-rounder. A journey
+              through representative and competitive cricket.
+            </p>
+          </div>
+          <div className="grid">
+            <div className="feature green">
+              <small>A defining moment</small>
+              <strong>2011</strong>
+              <h3>Inside the World Cup nets.</h3>
+              <p>
+                The Gujarat Cricket Association selected me to bowl in the nets
+                during the ICC Cricket World Cup.
+              </p>
+            </div>
+            <div>
+              {[
+                [
+                  "2002",
+                  "The beginning",
+                  "I began training at Sardar Patel Stadium in Ahmedabad under Valera Sir.",
+                ],
+                [
+                  "Age group",
+                  "Representative cricket",
+                  "I represented Gujarat at the Under-14 National School Games and went on to play for Ahmedabad District and Gujarat University.",
+                ],
+                [
+                  "Trials",
+                  "KKR selection experience",
+                  "I attended Kolkata Knight Riders selection trials in Ahmedabad and received a Certificate of Participation.",
+                ],
+                [
+                  "2011",
+                  "National team net sessions",
+                  "I bowled in the nets for Australia, Zimbabwe, New Zealand, India and the West Indies, during the 2011 ICC Cricket World Cup. My role was limited to practice sessions.",
+                ],
+              ].map(([date, title, body], i) => (
+                <details key={date} name="timeline" open={i === 0}>
+                  <summary>
+                    <small>{date}</small>
+                    {title}
+                  </summary>
+                  <p>{body}</p>
+                </details>
+              ))}
+              <Link className="text" to="/playing-career">
+                Complete playing career ↗
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+      <Achievements preview />
+      <section id="coaching" className="green">
+        <div className="wrap grid">
+          <div>
+            <div className="label">Academy & consulting</div>
+            <h2>
+              From player
+              <br />
+              to builder.
+            </h2>
+            <p>
+              I co-founded Balance Cricket Academy in 2017, later renamed
+              GETABAT Cricket Academy. While playing, I coached students and
+              managed admissions and day-to-day operations.
+            </p>
+            <p>
+              I welcome consulting enquiries about academy planning, coaching
+              coordination and player development.
+            </p>
+            <Link className="text" to="/coaching">
+              Academy & qualifications ↗
             </Link>
           </div>
-          {children && <div className="home-preview-detail">{children}</div>}
+          <div className="facts">
+            {[
+              ["2017", "Academy co-founder"],
+              ["~50", "Students during the management period"],
+              ["ICC", "Coaching Foundation Certificate"],
+            ].map(([a, b]) => (
+              <div key={a}>
+                <b>{a}</b>
+                {b}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section id="home-cricket-industry" className="tint">
+        <div className="wrap grid venture">
+          <div className="brand">
+            <img loading="lazy" src="/images/khelxi.svg" alt="KhelXI Sports" />
+            <small>Founder · In development</small>
+          </div>
+          <div>
+            <div className="label">Cricket entrepreneurship</div>
+            <h2>Building KhelXI.</h2>
+            <p>
+              I’m developing KhelXI Sports with an initial focus on sportswear,
+              drawing on my playing experience and interest in cricket
+              equipment. The brand has yet to launch commercially.
+            </p>
+            <Social ids={[6, 7, 8]} />
+            <div id="sportsgood">
+              <b>Sportsgood</b>
+              <p>
+                I previously co-founded this cricket apparel and equipment
+                venture, working across sourcing, manufacturing coordination and
+                sales.
+              </p>
+              <Social ids={[5]} />
+              <Link className="text" to="/cricket-industry">
+                Explore both ventures ↗
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="it-experience">
+        <div className="wrap grid lead">
+          <img
+            loading="lazy"
+            srcSet="/images/profile-480.webp 480w, /images/kadam-shah-about.webp 1200w" sizes="(max-width:740px) 60vw, 340px" src="/images/kadam-shah-about.webp"
+            alt="Kadam Shah"
+          />
+          <div>
+            <div className="label">Professional Journey & Leadership</div>
+            <h2>
+              Experience
+              <br />
+              beyond cricket.
+            </h2>
+            <p>
+              Over 15 years in IT shaped how I manage teams, plan projects and
+              check quality. I bring those skills to conversations about academy
+              operations and sports technology.
+            </p>
+            <div className="skills">
+              {[
+                "Project management",
+                "Agile leadership",
+                "Quality assurance",
+                "Business operations",
+              ].map((t) => (
+                <b key={t}>{t}</b>
+              ))}
+            </div>
+            <Link to="/it-experience" className="text">
+              View professional journey ↗
+            </Link>
+          </div>
+        </div>
+      </section>
+      <ContactBand />
+    </>
+  );
+}
+
+function ContactBand() {
+  return (
+    <section id="home-contact" className="contact-band">
+      <div className="wrap row">
+        <div>
+          <h2>Let’s talk cricket.</h2>
+          <p>
+            For academies, associations, sports organisations and cricket
+            businesses.
+          </p>
+          <div className="actions">
+            <Social ids={[0, 3]} />
+            <WhatsApp />
+          </div>
+        </div>
+        <div>
+          <Link className="btn" to="/contact">
+            Discuss a collaboration
+          </Link>
+          <br />
+          <a className="text" href="mailto:kadamshahcric@gmail.com">
+            kadamshahcric@gmail.com
+          </a>
         </div>
       </div>
     </section>
   );
 }
-
-function HomePage() {
-  return (
-    <>
-      <Hero />
-
-      <HomePreview
-        id="home-about"
-        eyebrow="PROFILE"
-        title="About Me"
-        summary="Kadam Shah began his cricket journey in 2002 at Sardar Patel Stadium in Ahmedabad. His cricket and professional experience inform his interest in contributing to the wider game."
-        to="/about"
-        linkText="Read More"
-        surface
-      />
-
-      <HomePreview
-        id="home-playing-career"
-        eyebrow="PLAYING CAREER"
-        title="My Cricket Journey"
-        summary="Selected milestones from Kadam Shah’s playing background."
-        to="/playing-career"
-        linkText="Explore Playing Career"
-      >
-        <ul className="home-preview-list">
-          <li>Under-14 National School Games participation, 2002–03.</li>
-          <li>Ahmedabad District and Gujarat University representation.</li>
-          <li>KKR selection trials in Ahmedabad.</li>
-          <li>2011 Cricket World Cup net-bowling experience.</li>
-        </ul>
-      </HomePreview>
-
-      <HomePreview
-        id="home-achievements"
-        eyebrow="AWARDS"
-        title="Recognition & Achievements"
-        summary="Two CBCA awards recognising run-scoring and wicket-taking."
-        to="/achievements"
-        linkText="View Achievements"
-        surface
-      >
-        <div className="home-award-previews">
-          <article className="home-award-preview">
-            <img
-              src={highestRunAward}
-              alt="Kadam Shah receiving the CBCA Highest Run Scorer Award from Narendra Modi."
-              loading="lazy"
-            />
-            <h3>Highest Run Scorer</h3>
-            <p>CBCA Awards · 2010–2011</p>
-          </article>
-          <article className="home-award-preview">
-            <img
-              src={highestWicketAward}
-              alt="Kadam Shah receiving the CBCA Highest Wicket Taker Award from Narhari Amin."
-              loading="lazy"
-            />
-            <h3>Highest Wicket Taker</h3>
-            <p>CBCA Awards · 2012–2013</p>
-          </article>
-        </div>
-      </HomePreview>
-
-      <HomePreview
-        id="home-coaching"
-        eyebrow="ACADEMY"
-        title="Coaching & Academy Experience"
-        summary="Balance Cricket Academy, later GETABAT Cricket Academy, with academy management and coaching experience."
-        to="/coaching"
-        linkText="Explore Coaching"
-      >
-        <ul className="home-preview-list">
-          <li>ICC Coaching Foundation Certificate.</li>
-          <li>Cricket Coach Skills qualification.</li>
-        </ul>
-      </HomePreview>
-
-      <HomePreview
-        id="home-cricket-industry"
-        eyebrow="INDUSTRY"
-        title="Cricket Industry & Entrepreneurship"
-        summary="Experience and interests across cricket business and brand development."
-        to="/cricket-industry"
-        linkText="Explore Cricket Industry"
-        surface
-      >
-        <ul className="home-preview-list">
-          <li>Sportsgood — past cricket venture.</li>
-          <li>KhelXI Sports — early-stage brand initiative in development.</li>
-        </ul>
-      </HomePreview>
-
-      <HomePreview
-        id="home-it-experience"
-        eyebrow="IT EXPERIENCE"
-        title="Technology & Professional Experience"
-        summary="More than 15 years of experience in the IT industry."
-        to="/it-experience"
-        linkText="View IT Experience"
-      >
-        <ul className="home-preview-list">
-          <li>Project management and quality assurance.</li>
-          <li>Agile practice and team collaboration.</li>
-        </ul>
-      </HomePreview>
-
-      <HomePreview
-        id="home-contact"
-        eyebrow="CONTACT"
-        title="Let's Connect"
-        summary="Open to conversations about cricket development, academy operations, sports management and cricket-related collaborations."
-        to="/contact"
-        linkText="Contact Me"
-        surface
-      />
-    </>
-  );
-}
-
-export default HomePage;

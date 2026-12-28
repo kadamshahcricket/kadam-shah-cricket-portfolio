@@ -1,74 +1,43 @@
-import { NavLink, useInRouterContext } from 'react-router';
-
-const currentYear = new Date().getFullYear();
-
-function RouteLink({ to, fallbackHref, className, children }) {
-  const insideRouter = useInRouterContext();
-
-  if (!insideRouter) {
-    return (
-      <a href={fallbackHref} className={className}>
-        {children}
-      </a>
-    );
-  }
-
+import { Link, NavLink } from "react-router";
+import Social from "../components/Social";
+import WhatsApp from "./WhatsApp";
+const year = new Date().getFullYear();
+export default function Footer() {
   return (
-    <NavLink
-      to={to}
-      end
-      className={({ isActive }) => [className, isActive && 'active'].filter(Boolean).join(' ')}
-    >
-      {children}
-    </NavLink>
+    <>
+      <footer className="footer">
+        <div className="wrap">
+          <div className="row">
+            <div>
+              <Link className="word" to="/">
+                KADAM <span>SHAH.</span>
+              </Link>
+              <p>Former cricketer · Founder of KhelXI Sports</p>
+            </div>
+            <div className="foot">
+              <NavLink to="/playing-career">Playing Career</NavLink>
+              <Link to="/about">My journey</Link>
+              <Link to="/achievements">Awards</Link>
+              <Link to="/cricket-industry">KhelXI Sports</Link>
+              <Link to="/#sportsgood">Sportsgood</Link>
+              <Link to="/contact">Contact</Link>
+            </div>
+          </div>
+          <div className="row">
+            <small>© {year} Kadam Shah</small>
+            <Social ids={[1, 2, 3, 4]} />
+            <button
+              onClick={() => {
+                window.scrollTo({ top: 0 });
+                document.getElementById("top").focus();
+              }}
+            >
+              Back to top ↑
+            </button>
+          </div>
+        </div>
+      </footer>
+      <WhatsApp floating />
+    </>
   );
 }
-
-function Footer() {
-  return (
-    <footer className="footer">
-
-      <div className="footer-container">
-
-        {/* Brand Identity */}
-        <div className="footer-brand">
-          <RouteLink to="/" fallbackHref="#home" className="footer-logo">
-            KADAM<span>SHAH</span>
-          </RouteLink>
-
-          <p>
-            A journey through cricket, leadership,
-            coaching and sports entrepreneurship.
-          </p>
-        </div>
-
-        {/* Footer Navigation */}
-        <div className="footer-navigation">
-          <h3>Explore</h3>
-
-          <RouteLink to="/" fallbackHref="#home">Home</RouteLink>
-          <RouteLink to="/about" fallbackHref="#about">About</RouteLink>
-          <RouteLink to="/playing-career" fallbackHref="#playing-career">Playing Career</RouteLink>
-          <RouteLink to="/achievements" fallbackHref="#achievements">Achievements</RouteLink>
-          <RouteLink to="/coaching" fallbackHref="#coaching">Coaching</RouteLink>
-          <RouteLink to="/cricket-industry" fallbackHref="#cricket-industry">Cricket Industry</RouteLink>
-          <RouteLink to="/it-experience" fallbackHref="#it-experience">IT Experience</RouteLink>
-          <RouteLink to="/contact" fallbackHref="#contact">Contact</RouteLink>
-        </div>
-
-      </div>
-
-      {/* Copyright */}
-      <div className="footer-bottom">
-        <p>
-          © {currentYear} Kadam Shah. All rights reserved.
-        </p>
-
-        <p>Built with passion for cricket.</p>
-      </div>
-
-    </footer>
-  );
-}
-
-export default Footer;
