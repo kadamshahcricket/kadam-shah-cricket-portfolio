@@ -98,6 +98,27 @@ test('robots.txt and sitemap expose the approved public routes', async ({ reques
 test('homepage previews and Hero calls to action reach their pages', async ({ page }) => {
   await page.goto('/');
 
+  const heroImage = page.getByRole('img', {
+    name: 'Kadam Shah in cricket whites tossing a red cricket ball on a cricket ground.',
+  });
+  await expect(heroImage).toHaveAttribute('src', '/images/kadam-shah-cricket-hero.webp');
+  await expect(heroImage).toHaveAttribute('width', '1200');
+  await expect(heroImage).toHaveAttribute('height', '1600');
+  await expect(heroImage).toHaveAttribute('fetchpriority', 'high');
+  await expect.poll(() => heroImage.evaluate((image) => image.complete && image.naturalWidth === 1200
+    && image.naturalHeight === 1600)).toBe(true);
+  await expect(page.getByText(/Cricketer.*Cricket Coach in Development.*Cricket Entrepreneur/)).toBeVisible();
+  await expect(page.getByText(/My cricket journey began in 2002\. I bring experience in competitive cricket/))
+    .toBeVisible();
+  const highlights = page.getByRole('list', { name: 'Career highlights' });
+  await expect(highlights.getByRole('listitem')).toHaveCount(3);
+  await expect(highlights).toContainText('2002');
+  await expect(highlights).toContainText('Cricket journey began');
+  await expect(highlights).toContainText('2011');
+  await expect(highlights).toContainText('Cricket World Cup net bowler');
+  await expect(highlights).toContainText('15+');
+  await expect(highlights).toContainText('Years in IT');
+
   const previewLinks = [
     ['Read More', '/about'],
     ['Explore Playing Career', '/playing-career'],
@@ -152,7 +173,7 @@ test('About portrait loads and follows the responsive intro layout', async ({ pa
   expect(desktopLayout.imageLeft).toBeGreaterThanOrEqual(desktopLayout.introRight);
 });
 
-test('Hero spacing stays content-led across viewport sizes and themes', async ({ page }) => {
+test('Hero stays responsive across viewport sizes and themes', async ({ page }) => {
   const viewports = [
     [320, 568], [390, 844], [440, 956], [768, 1024],
     [1024, 768], [1366, 768], [1440, 900],
@@ -165,13 +186,29 @@ test('Hero spacing stays content-led across viewport sizes and themes', async ({
       await page.goto('/');
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
       await expect(page.getByRole('heading', { name: 'Kadam Shah', level: 1 })).toBeVisible();
+      const image = page.getByRole('img', { name: 'Kadam Shah in cricket whites tossing a red cricket ball on a cricket ground.' });
+      await expect.poll(() => image.evaluate((element) => element.complete && element.naturalWidth > 0)).toBe(true);
+      await expect(page.getByRole('link', { name: 'Explore My Journey' })).toBeVisible();
+      await expect(page.getByRole('link', { name: 'Contact Me', exact: true }).first()).toBeVisible();
 
       const layout = await page.evaluate(() => {
         const navbarBottom = document.querySelector('.navbar').getBoundingClientRect().bottom;
         const headingTop = document.querySelector('.hero h1').getBoundingClientRect().top;
+        const heroContent = document.querySelector('.hero-content').getBoundingClientRect();
+        const heroImage = document.querySelector('.hero-photo img').getBoundingClientRect();
+        const actions = document.querySelector('.hero-buttons').getBoundingClientRect();
+        const highlights = document.querySelector('.hero-highlights').getBoundingClientRect();
         return {
           gap: Math.round(headingTop - navbarBottom),
           overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+          contentRight: heroContent.right,
+          imageLeft: heroImage.left,
+          imageTop: heroImage.top,
+          imageBottom: heroImage.bottom,
+          actionsBottom: actions.bottom,
+          highlightsTop: highlights.top,
+          heroHeadingFits: document.querySelector('.hero h1').scrollWidth
+            <= document.querySelector('.hero h1').clientWidth,
         };
       });
       const spacingRange = width <= 768 ? [28, 54] : width <= 900 ? [36, 70] : [60, 100];
@@ -179,6 +216,16 @@ test('Hero spacing stays content-led across viewport sizes and themes', async ({
       expect(layout.gap, `${width}x${height} ${theme} navbar-to-Hero gap`).toBeGreaterThanOrEqual(spacingRange[0]);
       expect(layout.gap, `${width}x${height} ${theme} navbar-to-Hero gap`).toBeLessThanOrEqual(spacingRange[1]);
       expect(layout.overflow, `${width}x${height} ${theme} horizontal overflow`).toBe(false);
+      expect(layout.heroHeadingFits, `${width}x${height} ${theme} Hero heading clipping`).toBe(true);
+      expect(layout.highlightsTop, `${width}x${height} ${theme} highlights follow the image`)
+        .toBeGreaterThanOrEqual(layout.imageBottom);
+      if (width <= 900) {
+        expect(layout.imageTop, `${width}x${height} ${theme} image follows the CTAs`)
+          .toBeGreaterThanOrEqual(layout.actionsBottom);
+      } else {
+        expect(layout.imageLeft, `${width}x${height} ${theme} image sits to the right of text`)
+          .toBeGreaterThanOrEqual(layout.contentRight);
+      }
     }
   }
 });
