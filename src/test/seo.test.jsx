@@ -9,49 +9,57 @@ const routes = [
   [
     "/",
     "Kadam Shah",
-    "Kadam Shah | Former Cricketer, Cricket Consultant & Cricket Entrepreneur",
+    "Kadam Shah | Cricket Coach in Ahmedabad & Online Mentor",
+    "Meet Kadam Shah, former competitive cricketer, cricket coach and mentor in Ahmedabad and founder of KhelXI Sports. Explore his career and hybrid coaching services.",
   ],
   [
     "/about",
     "About Kadam Shah",
-    "About Kadam Shah | Cricket and Professional Journey",
+    "About Kadam Shah | Cricketer, Coach & Entrepreneur",
+    "Meet Kadam Shah, a former competitive cricketer, cricket coach and mentor from Ahmedabad, academy co-founder and founder of KhelXI Sports.",
   ],
   [
     "/playing-career",
-    "Cricket Journey",
-    "Playing Career | Kadam Shah Cricket Portfolio",
+    "My Cricket Journey Since 2002",
+    "Playing Career & Cricket Journey | Kadam Shah",
+    "Explore Kadam Shah's cricket career since 2002, Gujarat age-group and university cricket, KKR Talent Hunt selection and 2011 World Cup net-bowling experience.",
   ],
   [
     "/achievements",
-    "Achievements & Recognition",
-    "Cricket Awards and Achievements | Kadam Shah",
+    "Cricket Honours & Achievements",
+    "Cricket Achievements & Awards | Kadam Shah",
+    "Discover Kadam Shah's cricket achievements, including CBCA Leading Run-Scorer and Leading Wicket-Taker awards, team honours and representative cricket milestones.",
   ],
   [
     "/coaching",
-    "Coaching & Academy Journey",
-    "Cricket Coaching and Academy Experience | Kadam Shah",
+    "Cricket Coaching & Mentoring in Ahmedabad",
+    "Cricket Coach in Ahmedabad & Online Mentor | Kadam Shah",
+    "Personal cricket coaching in Ahmedabad, fast-bowling training, batting fundamentals, video analysis and online cricket mentoring with Kadam Shah.",
   ],
   [
     "/cricket-industry",
     "Cricket Industry & Entrepreneurship",
-    "Cricket Industry and Entrepreneurship | Kadam Shah",
+    "Cricket Industry & Entrepreneurship | Kadam Shah",
+    "Explore Kadam Shah's cricket industry experience, Sportsgood journey, KhelXI Sports venture and collaboration interests in equipment, sportswear and technology.",
   ],
   [
     "/it-experience",
-    "Professional Journey & Leadership",
-    "Professional Journey & Leadership | Kadam Shah",
+    "IT Experience & Leadership",
+    "IT Experience & Sports Leadership | Kadam Shah",
+    "Explore Kadam Shah's nearly 15 years of IT experience in quality assurance, Agile and project management, with potential applications in cricket operations and sports management.",
   ],
   [
     "/contact",
-    "Have a Conversation",
-    "Contact Kadam Shah | Cricket and Sports Collaboration",
+    "Let's Talk Cricket.",
+    "Contact Kadam Shah | Cricket Coach in Ahmedabad",
+    "Contact Kadam Shah for personal cricket coaching in Ahmedabad, online cricket mentoring, academy development guidance and cricket business opportunities.",
   ],
 ];
 
 describe("search metadata and page semantics", () => {
   it.each(routes)(
     "sets a unique title, description and canonical URL for %s",
-    async (path, heading, title) => {
+    async (path, heading, title, description) => {
       render(
         <MemoryRouter initialEntries={[path]}>
           <App />
@@ -66,9 +74,9 @@ describe("search metadata and page semantics", () => {
         }),
       ).toBeTruthy();
       await waitFor(() => expect(document.title).toBe(title));
-      expect(
-        document.querySelector('meta[name="description"]')?.content.length,
-      ).toBeGreaterThan(40);
+      expect(document.querySelector('meta[name="description"]')?.content).toBe(
+        description,
+      );
       expect(document.querySelector('link[rel="canonical"]')?.href).toBe(
         `${SITE_URL}${path}`,
       );

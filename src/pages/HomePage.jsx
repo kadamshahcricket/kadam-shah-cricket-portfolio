@@ -1,204 +1,376 @@
 import { Link } from "react-router";
-import Social from "../components/Social";
 import Hero from "../sections/Hero";
 import Achievements from "../sections/Achievements";
-import WhatsApp from "../components/WhatsApp";
+import Social from "../components/Social";
+import { Actions, Brand, ContactDetails } from "../components/Actions";
 export default function HomePage() {
   return (
     <>
       <Hero />
-      <section className="tint" id="playing-career">
+      <section id="coaching" className="tint">
         <div className="wrap">
-          <div className="row heading">
-            <div>
-              <div className="label">Playing career</div>
-              <h2>Built on the game.</h2>
-            </div>
-            <p>
-              Right-arm fast bowler. Bowling-first all-rounder. A journey
-              through representative and competitive cricket.
-            </p>
+          <h2>Cricket Coaching & Mentoring Services</h2>
+          <p>
+            I offer personalised cricket coaching in Ahmedabad and online
+            mentoring for beginners, developing players and adults. My approach
+            focuses on strong fundamentals, individual feedback and purposeful
+            practice.
+          </p>
+          <div className="copy-grid">
+            <article>
+              <h3>Personal Cricket Coaching</h3>
+              <p>
+                Individual sessions tailored to a player's ability and goals.
+              </p>
+            </article>
+            <article>
+              <h3>Fast-Bowling Coaching</h3>
+              <p>
+                Rhythm, control, accuracy, body positioning and workload
+                awareness.
+              </p>
+            </article>
+            <article>
+              <h3>Batting Fundamentals</h3>
+              <p>Stance, balance, footwork and shot selection.</p>
+            </article>
+            <article>
+              <h3>Online Cricket Mentoring</h3>
+              <p>
+                Personal video sessions and development guidance across India
+                and internationally.
+              </p>
+            </article>
+            <article>
+              <h3>Cricket Video Analysis</h3>
+              <p>Feedback on recorded bowling and batting practice.</p>
+            </article>
+            <article>
+              <h3>Cricket Career Guidance</h3>
+              <p>Practical guidance for players and parents.</p>
+            </article>
+            <article>
+              <h3>Academy Development Guidance</h3>
+              <p>
+                Training programme planning, admissions and operational
+                guidance.
+              </p>
+            </article>
           </div>
+          <p>
+            Available by appointment across Ahmedabad (Sardar Patel Stadium),
+            with online mentoring worldwide. Individual, group and online
+            formats; Gujarati, Hindi and English; generally from around age 5–6
+            depending on readiness. Fees discussed during enquiry.
+          </p>
+          <Actions ids={["coach", "book"]} />
+        </div>
+      </section>
+      <section id="playing-career" className="">
+        <div className="wrap">
+          <h2>My Cricket Journey</h2>
           <div className="grid">
             <div className="feature green">
-              <small>A defining moment</small>
-              <strong>2011</strong>
-              <h3>Inside the World Cup nets.</h3>
               <p>
-                The Gujarat Cricket Association selected me to bowl in the nets
-                during the ICC Cricket World Cup.
+                I began cricket training in 2002 at Sardar Patel Stadium in
+                Ahmedabad. As a right-arm fast bowler and bowling-first
+                all-rounder, I progressed through age-group, district,
+                university and competitive cricket.
               </p>
             </div>
             <div>
-              {[
-                [
-                  "2002",
-                  "The beginning",
-                  "I began training at Sardar Patel Stadium in Ahmedabad under Valera Sir.",
-                ],
-                [
-                  "Age group",
-                  "Representative cricket",
-                  "I represented Gujarat at the Under-14 National School Games and went on to play for Ahmedabad District and Gujarat University.",
-                ],
-                [
-                  "Trials",
-                  "KKR selection experience",
-                  "I attended Kolkata Knight Riders selection trials in Ahmedabad and received a Certificate of Participation.",
-                ],
-                [
-                  "2011",
-                  "National team net sessions",
-                  "I bowled in the nets for Australia, Zimbabwe, New Zealand, India and the West Indies, during the 2011 ICC Cricket World Cup. My role was limited to practice sessions.",
-                ],
-              ].map(([date, title, body], i) => (
-                <details key={date} name="timeline" open={i === 0}>
-                  <summary>
-                    <small>{date}</small>
-                    {title}
-                  </summary>
-                  <p>{body}</p>
-                </details>
-              ))}
-              <Link className="text" to="/playing-career">
-                Complete playing career ↗
-              </Link>
+              <details name="timeline" open>
+                <summary>
+                  <small>2002–03</small>Gujarat Under-14 Representation
+                </summary>
+                <p>National School Games, Vijayawada, January 2003.</p>
+              </details>
+              <details name="timeline">
+                <summary>
+                  <small>2003 & 2004</small>Gujarat Under-15 Selection Trials
+                </summary>
+                <p>
+                  Attended state Under-15 selection trials in two consecutive
+                  years.
+                </p>
+              </details>
+              <details name="timeline">
+                <summary>
+                  <small>2008</small>Kolkata Knight Riders Talent Hunt
+                </summary>
+                <p>
+                  Selected for the Talent Hunt held on 2–3 September in
+                  Ahmedabad.
+                </p>
+              </details>
+              <details name="timeline">
+                <summary>
+                  <small>2011</small>ICC Cricket World Cup Net-Bowling
+                </summary>
+                <p>
+                  Selected through the Gujarat Cricket Association for
+                  net-bowling duties.
+                </p>
+              </details>
+              <details name="timeline">
+                <summary>
+                  <small></small>District & University Cricket
+                </summary>
+                <p>Representative and competitive cricket experience.</p>
+              </details>
+              <Actions ids={["career"]} />
             </div>
           </div>
         </div>
       </section>
       <Achievements preview />
-      <section id="coaching" className="green">
-        <div className="wrap grid">
-          <div>
-            <div className="label">Academy & consulting</div>
-            <h2>
-              From player
-              <br />
-              to builder.
-            </h2>
-            <p>
-              I co-founded Balance Cricket Academy in 2017, later renamed
-              GETABAT Cricket Academy. While playing, I coached students and
-              managed admissions and day-to-day operations.
-            </p>
-            <p>
-              I welcome consulting enquiries about academy planning, coaching
-              coordination and player development.
-            </p>
-            <Link className="text" to="/coaching">
-              Academy & qualifications ↗
-            </Link>
-          </div>
-          <div className="facts">
-            {[
-              ["2017", "Academy co-founder"],
-              ["~50", "Students during the management period"],
-              ["ICC", "Coaching Foundation Certificate"],
-            ].map(([a, b]) => (
-              <div key={a}>
-                <b>{a}</b>
-                {b}
+      <section id="academy" className="green">
+        <div className="wrap">
+          <h2>Coaching Philosophy & Academy Experience</h2>
+          <div className="grid">
+            <div>
+              <p>
+                Cricket is a team game built on discipline, focus, respect and
+                strong fundamentals. I believe young players should develop
+                their skills through purposeful practice and learn to understand
+                their own abilities, rather than chase immediate results or
+                force pace.
+              </p>
+              <h3>Balance Cricket Academy — Later GETABAT Cricket Academy</h3>
+              <p>
+                In April 2017, I co-founded Balance Cricket Academy, later
+                renamed GETABAT Cricket Academy. Alongside playing, I coached,
+                handled student admissions and contributed to daily academy
+                operations.
+              </p>
+              <p>
+                At its peak the academy had roughly 50 students. Maintaining
+                facilities, nets, ground staff and a positive learning
+                environment taught me what academy development requires beyond
+                coaching.
+              </p>
+              <Link className="text" to="/coaching">
+                Explore Coaching & Mentoring
+              </Link>
+            </div>
+            <div className="facts">
+              <div>
+                <b>2017</b>Academy Co-founded
               </div>
-            ))}
+              <div>
+                <b>~50</b>Students at Peak
+              </div>
+              <div>
+                ICC Coaching Foundation Certificate — completed 17 December
+                2026.
+              </div>
+            </div>
           </div>
         </div>
       </section>
       <section id="home-cricket-industry" className="tint">
-        <div className="wrap grid venture">
-          <div className="brand">
-            <img loading="lazy" src="/images/khelxi.svg" alt="KhelXI Sports" />
-            <small>Founder · In development</small>
-          </div>
-          <div>
-            <div className="label">Cricket entrepreneurship</div>
-            <h2>Building KhelXI.</h2>
-            <p>
-              I’m developing KhelXI Sports with an initial focus on sportswear,
-              drawing on my playing experience and interest in cricket
-              equipment. The brand has yet to launch commercially.
-            </p>
-            <Social ids={[6, 7, 8]} />
-            <div id="sportsgood">
-              <b>Sportsgood</b>
-              <p>
-                I previously co-founded this cricket apparel and equipment
-                venture, working across sourcing, manufacturing coordination and
-                sales.
-              </p>
-              <Social ids={[5]} />
-              <Link className="text" to="/cricket-industry">
-                Explore both ventures ↗
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section id="it-experience">
-        <div className="wrap grid lead">
-          <img
-            loading="lazy"
-            srcSet="/images/profile-480.webp 480w, /images/kadam-shah-about.webp 1200w" sizes="(max-width:740px) 60vw, 340px" src="/images/kadam-shah-about.webp"
-            alt="Kadam Shah"
-          />
-          <div>
-            <div className="label">Professional Journey & Leadership</div>
-            <h2>
-              Experience
-              <br />
-              beyond cricket.
-            </h2>
-            <p>
-              Over 15 years in IT shaped how I manage teams, plan projects and
-              check quality. I bring those skills to conversations about academy
-              operations and sports technology.
-            </p>
-            <div className="skills">
-              {[
-                "Project management",
-                "Agile leadership",
-                "Quality assurance",
-                "Business operations",
-              ].map((t) => (
-                <b key={t}>{t}</b>
-              ))}
-            </div>
-            <Link to="/it-experience" className="text">
-              View professional journey ↗
-            </Link>
-          </div>
-        </div>
-      </section>
-      <ContactBand />
-    </>
-  );
-}
-
-function ContactBand() {
-  return (
-    <section id="home-contact" className="contact-band">
-      <div className="wrap row">
-        <div>
-          <h2>Let’s talk cricket.</h2>
+        <div className="wrap">
+          <h2>Cricket Industry & Entrepreneurship</h2>
           <p>
-            For academies, associations, sports organisations and cricket
-            businesses.
+            My involvement in cricket extends beyond playing and coaching.
+            Through my entrepreneurial journey, I have gained practical
+            experience in cricket equipment, sportswear, product sourcing and
+            business operations.
           </p>
-          <div className="actions">
-            <Social ids={[0, 3]} />
-            <WhatsApp />
+          <div className="grid venture">
+            <div>
+              <Brand />
+              <Social ids={[6, 7]} />
+            </div>
+            <div>
+              <h3>Founder · In development — Building KhelXI Sports</h3>
+              <p>
+                I founded KhelXI Sports to bring my cricket experience and
+                understanding of sports products into an independent brand. The
+                initial focus is sportswear, with potential opportunities in
+                cricket equipment and the wider sports industry.
+              </p>
+              <p>
+                The brand is currently in development and has not yet
+                commercially launched.
+              </p>
+              <Actions ids={["visit"]} />
+              <div id="sportsgood">
+                <h3>2012–2018/19 · Previous venture — Sportsgood</h3>
+                <p>
+                  I co-founded Sportsgood, a cricket apparel and equipment
+                  venture where I gained hands-on experience in product
+                  sourcing, supplier coordination, manufacturing, sales and
+                  customer relationships.
+                </p>
+                <Social ids={[5]} />
+              </div>
+            </div>
           </div>
+          <h3>Professional Collaboration Areas</h3>
+          <p>
+            I am open to working with cricket academies, clubs, manufacturers
+            and sports businesses in areas that combine my cricket experience,
+            entrepreneurial background and technology expertise.
+          </p>
+          <div className="copy-grid">
+            <article>
+              <h3>Cricket Equipment & Sportswear</h3>
+              <p>
+                Product sourcing, custom teamwear, supplier relationships and
+                manufacturing coordination.
+              </p>
+            </article>
+            <article>
+              <h3>Sports Business Partnerships</h3>
+              <p>
+                Exploring collaboration opportunities with manufacturers,
+                cricket academies, clubs and sports businesses.
+              </p>
+            </article>
+            <article>
+              <h3>Sports Technology</h3>
+              <p>
+                Exploring practical digital solutions for cricket organisations,
+                academy operations and player development.
+              </p>
+            </article>
+          </div>
+          <Actions ids={["ventures"]} />
         </div>
-        <div>
-          <Link className="btn" to="/contact">
-            Discuss a collaboration
-          </Link>
-          <br />
-          <a className="text" href="mailto:kadamshahcric@gmail.com">
-            kadamshahcric@gmail.com
-          </a>
+      </section>
+      <section id="it-experience" className="">
+        <div className="wrap">
+          <h2>Professional Journey & Leadership</h2>
+          <div className="grid lead">
+            <img
+              loading="lazy"
+              srcSet="/images/profile-480.webp 480w, /images/kadam-shah-about.webp 1200w"
+              sizes="(max-width:740px) 60vw, 340px"
+              width="1200"
+              height="1798"
+              src="/images/kadam-shah-about.webp"
+              alt="Kadam Shah"
+            />
+            <div>
+              <p>
+                My professional journey extends beyond the cricket field.
+                Alongside my involvement in cricket, I spent nearly 15 years in
+                the IT industry, progressing through SEO, quality assurance,
+                Agile delivery and project management.
+              </p>
+              <p>
+                Working with diverse teams and managing complex projects taught
+                me the importance of discipline, planning, accountability and
+                continuous improvement. These are qualities I value equally in
+                cricket.
+              </p>
+              <p>
+                I see opportunities to bring this experience into academy
+                operations, player development programmes, sports business
+                management and practical technology solutions for cricket
+                organisations.
+              </p>
+              <p>
+                ~15 Years of IT Experience; 3+ Years in Project Management &
+                Agile; Certified ScrumMaster (CSM).
+              </p>
+            </div>
+          </div>
+          <h3>Professional capabilities</h3>
+          <div className="copy-grid">
+            <article>
+              <h3>Leadership & Team Management</h3>
+              <p>
+                Team coordination, communication, responsibility and creating a
+                disciplined working environment.
+              </p>
+            </article>
+            <article>
+              <h3>Planning & Operations</h3>
+              <p>
+                Structured training programmes, academy administration, resource
+                planning and operational improvement.
+              </p>
+            </article>
+            <article>
+              <h3>Technology & Digital Solutions</h3>
+              <p>
+                Exploring digital tools for player progress tracking, academy
+                management and cricket business operations.
+              </p>
+            </article>
+          </div>
+          <Actions ids={["it"]} />
         </div>
-      </div>
-    </section>
+      </section>
+      <section id="home-contact" className="contact-band">
+        <div className="wrap">
+          <h2>Let's Talk Cricket.</h2>
+          <div className="grid">
+            <div>
+              <p>
+                Whether you are a parent looking for the right cricket coach for
+                your child, a player looking to improve your game, or a cricket
+                organisation exploring new opportunities, I would be happy to
+                hear from you.
+              </p>
+              <p>
+                I offer personal cricket coaching in Ahmedabad and online
+                cricket mentoring for players across India and internationally.
+                I am also open to academy development, sports business
+                collaborations and professional opportunities within the cricket
+                industry.
+              </p>
+              <p>
+                Location: Ahmedabad, Gujarat, India. In-person coaching across
+                Ahmedabad · Sardar Patel Stadium.
+              </p>
+              <p>
+                Online Mentoring: India & International. Individual video
+                sessions and practice-video feedback.
+              </p>
+              <ContactDetails />
+              <Social ids={[0, 3]} />
+            </div>
+            <div>
+              <h3>Areas of Opportunity</h3>
+              <p>
+                Cricket Coaching & Mentoring — Personal coaching, fast-bowling
+                development, batting fundamentals, video analysis and cricket
+                career guidance.
+              </p>
+              <p>
+                Academy Development — Training programme planning, academy
+                development and operational guidance.
+              </p>
+              <p>
+                Business Collaborations — Cricket equipment, sportswear, sports
+                technology and industry partnerships.
+              </p>
+              <p>
+                Professional Opportunities — Coaching, cricket operations,
+                sports management and international cricket industry
+                opportunities.
+              </p>
+            </div>
+          </div>
+          <p>
+            Coaching by appointment · Gujarati, Hindi and English · Children and
+            adults · Individual, group and online sessions.
+          </p>
+          <p>
+            For coaching enquiries, please share the player's age, current
+            playing level, areas they wish to improve and preference for
+            in-person or online sessions.
+          </p>
+          <p>
+            For children, enquiries should be made by a parent or guardian.
+            Please do not include sensitive personal or medical information.
+          </p>
+          <Actions ids={["book", "email"]} />
+        </div>
+      </section>
+    </>
   );
 }

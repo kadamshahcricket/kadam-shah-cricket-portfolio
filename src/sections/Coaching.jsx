@@ -1,123 +1,395 @@
-function Coaching() {
-  const coachingResponsibilities = [
-    {
-      number: "01",
-      title: "Player Development",
-      description:
-        "Worked with players as part of the academy coaching experience.",
-    },
-    {
-      number: "02",
-      title: "Training Sessions",
-      description:
-        "Personally conducted cricket coaching sessions while continuing to play.",
-    },
-    {
-      number: "03",
-      title: "Admissions & Operations",
-      description:
-        "Managed student admissions and academy operations alongside playing.",
-    },
-    {
-      number: "04",
-      title: "Academy Experience",
-      description:
-        "Approximately 50 students across the academy management period.",
-    },
-  ];
-
-  const professionalLearning = [
-    {
-      title: "ICC Coaching Foundation Certificate",
-      detail: "Completed 17 December 2026.",
-    },
-    {
-      title: "Cricket Coach Skills Programme",
-      detail: "Completed through Beep Learning and passed the skill test.",
-    },
-    {
-      title: "Sports Management Course",
-      detail: "Completed a course through Beep.",
-    },
-  ];
-
+import { Actions } from "../components/Actions";
+export default function Coaching() {
   return (
     <section id="coaching" className="coaching-section">
-      <div className="coaching-container">
-        <div className="coaching-heading">
-          <p className="section-label">COACHING & ACADEMY MANAGEMENT</p>
-
-          <h1>
-            Coaching & <span>Academy Journey</span>
-          </h1>
-
-          <p className="coaching-role">Cricket Coach in Development</p>
-          <p>
-            Practical coaching experience and academy management alongside
-            continued playing, supported by ongoing professional learning.
-          </p>
+      <div className="label">Ahmedabad · Online & In-Person</div>
+      <h1>Cricket Coaching & Mentoring in Ahmedabad</h1>
+      <strong>
+        Strong fundamentals. Better understanding. Purposeful practice.
+      </strong>
+      <p>
+        Whether you are beginning your cricket journey, looking to improve your
+        bowling or batting, or seeking guidance to progress in competitive
+        cricket, I offer personalised coaching and mentoring based on my playing
+        and academy experience.
+      </p>
+      <p>
+        My approach focuses on understanding each player's abilities,
+        strengthening their fundamentals and supporting their development
+        through structured practice and individual feedback.
+      </p>
+      <p>
+        Highlights: In-person across Ahmedabad; online mentoring worldwide;
+        children, juniors and adults; Gujarati, Hindi and English.
+      </p>
+      <Actions ids={["book", "requirements"]} />
+      <section aria-label="Cricket Coaching & Mentoring Services">
+        <h2>Cricket Coaching & Mentoring Services</h2>
+        <div className="copy-grid">
+          <article>
+            <h3>Personal Cricket Coaching</h3>
+            <p>
+              Individual coaching tailored to a player's current ability,
+              technical needs and development goals. Cricket fundamentals;
+              individual feedback; structured practice; match preparation.
+              In-person · Ahmedabad.
+            </p>
+          </article>
+          <article>
+            <h3>Fast-Bowling Coaching</h3>
+            <p>
+              Helping fast bowlers develop rhythm, control and an understanding
+              of their bowling action without unnecessarily forcing pace. Run-up
+              and delivery rhythm; bowling accuracy; body positioning and
+              balance; bowling workload awareness. In-person · Online technical
+              feedback.
+            </p>
+          </article>
+          <article>
+            <h3>Batting Fundamentals</h3>
+            <p>
+              Supporting beginners and developing cricketers in building a sound
+              batting foundation. Stance and grip; footwork and balance; shot
+              selection; match awareness. In-person · Online technical feedback.
+            </p>
+          </article>
+          <article>
+            <h3>Online Cricket Mentoring</h3>
+            <p>
+              Personal mentoring sessions for players looking for an experienced
+              cricket perspective, regardless of location. Individual video
+              sessions; practice guidance; goal setting; player and parent
+              discussions. India · International.
+            </p>
+          </article>
+          <article>
+            <h3>Cricket Video Analysis</h3>
+            <p>
+              Review of recorded bowling and batting practice to identify areas
+              of improvement and provide practical feedback. Bowling action
+              observations; batting technique observations; practice
+              recommendations; individual feedback. Available remotely.
+            </p>
+          </article>
+          <article>
+            <h3>Cricket Career Guidance</h3>
+            <p>
+              Helping players and parents better understand cricket development
+              pathways and make informed decisions about their cricket journey.
+              Development priorities; competitive cricket preparation; academy
+              selection guidance; setting realistic expectations. Players ·
+              Parents · Online & in-person.
+            </p>
+          </article>
+          <article>
+            <h3>Cricket Academy Development Guidance</h3>
+            <p>
+              Drawing on my experience co-founding and operating a cricket
+              academy, I am open to supporting new and growing academies in
+              areas such as training programme planning, admissions and
+              administration, academy facilities and daily operations, coach and
+              ground staff coordination, and player development environments.
+              Professional collaboration · By appointment.
+            </p>
+          </article>
         </div>
-
-        <section
-          className="coaching-experience"
-          aria-labelledby="coaching-experience-heading"
-        >
-          <h2 className="coaching-subheading" id="coaching-experience-heading">
-            Practical Coaching Experience
-          </h2>
-
-          <div className="coaching-intro">
-            <div className="coaching-main-card">
-              <span className="coaching-year">CO-FOUNDED APRIL 2017</span>
-
-              <h3>Balance Cricket Academy</h3>
-
-              <p>
-                I co-founded Balance Cricket Academy, later known as GETABAT
-                Cricket Academy. I personally conducted coaching sessions and
-                managed academy operations while continuing my playing career.
-              </p>
-            </div>
-
-            <div className="coaching-highlights">
-              {coachingResponsibilities.map((responsibility) => (
-                <article
-                  className="coaching-highlight-card"
-                  key={responsibility.number}
-                >
-                  <span aria-hidden="true">{responsibility.number}</span>
-
-                  <div>
-                    <h3>{responsibility.title}</h3>
-                    <p>{responsibility.description}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
+      </section>
+      <section aria-label="Who I Work With">
+        <h2>Who I Work With</h2>
+        <div className="copy-grid">
+          <article>
+            <h3>Children & Beginners</h3>
+            <p>
+              Introducing cricket through enjoyable, age-appropriate practice,
+              coordination and fundamental skills. Generally suitable from
+              around 5–6 years of age, depending on readiness.
+            </p>
+          </article>
+          <article>
+            <h3>Junior & Developing Players</h3>
+            <p>
+              Supporting players in improving technique, understanding their
+              strengths and developing consistent practice habits.
+            </p>
+          </article>
+          <article>
+            <h3>Competitive & Adult Cricketers</h3>
+            <p>
+              Helping players refine their fundamentals, identify technical
+              improvement areas and prepare for competitive cricket.
+            </p>
+          </article>
+          <article>
+            <h3>International Players</h3>
+            <p>
+              Providing online mentoring and practice-video feedback for players
+              who cannot access in-person sessions in Ahmedabad.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section aria-label="Coaching Formats & Availability">
+        <h2>Coaching Formats & Availability</h2>
+        <div className="copy-grid">
+          <article>
+            <h3>One-to-One Coaching</h3>
+            <p>
+              Individual attention and feedback based on the player's needs.
+            </p>
+          </article>
+          <article>
+            <h3>Group Coaching</h3>
+            <p>
+              Structured practice with an emphasis on learning and teamwork.
+            </p>
+          </article>
+          <article>
+            <h3>Online Mentoring</h3>
+            <p>
+              Remote conversations, video feedback and development guidance.
+            </p>
+          </article>
+        </div>
+        <dl className="copy-grid playing-profile">
+          <div>
+            <dt>Coaching location</dt>
+            <dd>Sardar Patel Stadium, Ahmedabad</dd>
           </div>
-        </section>
-
-        <section
-          className="coaching-learning"
-          aria-labelledby="coaching-learning-heading"
-        >
-          <div className="coaching-learning-heading">
-            <p className="section-label">COACH DEVELOPMENT</p>
-            <h2 id="coaching-learning-heading">Professional Learning</h2>
+          <div>
+            <dt>Service area</dt>
+            <dd>Across Ahmedabad</dd>
           </div>
-
-          <div className="coaching-learning-grid">
-            {professionalLearning.map((item) => (
-              <article className="coaching-learning-card" key={item.title}>
-                <h3>{item.title}</h3>
-                <p>{item.detail}</p>
-              </article>
-            ))}
+          <div>
+            <dt>Online availability</dt>
+            <dd>India and international</dd>
           </div>
-        </section>
-      </div>
+          <div>
+            <dt>Minimum age</dt>
+            <dd>Around 5–6 years, subject to readiness</dd>
+          </div>
+          <div>
+            <dt>Languages</dt>
+            <dd>Gujarati, Hindi and English</dd>
+          </div>
+          <div>
+            <dt>Booking</dt>
+            <dd>By appointment</dd>
+          </div>
+          <div>
+            <dt>Pricing</dt>
+            <dd>Discussed directly based on requirements</dd>
+          </div>
+          <div>
+            <dt>Coaching formats</dt>
+            <dd>Individual, group and online</dd>
+          </div>
+        </dl>
+        <p>
+          Session timing and the precise meeting location are confirmed during
+          booking.
+        </p>
+      </section>
+      <section aria-label="Learn the Game Before Chasing Results">
+        <h2>Learn the Game Before Chasing Results</h2>
+        <p>
+          Cricket is a game of discipline, preparation, focus and teamwork. I
+          believe player development begins with understanding the fundamentals
+          rather than chasing immediate results.
+        </p>
+        <p>
+          One of the most common mistakes I have observed in young fast bowlers
+          is trying to generate pace beyond their current physical ability. Fast
+          bowling requires more than effort alone. Rhythm, balance, fitness,
+          strength, recovery and appropriate footwear all matter.
+        </p>
+        <p>
+          I believe in purposeful net practice, appropriate bowling workloads
+          and helping players understand their own development rather than
+          simply asking them to bowl more.
+        </p>
+        <p>
+          Values: Strong Fundamentals; Physical Preparation; Game Awareness;
+          Workload Awareness; Consistent Practice; Teamwork & Discipline.
+        </p>
+      </section>
+      <section aria-label="Let Your Child Discover the Game">
+        <h2>Let Your Child Discover the Game</h2>
+        <p>
+          Before enrolling your child in a cricket academy, take time to
+          understand whether they genuinely enjoy the game.
+        </p>
+        <p>
+          Every child develops differently. Some may enjoy competitive cricket,
+          while others may simply enjoy playing, learning new skills and being
+          part of a team.
+        </p>
+        <p>
+          As parents and coaches, our responsibility is to recognise their
+          interests, encourage their development and create an environment where
+          they can enjoy cricket without unnecessary pressure.
+        </p>
+        <p>Cricket should begin with interest, not expectation.</p>
+      </section>
+      <section aria-label="Building a Cricket Learning Environment">
+        <h2>Building a Cricket Learning Environment</h2>
+        <h3>
+          Balance Cricket Academy — Later GETABAT Cricket Academy; Co-founded in
+          April 2017
+        </h3>
+        <p>
+          In April 2017, I co-founded Balance Cricket Academy, which later
+          became GETABAT Cricket Academy.
+        </p>
+        <p>
+          While continuing my playing career, I was actively involved in
+          coaching, student admissions and day-to-day operations. At our peak,
+          the academy had approximately 50 students.
+        </p>
+        <p>
+          Our training activities included batting and bowling drills, net
+          sessions, open nets, practice matches, recovery and yoga sessions.
+          There were also occasions when experienced state and Ranji Trophy
+          players joined practice activities.
+        </p>
+        <p>
+          One of the biggest challenges was maintaining the academy premises and
+          ensuring basic facilities, practice nets, equipment, ground staff and
+          a positive training environment.
+        </p>
+        <p>
+          This experience taught me that running an academy involves much more
+          than conducting cricket coaching sessions.
+        </p>
+        <p>Highlights: 2017 — Academy co-founded; ~50 — Students at peak.</p>
+      </section>
+      <section aria-label="Coaching Qualifications & Professional Development">
+        <h2>Coaching Qualifications & Professional Development</h2>
+        <div className="copy-grid">
+          <article>
+            <h3>ICC Coaching Foundation Certificate</h3>
+            <p>International Cricket Council; completed 17 December 2026.</p>
+          </article>
+          <article>
+            <h3>Cricket Coach Skills Programme</h3>
+            <p>Beep Learning; completed and passed skill assessment.</p>
+          </article>
+          <article>
+            <h3>Sports Management Fundamentals</h3>
+            <p>Beep Learning; completed 15 December 2026.</p>
+          </article>
+        </div>
+      </section>
+      <section aria-label="How to Get Started">
+        <h2>How to Get Started</h2>
+        <ol className="steps">
+          <li>
+            Share Your Requirements — Tell me about the player's age, cricket
+            experience and areas of improvement.
+          </li>
+          <li>
+            Discuss Your Goals — We discuss your requirements and identify
+            whether personal coaching, online mentoring or video feedback is
+            suitable.
+          </li>
+          <li>
+            Arrange a Session — Confirm the coaching format, location, timing
+            and applicable fees.
+          </li>
+          <li>
+            Work on Your Development — Begin coaching or mentoring with a focus
+            on practical improvement and constructive feedback.
+          </li>
+        </ol>
+        <p>
+          For children, enquiries should be made by a parent or guardian. Please
+          do not include sensitive personal or medical information.
+        </p>
+      </section>
+      <section aria-label="Frequently Asked Questions">
+        <h2>Frequently Asked Questions</h2>
+        <details className="faq">
+          <summary>
+            Where can I receive personal cricket coaching in Ahmedabad?
+          </summary>
+          <p>
+            In-person coaching is available by appointment at Sardar Patel
+            Stadium and across Ahmedabad. The precise location and timing are
+            confirmed when arranging a session.
+          </p>
+        </details>
+        <details className="faq">
+          <summary>Do you provide cricket coaching for beginners?</summary>
+          <p>
+            Yes. Coaching is available for beginners, young cricketers and
+            adults, with practice tailored to their age, experience and
+            development needs.
+          </p>
+        </details>
+        <details className="faq">
+          <summary>What is the minimum age for cricket coaching?</summary>
+          <p>
+            Children can generally begin from around 5–6 years of age, depending
+            on their interest, physical readiness and ability to participate in
+            structured activities.
+          </p>
+        </details>
+        <details className="faq">
+          <summary>Do you specialise in fast-bowling coaching?</summary>
+          <p>
+            Yes. My playing background is as a right-arm fast bowler and
+            bowling-first all-rounder. My coaching approach covers bowling
+            rhythm, accuracy, balance and fundamental technique.
+          </p>
+        </details>
+        <details className="faq">
+          <summary>
+            Can I receive online cricket coaching from outside India?
+          </summary>
+          <p>
+            Yes. Online mentoring and recorded practice-video feedback are
+            available for players in India and internationally, subject to
+            scheduling.
+          </p>
+        </details>
+        <details className="faq">
+          <summary>Which languages are available for coaching?</summary>
+          <p>Gujarati, Hindi and English.</p>
+        </details>
+        <details className="faq">
+          <summary>What are your cricket coaching fees?</summary>
+          <p>
+            Fees are discussed directly based on the coaching format, individual
+            requirements and session arrangements.
+          </p>
+        </details>
+        <details className="faq">
+          <summary>Do you guarantee cricket team selection?</summary>
+          <p>
+            No. Coaching and mentoring support player development, but
+            competitive selection depends on many factors and cannot be
+            guaranteed.
+          </p>
+        </details>
+        <details className="faq">
+          <summary>
+            Can parents discuss their child's cricket career with you?
+          </summary>
+          <p>
+            Yes. Parents are welcome to discuss their child's interest, current
+            development, academy choices and realistic cricket goals.
+          </p>
+        </details>
+      </section>
+      <section aria-label="Ready to Develop Your Game?">
+        <h2>Ready to Develop Your Game?</h2>
+        <p>
+          Whether you're starting your cricket journey, looking to improve your
+          skills or seeking practical mentoring, let's discuss how I can support
+          your development.
+        </p>
+        <Actions ids={["book", "discuss"]} />
+        <p>Ahmedabad · Online worldwide · By appointment.</p>
+      </section>
     </section>
   );
 }
-
-export default Coaching;

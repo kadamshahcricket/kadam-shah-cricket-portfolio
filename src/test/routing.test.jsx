@@ -57,9 +57,11 @@ describe("portfolio routes", () => {
 
     expect(screen.getByRole("heading", { name: "Kadam Shah" })).toBeTruthy();
     expect(
-      screen.getByText(/Former Cricketer.*Cricket Consultant/),
+      screen.getByRole("heading", {
+        name: "Former Cricketer · Cricket Coach & Mentor · Founder of KhelXI Sports",
+      }),
     ).toBeTruthy();
-    expect(screen.getByText(/Ahmedabad.*Cricket since 2002/)).toBeTruthy();
+    expect(screen.getByText(/AHMEDABAD.*ONLINE CRICKET COACHING/)).toBeTruthy();
     const heroPhoto = screen.getByRole("img", {
       name: "Kadam Shah in cricket whites tossing a red cricket ball on a cricket ground.",
     });
@@ -78,25 +80,26 @@ describe("portfolio routes", () => {
       within(heroHighlights).getByText("2002", { exact: true }),
     ).toBeTruthy();
     expect(
-      within(heroHighlights).getByText("Cricket journey begins"),
+      within(heroHighlights).getByText("Cricket Journey Began"),
     ).toBeTruthy();
     expect(
       within(heroHighlights).getByText("2011", { exact: true }),
     ).toBeTruthy();
     expect(
-      within(heroHighlights).getByText("World Cup net bowler"),
+      within(heroHighlights).getByText("World Cup Net-Bowling"),
     ).toBeTruthy();
     expect(
       within(heroHighlights).getByText("2017", { exact: true }),
     ).toBeTruthy();
-    expect(within(heroHighlights).getByText("Academy co-founder")).toBeTruthy();
+    expect(within(heroHighlights).getByText("Academy Co-founded")).toBeTruthy();
     for (const name of [
-      /Built on the game/,
-      /Earned on the field/,
-      /From player/,
-      /Building KhelXI/,
-      /Experience/,
-      /Let’s talk cricket/,
+      "Cricket Coaching & Mentoring Services",
+      "My Cricket Journey",
+      "Achievements & Recognition",
+      "Coaching Philosophy & Academy Experience",
+      "Cricket Industry & Entrepreneurship",
+      "Professional Journey & Leadership",
+      "Let's Talk Cricket.",
     ])
       expect(screen.getByRole("heading", { name })).toBeTruthy();
     expect(container.querySelector(".career-timeline")).toBeNull();
@@ -110,28 +113,25 @@ describe("portfolio routes", () => {
 
     for (const [name, href] of [
       ["My journey", "/about"],
-      ["Explore my journey", "/playing-career"],
-      ["Award archive", "/achievements"],
-      ["Academy & qualifications", "/coaching"],
-      ["Explore both ventures", "/cricket-industry"],
-      ["View professional journey", "/it-experience"],
-      ["Let’s connect", "/contact"],
+      ["Explore My Journey", "/playing-career"],
+      ["View Achievements", "/achievements"],
+      ["Explore Coaching & Mentoring", "/coaching"],
+      ["Explore My Cricket Ventures", "/cricket-industry"],
+      ["Explore My Professional Journey", "/it-experience"],
+      ["Contact", "/contact"],
     ]) {
-      expect(
-        screen
-          .getByRole("link", { name: new RegExp("^" + name) })
-          .getAttribute("href"),
-      ).toBe(href);
+      const matches = screen.getAllByRole("link", { name, exact: true });
+      for (const link of matches) expect(link.getAttribute("href")).toBe(href);
     }
   });
   it.each([
     ["/about", "About Kadam Shah"],
-    ["/playing-career", "Cricket Journey"],
-    ["/achievements", "Achievements & Recognition"],
-    ["/coaching", "Coaching & Academy Journey"],
+    ["/playing-career", "My Cricket Journey Since 2002"],
+    ["/achievements", "Cricket Honours & Achievements"],
+    ["/coaching", "Cricket Coaching & Mentoring in Ahmedabad"],
     ["/cricket-industry", "Cricket Industry & Entrepreneurship"],
-    ["/it-experience", "Professional Journey & Leadership"],
-    ["/contact", "Have a Conversation"],
+    ["/it-experience", "IT Experience & Leadership"],
+    ["/contact", "Let's Talk Cricket."],
   ])("renders %s directly with the shared layout", (path, heading) => {
     const { container } = renderAtPath(path);
 
@@ -154,7 +154,7 @@ describe("portfolio routes", () => {
     expect(
       screen.getByRole("heading", {
         level: 2,
-        name: "A Journey Shaped by Cricket",
+        name: "My Cricket Journey",
       }),
     ).toBeTruthy();
     expect(
@@ -163,7 +163,7 @@ describe("portfolio routes", () => {
     expect(
       screen.getByRole("heading", {
         level: 2,
-        name: "Beyond the Cricket Field",
+        name: "Life Beyond the Cricket Field",
       }),
     ).toBeTruthy();
     expect(
@@ -171,12 +171,10 @@ describe("portfolio routes", () => {
     ).toBeTruthy();
 
     const cricketJourney = screen.getByRole("region", {
-      name: "A Journey Shaped by Cricket",
+      name: "My Cricket Journey",
     });
     expect(
-      within(cricketJourney).getByText(
-        /Sardar Patel Stadium in Ahmedabad in 2002/,
-      ),
+      within(cricketJourney).getByText(/began in 2002, at the age of 13/),
     ).toBeTruthy();
     expect(
       within(cricketJourney).getByText("Right-arm fast bowler", {
@@ -207,7 +205,7 @@ describe("portfolio routes", () => {
     expect(within(gcaStaff).getByText("Chetan Sir")).toBeTruthy();
     expect(within(gcaStaff).getByText("Bhavin Mehta")).toBeTruthy();
     expect(
-      screen.getByText(/more than 15 years of experience in the IT industry/i),
+      screen.getByText(/nearly 15 years in the IT industry/i),
     ).toBeTruthy();
   });
 
@@ -215,48 +213,86 @@ describe("portfolio routes", () => {
     renderAtPath("/playing-career");
 
     const timeline = screen.getByRole("list", { name: "Career milestones" });
-    expect(
-      within(timeline).getByText(
-        /Sardar Patel Stadium in Ahmedabad under Valera Sir/,
-      ),
-    ).toBeTruthy();
-    expect(within(timeline).getByText(/January 2003/)).toBeTruthy();
-    expect(within(timeline).getByText(/May 2003/)).toBeTruthy();
-    expect(
-      within(timeline).getByText(/September 2003 and again in September 2004/),
-    ).toBeTruthy();
-    expect(
-      within(timeline).getByText(
-        /Under-15, Under-19 and Senior District cricket/,
-      ),
-    ).toBeTruthy();
-    expect(
-      within(timeline).getByText(/Gujarat University in competitive cricket/),
-    ).toBeTruthy();
-    expect(
-      within(timeline).getByText(/private\/open tournaments across Gujarat/),
-    ).toBeTruthy();
-    expect(
-      within(timeline).getByText(/received a Certificate of Participation/),
-    ).toBeTruthy();
-    expect(
-      within(timeline).getByText(
-        /net-bowling duties during the 2011 ICC Cricket World Cup/,
-      ),
-    ).toBeTruthy();
-    expect(
-      within(timeline).getByText(
-        /Balance Cricket Academy, later known as GETABAT Cricket Academy/,
-      ),
-    ).toBeTruthy();
-    expect(
-      within(timeline).getByText(
-        /personally conducted coaching sessions and managed academy operations/,
-      ),
-    ).toBeTruthy();
-    expect(
-      within(timeline).getByText(/gradually ended before COVID-19/),
-    ).toBeTruthy();
+    for (const [period, name, body] of [
+      [
+        "2002",
+        "Beginning of My Cricket Journey",
+        "I began cricket training at Sardar Patel Stadium in Ahmedabad at the age of 13 under the guidance of Valera Sir, developing the fundamentals of fast bowling, batting, fitness and discipline.",
+      ],
+      [
+        "2002–03 · January 2003",
+        "Gujarat Under-14 Representation",
+        "Represented Gujarat at the Under-14 National School Games held in Vijayawada, Andhra Pradesh.",
+      ],
+      [
+        "8–28 May 2003",
+        "Sports Authority of Gujarat Coaching Camp",
+        "Participated in a structured cricket coaching camp organised by the Sports Authority of Gujarat, gaining further exposure to organised training and player development.",
+      ],
+      [
+        "September 2003 & September 2004",
+        "Gujarat Under-15 Selection Trials",
+        "Attended Gujarat Under-15 cricket selection trials in two consecutive years, gaining valuable experience in competitive age-group selection processes.",
+      ],
+      [
+        "2–3 September 2008",
+        "Kolkata Knight Riders Talent Hunt",
+        "Selected for the Kolkata Knight Riders Talent Hunt held at ADSA Railway Ground, Ahmedabad, organised by Omtex Sports Academy.",
+      ],
+      [
+        "2009–10 & 2011–12",
+        "Gujarat University Cricket",
+        "Represented Gujarat University in inter-university cricket competitions, contributing as a fast-bowling all-rounder.",
+      ],
+      [
+        "2010–11",
+        "CBCA Leading Run-Scorer",
+        "Received the CBCA Leading Run-Scorer award, presented by Narendra Modi.",
+      ],
+      [
+        "2011",
+        "ICC Cricket World Cup — Net-Bowling Experience",
+        "Selected by the Gujarat Cricket Association for net-bowling duties during the 2011 ICC Cricket World Cup in Ahmedabad, gaining first-hand exposure to international cricket preparation.",
+      ],
+      [
+        "2011–12",
+        "Inter-Zonal Championship",
+        "Member of the college cricket team that won the Inter-Zonal Championship during the 2011–12 season.",
+      ],
+      [
+        "2011–12 & 2012–13",
+        "GCA Inter-District Cricket",
+        "Participated in Gujarat Cricket Association inter-district cricket competitions.",
+      ],
+      [
+        "2012–13",
+        "CBCA Leading Wicket-Taker",
+        "Received the CBCA Leading Wicket-Taker award, presented by Narhari Amin.",
+      ],
+      [
+        "April 2017",
+        "Transition Towards Coaching",
+        "Co-founded Balance Cricket Academy, later renamed GETABAT Cricket Academy, while continuing my involvement in competitive cricket.",
+      ],
+    ]) {
+      expect(within(timeline).getByText(period)).toBeTruthy();
+      expect(within(timeline).getByText(name)).toBeTruthy();
+      expect(within(timeline).getByText(body)).toBeTruthy();
+    }
+    for (const name of [
+      "Ahmedabad District Under-15 Cricket",
+      "Ahmedabad District Under-19 Cricket",
+      "Senior District Cricket",
+      "GCA-organised Tournaments",
+      "Private Cricket Tournaments",
+      "Corporate Cricket",
+      "I had the opportunity to bowl in practice sessions involving India, Australia, Zimbabwe and New Zealand. Among the experiences I remember most were sharing practice sessions with international bowlers such as Zaheer Khan, Munaf Patel, S. Sreesanth, Brett Lee and Shane Watson.",
+      "I also had opportunities to bowl to Indian international cricketers including Gautam Gambhir, Virender Sehwag, Yuvraj Singh, MS Dhoni and Virat Kohli.",
+      "I also had the opportunity to bowl during West Indies team practice sessions in Ahmedabad on a separate occasion, further expanding my exposure to international cricket preparation.",
+      "My regular involvement in competitive cricket gradually reduced before the COVID-19 pandemic. However, my interest in the game continued through coaching, academy development, cricket equipment and sports entrepreneurship.",
+    ])
+      expect(screen.getByText(name)).toBeTruthy();
+    expect(timeline.textContent).not.toContain("West Indies");
     expect(screen.getByText("Right-handed batsman")).toBeTruthy();
     expect(screen.getByText("Bowling-first all-rounder")).toBeTruthy();
     expect(screen.getByText("Nos. 4, 5 and 6")).toBeTruthy();
@@ -271,13 +307,25 @@ describe("portfolio routes", () => {
     expect(screen.getByText("Recognition")).toBeTruthy();
     expect(container.querySelectorAll(".achievement-card")).toHaveLength(2);
     expect(
-      screen.getByRole("heading", { name: "Highest Run Scorer" }),
+      screen.getByRole("heading", {
+        name: "2010–11 Season — CBCA Leading Run-Scorer",
+      }),
     ).toBeTruthy();
     expect(
-      screen.getByRole("heading", { name: "Highest Wicket Taker" }),
+      screen.getByRole("heading", {
+        name: "2012–13 Season — CBCA Leading Wicket-Taker",
+      }),
     ).toBeTruthy();
-    expect(within(container.querySelector(".awards")).getByText(/Presented by Narendra Modi/)).toBeTruthy();
-    expect(within(container.querySelector(".awards")).getByText(/Presented by Narhari Amin/)).toBeTruthy();
+    expect(
+      within(container.querySelector(".awards")).getByText(
+        /Presented by: Narendra Modi/,
+      ),
+    ).toBeTruthy();
+    expect(
+      within(container.querySelector(".awards")).getByText(
+        /Presented by: Narhari Amin/,
+      ),
+    ).toBeTruthy();
     expect(
       screen.getByRole("img", {
         name: /Highest Run Scorer Award from Narendra Modi/,
@@ -285,7 +333,7 @@ describe("portfolio routes", () => {
     ).toBeTruthy();
     expect(
       screen.getByRole("img", {
-        name: /Highest Wicket Taker Award from Narhari Amin/,
+        name: /Highest Wicket-Taker Award from Narhari Amin/,
       }),
     ).toBeTruthy();
   });
@@ -293,40 +341,30 @@ describe("portfolio routes", () => {
   it("presents coaching experience, academy management and learning accurately", () => {
     renderAtPath("/coaching");
 
-    expect(screen.getByText("Cricket Coach in Development")).toBeTruthy();
-    expect(
-      screen.getByRole("heading", { name: "Practical Coaching Experience" }),
-    ).toBeTruthy();
-    expect(
-      screen.getByRole("heading", { name: "Professional Learning" }),
-    ).toBeTruthy();
-    expect(screen.getByText(/FOUNDED APRIL 2017/)).toBeTruthy();
-    expect(
-      screen.getByRole("heading", { name: "Balance Cricket Academy" }),
-    ).toBeTruthy();
-    expect(
-      screen.getByText(/later known as GETABAT Cricket Academy/),
-    ).toBeTruthy();
-    expect(
-      screen.getByText(
-        /personally conducted coaching sessions and managed academy operations while continuing my playing career/,
-      ),
-    ).toBeTruthy();
-    expect(screen.getByText("Player Development")).toBeTruthy();
-    expect(screen.getByText("Training Sessions")).toBeTruthy();
-    expect(screen.getByText("Admissions & Operations")).toBeTruthy();
-    expect(
-      screen.getByText(
-        /Approximately 50 students across the academy management period/,
-      ),
-    ).toBeTruthy();
-    expect(screen.getByText("Completed 17 December 2026.")).toBeTruthy();
-    expect(
-      screen.getByText(
-        /Completed through Beep Learning and passed the skill test/,
-      ),
-    ).toBeTruthy();
-    expect(screen.getByText("Completed a course through Beep.")).toBeTruthy();
+    for (const text of [
+      "Cricket Coaching & Mentoring Services",
+      "Personal Cricket Coaching",
+      "Fast-Bowling Coaching",
+      "Batting Fundamentals",
+      "Online Cricket Mentoring",
+      "Cricket Video Analysis",
+      "Cricket Career Guidance",
+      "Cricket Academy Development Guidance",
+      "Building a Cricket Learning Environment",
+      "Balance Cricket Academy — Later GETABAT Cricket Academy; Co-founded in April 2017",
+      "In April 2017, I co-founded Balance Cricket Academy, which later became GETABAT Cricket Academy.",
+      "While continuing my playing career, I was actively involved in coaching, student admissions and day-to-day operations. At our peak, the academy had approximately 50 students.",
+      "Our training activities included batting and bowling drills, net sessions, open nets, practice matches, recovery and yoga sessions. There were also occasions when experienced state and Ranji Trophy players joined practice activities.",
+      "One of the biggest challenges was maintaining the academy premises and ensuring basic facilities, practice nets, equipment, ground staff and a positive training environment.",
+      "Coaching Qualifications & Professional Development",
+      "ICC Coaching Foundation Certificate",
+      "International Cricket Council; completed 17 December 2026.",
+      "Cricket Coach Skills Programme",
+      "Beep Learning; completed and passed skill assessment.",
+      "Sports Management Fundamentals",
+      "Beep Learning; completed 15 December 2026.",
+    ])
+      expect(screen.getByText(text)).toBeTruthy();
     expect(
       screen.queryByText(
         /ICC Level 2|Level 3|current academy owner|active coaching appointment/i,
@@ -340,41 +378,28 @@ describe("portfolio routes", () => {
     const industryCards = container.querySelectorAll(".industry-card");
     expect(industryCards).toHaveLength(3);
     expect(screen.getByRole("heading", { name: "Sportsgood" })).toBeTruthy();
-    expect(
-      within(industryCards[0]).getByText(
-        /Previous venture · circa 2012–2018\/19/,
-      ),
-    ).toBeTruthy();
-    expect(
-      within(industryCards[0]).getByText(
-        /operated approximately until 2018–2019/,
-      ),
-    ).toBeTruthy();
-    expect(
-      within(industryCards[0]).getByText(
-        /sourcing, procurement, manufacturing coordination, sales, marketing, customer relationships and business management/,
-      ),
-    ).toBeTruthy();
-
-    expect(screen.getByRole("heading", { name: "KhelXI Sports" })).toBeTruthy();
-    expect(
-      within(industryCards[1]).getByText(/has not commercially launched/),
-    ).toBeTruthy();
-    expect(
-      within(industryCards[1]).getByText(
-        /exploring cricket equipment, sportswear and sports-business opportunities/,
-      ),
-    ).toBeTruthy();
-
-    expect(
-      screen.getByRole("heading", { name: "Areas of Professional Interest" }),
-    ).toBeTruthy();
-    expect(within(industryCards[2]).getByRole("list").children).toHaveLength(5);
-    expect(
-      within(industryCards[2]).getByText(
-        "Sports technology and digital transformation",
-      ),
-    ).toBeTruthy();
+    for (const [index, expected] of [
+      [
+        "2012–2018/19 · Previous venture",
+        "I co-founded Sportsgood in 2012, focusing on cricket apparel, equipment and related sports products.",
+        "Through Sportsgood, I gained hands-on experience in supplier coordination, product sourcing, manufacturing coordination, sales and customer relationships.",
+      ],
+      [
+        "KhelXI Sports",
+        "Founder · In development",
+        "The initial focus is sportswear, with future opportunities in cricket equipment and the wider sports industry.",
+        "The brand has not yet commercially launched.",
+      ],
+      [
+        "Professional Collaboration Areas",
+        "Cricket Equipment & Sportswear",
+        "Sports Business Partnerships",
+        "Sports Technology",
+      ],
+    ].entries())
+      for (const text of expected)
+        expect(within(industryCards[index]).getByText(text)).toBeTruthy();
+    expect(industryCards[2].querySelectorAll("article")).toHaveLength(3);
   });
 
   it("presents the approved IT history, capabilities, certifications and education", () => {
@@ -397,34 +422,26 @@ describe("portfolio routes", () => {
       within(employmentHistory).getByText("Senior Quality Analyst"),
     ).toBeTruthy();
     expect(
-      within(employmentHistory).getByText(
-        "Voing Technologies (formerly Dash Technologies)",
-      ),
+      within(employmentHistory).getByText("Voing Technologies"),
     ).toBeTruthy();
     expect(
       within(employmentHistory).getAllByText("IndiaNIC Infotech Ltd."),
     ).toHaveLength(2);
     expect(
-      within(employmentHistory).getByText("SEO Executive to Senior SEO"),
+      within(employmentHistory).getByText("SEO Executive → Senior SEO"),
     ).toBeTruthy();
 
-    expect(
-      screen.getByText("Generative AI in project management"),
-    ).toBeTruthy();
-    expect(
-      screen.getByText(/Certified ScrumMaster \(CSM\) — Scrum Alliance/),
-    ).toBeTruthy();
-    expect(
-      screen.getByText(/Scrum Fundamentals Certified \(SFC\) — SCRUMstudy/),
-    ).toBeTruthy();
-    expect(screen.getByText("AI & Agility — Scrum Alliance")).toBeTruthy();
-    expect(screen.getByText("PMI-CPMAI")).toBeTruthy();
-    expect(
-      screen.getByText("Bachelor of Commerce — Gujarat University, 2010"),
-    ).toBeTruthy();
-    expect(
-      screen.getByText(/not completed sports-technology projects/),
-    ).toBeTruthy();
+    for (const text of [
+      "These are potential applications of my professional experience, not claims of completed sports technology projects or consulting engagements.",
+      "Bachelor of Commerce (B.Com), Gujarat University, 2010.",
+      "Certified ScrumMaster (CSM), Scrum Alliance.",
+      "Scrum Fundamentals, SCRUMstudy.",
+      "AI & Agility, Scrum Alliance — Professional development.",
+      "Generative AI for Project Management, Project Management Institute (PMI) — Professional development.",
+    ])
+      expect(screen.getByText(text)).toBeTruthy();
+    expect(screen.getByText(/3\+ Years in Project Management/)).toBeTruthy();
+    expect(screen.queryByText(/PMI-CPMAI/)).toBeNull();
   });
 
   it("provides accessible functional email and LinkedIn contact links", () => {
@@ -433,30 +450,29 @@ describe("portfolio routes", () => {
     expect(
       screen
         .getByRole("link", {
-          name: "Email Kadam Shah at kadamshahcric@gmail.com",
+          name: "Email: kadamshahcric@gmail.com",
         })
         .getAttribute("href"),
     ).toBe("mailto:kadamshahcric@gmail.com");
     expect(
       screen
-        .getByRole("link", { name: "Connect with Kadam Shah on LinkedIn" })
+        .getByRole("link", {
+          name: "LinkedIn (opens in new tab)",
+        })
         .getAttribute("href"),
     ).toBe("https://www.linkedin.com/in/kadamshahh/");
+    for (const text of [
+      "For parents, beginners, developing players and competitive cricketers looking for personal coaching, fast-bowling guidance, batting fundamentals, video analysis or online mentoring.",
+      "For academies, clubs, manufacturers and sports businesses interested in equipment sourcing, sportswear, academy development and potential sports technology collaborations.",
+      "Open to conversations involving cricket coaching, sports management, academy operations, leadership and technology-enabled opportunities across India and internationally.",
+      "For children, enquiries should be made by a parent or guardian. Please do not include sensitive personal or medical information.",
+    ])
+      expect(screen.getByText(text)).toBeTruthy();
     expect(
-      screen.getByText("Cricket coaching and player development"),
-    ).toBeTruthy();
-    expect(
-      screen.getByText("Sports management and event coordination"),
-    ).toBeTruthy();
-    expect(
-      screen.getByText(
-        "Cricket equipment and sportswear business collaborations",
-      ),
-    ).toBeTruthy();
-    expect(
-      screen.getByText("Sports technology and IT partnerships"),
-    ).toBeTruthy();
-    expect(screen.getByText("Cricket business development")).toBeTruthy();
+      screen
+        .getByText("Phone & WhatsApp: +91 95100 37787")
+        .getAttribute("href"),
+    ).toBe("tel:+919510037787");
   });
 
   it("renders a not-found page with a working home link", () => {

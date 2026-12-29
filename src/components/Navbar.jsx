@@ -153,7 +153,7 @@ function Navbar() {
             fallbackHref="#coaching"
             onClick={closeMenu}
           >
-            Academy
+            Coaching
           </RouteLink>
           <RouteLink
             to="/cricket-industry"

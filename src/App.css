@@ -271,3 +271,100 @@ footer {
 .floating.obstructed:not(:focus) {
   visibility: hidden;
 }
+.actions {
+  flex-wrap: wrap;
+  margin-top: 1.25rem;
+  gap: 12px;
+}
+.actions .btn {
+  max-width: 100%;
+  padding-block: 10px;
+}
+.contact-band .second {
+  color: inherit;
+  border-color: currentColor;
+}
+.copy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr));
+  gap: 24px;
+  margin-top: 28px;
+}
+.copy-grid article {
+  padding: 20px 0 0;
+}
+.copy-grid p {
+  margin-top: 0.6em;
+}
+main :is(h2, h3, summary, .grid > *, .contact-content > *, .career-item) {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+main section h3 {
+  margin-top: 1em;
+}
+.copy-grid article h3 {
+  margin: 0;
+}
+.faq summary {
+  grid-template-columns: 1fr auto;
+}
+.faq p {
+  margin-left: 0;
+}
+.career-item details {
+  border: none;
+  flex: 1;
+}
+.career-item summary {
+  padding-top: 0;
+  font-size: clamp(20px, 2vw, 28px);
+}
+.steps {
+  list-style: decimal;
+  padding-left: 1.5em;
+}
+main li {
+  margin-bottom: 0.7em;
+}
+.brand {
+  margin-block: 22px;
+  aspect-ratio: 2.6;
+  padding: 0;
+  background: white
+    url("/images/Website_Header_Logo_Light_Header_Transparent.svg") center/80%
+    auto no-repeat;
+}
+html[data-theme="dark"] .brand {
+  background-color: #0a0a0a;
+  background-image: url("/images/Website_Header_Logo_Dark_Header_Transparent.svg");
+}
+#home-cricket-industry h2 {
+  font-size: clamp(29px, 4.8vw, 70px);
+}
+#home-contact .contact-method {
+  border-color: #96ac82;
+}
+#playing-career .grid {
+  margin-top: 32px;
+}
+.intro .dot {
+  letter-spacing: 0.075em;
+}
+@media (max-width: 740px) {
+  .intro .dot {
+    margin-top: 22px;
+  }
+  .actions .btn {
+    flex-basis: auto;
+  }
+  .contact-content,
+  .career-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 365px) {
+  .industry-heading h1 {
+    font-size: 30px !important;
+  }
+}

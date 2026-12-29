@@ -1,47 +1,45 @@
 export const pageMetadata = {
   "/": {
-    title:
-      "Kadam Shah | Former Cricketer, Cricket Consultant & Cricket Entrepreneur",
+    title: "Kadam Shah | Cricket Coach in Ahmedabad & Online Mentor",
     description:
-      "Explore Kadam Shah’s cricket playing career, coaching and academy experience, cricket industry initiatives, and complementary IT background.",
+      "Meet Kadam Shah, former competitive cricketer, cricket coach and mentor in Ahmedabad and founder of KhelXI Sports. Explore his career and hybrid coaching services.",
   },
   "/about": {
-    title: "About Kadam Shah | Cricket and Professional Journey",
+    title: "About Kadam Shah | Cricketer, Coach & Entrepreneur",
     description:
-      "Learn about Kadam Shah’s cricket journey since 2002, playing profile, coaches and mentors, IT experience, and current professional interests.",
+      "Meet Kadam Shah, a former competitive cricketer, cricket coach and mentor from Ahmedabad, academy co-founder and founder of KhelXI Sports.",
   },
   "/playing-career": {
-    title: "Playing Career | Kadam Shah Cricket Portfolio",
+    title: "Playing Career & Cricket Journey | Kadam Shah",
     description:
-      "Review Kadam Shah’s cricket profile and career milestones, including district and university representation, selection trials, and 2011 World Cup net-bowling duties.",
+      "Explore Kadam Shah's cricket career since 2002, Gujarat age-group and university cricket, KKR Talent Hunt selection and 2011 World Cup net-bowling experience.",
   },
   "/achievements": {
-    title: "Cricket Awards and Achievements | Kadam Shah",
+    title: "Cricket Achievements & Awards | Kadam Shah",
     description:
-      "See Kadam Shah’s CBCA Highest Run Scorer Award for 2010–2011 and Highest Wicket Taker Award for 2012–2013.",
+      "Discover Kadam Shah's cricket achievements, including CBCA Leading Run-Scorer and Leading Wicket-Taker awards, team honours and representative cricket milestones.",
   },
   "/coaching": {
-    title: "Cricket Coaching and Academy Experience | Kadam Shah",
+    title: "Cricket Coach in Ahmedabad & Online Mentor | Kadam Shah",
     description:
-      "Explore Kadam Shah’s practical cricket coaching and academy management experience, alongside his professional coaching and sports management learning.",
+      "Personal cricket coaching in Ahmedabad, fast-bowling training, batting fundamentals, video analysis and online cricket mentoring with Kadam Shah.",
   },
   "/cricket-industry": {
-    title: "Cricket Industry and Entrepreneurship | Kadam Shah",
+    title: "Cricket Industry & Entrepreneurship | Kadam Shah",
     description:
-      "Learn about Kadam Shah’s previous Sportsgood venture, KhelXI Sports development initiative, and interests across cricket business and sports technology.",
+      "Explore Kadam Shah's cricket industry experience, Sportsgood journey, KhelXI Sports venture and collaboration interests in equipment, sportswear and technology.",
   },
   "/it-experience": {
-    title: "Professional Journey & Leadership | Kadam Shah",
+    title: "IT Experience & Sports Leadership | Kadam Shah",
     description:
-      "Review Kadam Shah’s IT career in project management, Scrum, quality assurance and SEO, plus his certifications, education, and transferable capabilities.",
+      "Explore Kadam Shah's nearly 15 years of IT experience in quality assurance, Agile and project management, with potential applications in cricket operations and sports management.",
   },
   "/contact": {
-    title: "Contact Kadam Shah | Cricket and Sports Collaboration",
+    title: "Contact Kadam Shah | Cricket Coach in Ahmedabad",
     description:
-      "Contact Kadam Shah by email, WhatsApp or LinkedIn about cricket coaching, academy operations, sports management, cricket business, or sports technology partnerships.",
+      "Contact Kadam Shah for personal cricket coaching in Ahmedabad, online cricket mentoring, academy development guidance and cricket business opportunities.",
   },
 };
-
 export const sharePath = (path) =>
   "/images/share-" + (path.slice(1) || "home") + ".jpg";
 export function schema(path, site) {

@@ -41,7 +41,7 @@ export default function WhatsApp({ floating = false }) {
       ref={ref}
       className={floating ? "whatsapp floating" : "whatsapp"}
       aria-label={
-        floating ? "WhatsApp Kadam Shah" : "WhatsApp Kadam Shah directly"
+        floating ? "WhatsApp Kadam Shah (opens in new tab)" : "WhatsApp Kadam Shah directly"
       }
       target="_blank"
       rel="noopener noreferrer"

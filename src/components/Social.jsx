@@ -18,13 +18,19 @@ const names = [
   "Sportsgood on Facebook",
   "Instagram",
   "Facebook",
-  "Website",
+  "KhelXI Sports",
 ];
 export default function Social({ ids }) {
   return (
     <div className="social">
       {ids.map((i) => (
-        <a key={i} href={links[i]} target="_blank" rel="noopener noreferrer">
+        <a
+          aria-label={names[i] + " (opens in new tab)"}
+          key={i}
+          href={links[i]}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           <svg
             aria-hidden="true"
             viewBox="0 0 24 24"
@@ -46,9 +52,13 @@ export default function Social({ ids }) {
                 <circle cx="18" cy="6" r=".6" />
               </g>
             ) : (
-              <text x="2" y="19" fontSize="20">
-                {i ? "↗" : "in"}
-              </text>
+              <path
+                d={
+                  i
+                    ? "M4 18L16 6H7V4H20V17H18V8L6 20Z"
+                    : "M3 3H7V7H3ZM3 9H7V21H3ZM10 9H14V11Q21 5 22 14V21H18V14Q16 10 14 14V21H10Z"
+                }
+              />
             )}
           </svg>
           {names[i]}

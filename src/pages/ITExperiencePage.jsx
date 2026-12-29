@@ -1,148 +1,248 @@
-function ITExperiencePage() {
-  const experience = [
-    {
-      company: "Cloudexis Technolabs LLP",
-      role: "Project Manager",
-      period: "September 2025 – February 2026",
-    },
-    {
-      company: "DRC Systems India Ltd.",
-      role: "Assistant Project Manager",
-      period: "July 2024 – July 2025",
-    },
-    {
-      company: "Solvios Technology",
-      role: "Project Manager / Scrum Master",
-      period: "August 2022 – June 2024",
-    },
-    {
-      company: "Voing Technologies (formerly Dash Technologies)",
-      role: "Senior Quality Analyst",
-      period: "September 2020 – August 2022",
-    },
-    {
-      company: "IndiaNIC Infotech Ltd.",
-      role: "QA Engineer to Senior QA Engineer",
-      period: "January 2018 – September 2020",
-    },
-    {
-      company: "IndiaNIC Infotech Ltd.",
-      role: "SEO Executive to Senior SEO",
-      period: "April 2011 – December 2017",
-    },
-  ];
-
-  const capabilities = [
-    "Project management and delivery",
-    "Agile and Scrum",
-    "Stakeholder management",
-    "Quality assurance and testing",
-    "Risk management and process improvement",
-    "Cross-functional team coordination",
-    "Generative AI in project management",
-  ];
-
-  const certifications = [
-    "Certified ScrumMaster (CSM) — Scrum Alliance",
-    "Scrum Fundamentals Certified (SFC) — SCRUMstudy",
-    "AI & Agility — Scrum Alliance",
-    "PMI-CPMAI",
-  ];
-
-  const sportsApplications = [
-    "Cricket academy operations",
-    "Sports management",
-    "Sports technology and IT partnerships",
-    "Sports business development",
-  ];
-
+import { Actions } from "../components/Actions";
+export default function ITExperiencePage() {
   return (
-    <section className="it-experience-section">
-      <div className="it-experience-container">
-        <header className="it-experience-heading">
-          <p className="section-label">TECHNOLOGY &amp; DELIVERY</p>
-          <h1>Professional Journey &amp; Leadership</h1>
-          <p>
-            An IT career across project management, Scrum, quality assurance and
-            SEO. These professional capabilities complement my cricket
-            background and may transfer to sports and academy work.
-          </p>
-        </header>
-
-        <section
-          className="it-experience-history"
-          aria-labelledby="it-history-heading"
-        >
-          <h2 id="it-history-heading">Professional Experience</h2>
-          <ol className="it-experience-list" aria-label="Employment history">
-            {experience.map((item) => (
-              <li
-                className="it-experience-item"
-                key={`${item.company}-${item.period}`}
-              >
-                <p className="it-experience-period">{item.period}</p>
-                <div>
-                  <h3>{item.role}</h3>
-                  <p>{item.company}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <div className="it-supporting-grid">
-          <section
-            className="it-information-panel"
-            aria-labelledby="it-capabilities-heading"
-          >
-            <h2 id="it-capabilities-heading">Core Capabilities</h2>
-            <ul className="it-capability-list">
-              {capabilities.map((capability) => (
-                <li key={capability}>{capability}</li>
-              ))}
-            </ul>
-          </section>
-
-          <section
-            className="it-information-panel"
-            aria-labelledby="it-credentials-heading"
-          >
-            <h2 id="it-credentials-heading">Certifications &amp; Education</h2>
-            <ul className="it-credential-list">
-              {certifications.map((certification) => (
-                <li key={certification}>{certification}</li>
-              ))}
-            </ul>
-            <div className="it-education">
-              <h3>Education</h3>
-              <p>Bachelor of Commerce — Gujarat University, 2010</p>
-            </div>
-          </section>
-        </div>
-
-        <section
-          className="it-transferable"
-          aria-labelledby="it-transferable-heading"
-        >
-          <div>
-            <p className="section-label">TRANSFERABLE CAPABILITIES</p>
-            <h2 id="it-transferable-heading">
-              Potential Applications in Cricket &amp; Sport
-            </h2>
+    <section id="it-experience" className="it-experience-section">
+      <h1>IT Experience & Leadership</h1>
+      <strong>
+        A professional journey shaped by quality, planning and teamwork.
+      </strong>
+      <p>
+        Alongside my cricket journey, I built a professional career spanning
+        nearly 15 years in the IT industry, starting in digital marketing and
+        SEO before progressing into quality assurance, Agile delivery and
+        project management.
+      </p>
+      <p>
+        Working with cross-functional teams, international stakeholders and
+        complex projects strengthened my understanding of leadership,
+        operational planning, communication and accountability.
+      </p>
+      <p>
+        Today, I see opportunities to bring these capabilities into cricket
+        academy operations, sports business management and practical technology
+        solutions.
+      </p>
+      <p>
+        ~15 Years of IT experience; ~7 Years in SEO & digital marketing; ~5
+        Years in quality assurance; 3+ Years in Project Management & Agile.
+      </p>
+      <section aria-label="Professional Career Timeline">
+        <h2>Professional Career Timeline</h2>
+        <ol aria-label="Employment history">
+          {[
+            [
+              "April 2011 – December 2017",
+              "IndiaNIC Infotech Ltd.",
+              "SEO Executive → Senior SEO",
+              "Developed professional experience in search engine optimisation, digital marketing, client communication, analytical reporting and managing digital initiatives.",
+            ],
+            [
+              "January 2018 – September 2020",
+              "IndiaNIC Infotech Ltd.",
+              "QA Engineer → Senior QA Engineer",
+              "Transitioned into software quality assurance, gaining experience in functional testing, regression testing, defect management and coordinating with development teams.",
+            ],
+            [
+              "September 2020 – August 2022",
+              "Voing Technologies",
+              "Senior Quality Analyst",
+              "Contributed to software quality assurance, release readiness, test planning and team coordination while developing experience with Agile delivery practices.",
+            ],
+            [
+              "August 2022 – June 2024",
+              "Solvios Technology",
+              "Project Manager / Scrum Master",
+              "Managed Agile project delivery, coordinated cross-functional teams and supported distributed teams across international working environments.",
+            ],
+            [
+              "July 2024 – July 2025",
+              "DRC Systems India Limited",
+              "Assistant Project Manager",
+              "Supported enterprise project delivery through planning, stakeholder communication, Agile team coordination, progress reporting and operational improvement.",
+            ],
+            [
+              "September 2025 – February 2026",
+              "Cloudexis Technolabs LLP",
+              "Project Manager",
+              "Managed software product delivery, working with development, design and quality assurance teams across planning, execution and release activities.",
+            ],
+          ].map(([period, company, role, body]) => (
+            <li className="it-experience-item" key={period}>
+              <span className="it-experience-period">{period}</span>
+              <div>
+                <h3>{role}</h3>
+                <b>{company}</b>
+                <p>{body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section aria-label="Professional Capabilities">
+        <h2>Professional Capabilities</h2>
+        <div className="copy-grid">
+          <article>
+            <h3>Team Leadership</h3>
             <p>
-              These are potential applications of my IT capabilities, not
-              completed sports-technology projects.
+              Cross-functional team coordination, communication and
+              accountability.
             </p>
+          </article>
+          <article>
+            <h3>Project Management</h3>
+            <p>
+              Planning, execution, progress tracking and delivery coordination.
+            </p>
+          </article>
+          <article>
+            <h3>Quality Assurance</h3>
+            <p>
+              Quality standards, defect identification and continuous
+              improvement.
+            </p>
+          </article>
+          <article>
+            <h3>Agile & Scrum</h3>
+            <p>
+              Structured delivery, collaborative planning and iterative
+              improvement.
+            </p>
+          </article>
+          <article>
+            <h3>Digital Marketing & SEO</h3>
+            <p>Search visibility, digital strategy and analytical reporting.</p>
+          </article>
+          <article>
+            <h3>Stakeholder Management</h3>
+            <p>
+              Client communication, requirement understanding and expectation
+              management.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section aria-label="How My IT Experience Contributes to Cricket">
+        <h2>How My IT Experience Contributes to Cricket</h2>
+        <div className="copy-grid">
+          <article>
+            <h3>Cricket Academy Operations</h3>
+            <p>
+              Applying structured planning and operational thinking to areas
+              such as academy schedules, admissions processes, coach
+              coordination, facilities management and day-to-day administration.
+            </p>
+          </article>
+          <article>
+            <h3>Player Development Processes</h3>
+            <p>
+              Exploring structured practice plans, individual development goals,
+              regular feedback and organised progress tracking for developing
+              cricketers.
+            </p>
+          </article>
+          <article>
+            <h3>Sports Business Management</h3>
+            <p>
+              Applying project planning, supplier coordination, process
+              improvement and operational visibility to sports businesses and
+              entrepreneurial initiatives.
+            </p>
+          </article>
+          <article>
+            <h3>Sports Technology</h3>
+            <p>
+              Exploring practical digital solutions for cricket organisations,
+              including player records, academy management, communication and
+              business workflows.
+            </p>
+          </article>
+        </div>
+        <p>
+          These are potential applications of my professional experience, not
+          claims of completed sports technology projects or consulting
+          engagements.
+        </p>
+        <dl className="copy-grid playing-profile">
+          <div>
+            <dt>Quality assurance</dt>
+            <dd>Clear practice standards and identifying improvement areas</dd>
           </div>
-          <ul className="it-application-list">
-            {sportsApplications.map((application) => (
-              <li key={application}>{application}</li>
-            ))}
-          </ul>
-        </section>
-      </div>
+          <div>
+            <dt>Project planning</dt>
+            <dd>Structured coaching programmes and academy schedules</dd>
+          </div>
+          <div>
+            <dt>Agile management</dt>
+            <dd>Reviewing player progress and adapting training priorities</dd>
+          </div>
+          <div>
+            <dt>Stakeholder communication</dt>
+            <dd>Coordination between coaches, players, parents and staff</dd>
+          </div>
+          <div>
+            <dt>Digital marketing and SEO</dt>
+            <dd>Improving cricket organisation visibility</dd>
+          </div>
+          <div>
+            <dt>Process management</dt>
+            <dd>Academy administration and sports business operations</dd>
+          </div>
+          <div>
+            <dt>Technology experience</dt>
+            <dd>Identifying opportunities for useful digital solutions</dd>
+          </div>
+        </dl>
+      </section>
+      <section aria-label="Education & Professional Qualifications">
+        <h2>Education & Professional Qualifications</h2>
+        <ul>
+          <li>Bachelor of Commerce (B.Com), Gujarat University, 2010.</li>
+          <li>Certified ScrumMaster (CSM), Scrum Alliance.</li>
+          <li>Scrum Fundamentals, SCRUMstudy.</li>
+          <li>AI & Agility, Scrum Alliance — Professional development.</li>
+          <li>
+            Generative AI for Project Management, Project Management Institute
+            (PMI) — Professional development.
+          </li>
+        </ul>
+      </section>
+      <section aria-label="Professional Tools & Working Knowledge">
+        <h2>Professional Tools & Working Knowledge</h2>
+        <p>
+          Project & Delivery Management: Jira, Confluence, Asana, Trello,
+          ClickUp, Notion.
+        </p>
+        <p>
+          Team Communication & Coordination: Microsoft Teams, Slack, Agile /
+          Scrum.
+        </p>
+      </section>
+      <section aria-label="Professional Direction Today">
+        <h2>Professional Direction Today</h2>
+        <p>
+          My professional journey in technology has given me a broader
+          perspective on leadership, structured delivery and operational
+          management.
+        </p>
+        <p>
+          I am interested in bringing these capabilities into cricket and sports
+          environments where better planning, communication, technology and
+          efficient processes can support player development and organisational
+          growth.
+        </p>
+        <p>
+          I remain open to professional opportunities involving cricket
+          operations, academy management, sports business development and
+          technology-enabled improvements across India and internationally.
+        </p>
+        <h3>Explore Professional Opportunities</h3>
+        <p>
+          I welcome conversations with cricket organisations, academy owners,
+          sports businesses and technology teams interested in exploring
+          relevant collaborations.
+        </p>
+        <Actions ids={["professional", "linkedin"]} />
+      </section>
     </section>
   );
 }
-
-export default ITExperiencePage;

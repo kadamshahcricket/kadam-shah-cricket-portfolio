@@ -5,47 +5,55 @@ const pages = [
   [
     "/",
     "Kadam Shah",
-    "Kadam Shah | Former Cricketer, Cricket Consultant & Cricket Entrepreneur",
+    "Kadam Shah | Cricket Coach in Ahmedabad & Online Mentor",
+    "Meet Kadam Shah, former competitive cricketer, cricket coach and mentor in Ahmedabad and founder of KhelXI Sports. Explore his career and hybrid coaching services.",
   ],
   [
     "/about",
     "About Kadam Shah",
-    "About Kadam Shah | Cricket and Professional Journey",
+    "About Kadam Shah | Cricketer, Coach & Entrepreneur",
+    "Meet Kadam Shah, a former competitive cricketer, cricket coach and mentor from Ahmedabad, academy co-founder and founder of KhelXI Sports.",
   ],
   [
     "/playing-career",
-    "Cricket Journey",
-    "Playing Career | Kadam Shah Cricket Portfolio",
+    "My Cricket Journey Since 2002",
+    "Playing Career & Cricket Journey | Kadam Shah",
+    "Explore Kadam Shah's cricket career since 2002, Gujarat age-group and university cricket, KKR Talent Hunt selection and 2011 World Cup net-bowling experience.",
   ],
   [
     "/achievements",
-    "Achievements & Recognition",
-    "Cricket Awards and Achievements | Kadam Shah",
+    "Cricket Honours & Achievements",
+    "Cricket Achievements & Awards | Kadam Shah",
+    "Discover Kadam Shah's cricket achievements, including CBCA Leading Run-Scorer and Leading Wicket-Taker awards, team honours and representative cricket milestones.",
   ],
   [
     "/coaching",
-    "Coaching & Academy Journey",
-    "Cricket Coaching and Academy Experience | Kadam Shah",
+    "Cricket Coaching & Mentoring in Ahmedabad",
+    "Cricket Coach in Ahmedabad & Online Mentor | Kadam Shah",
+    "Personal cricket coaching in Ahmedabad, fast-bowling training, batting fundamentals, video analysis and online cricket mentoring with Kadam Shah.",
   ],
   [
     "/cricket-industry",
     "Cricket Industry & Entrepreneurship",
-    "Cricket Industry and Entrepreneurship | Kadam Shah",
+    "Cricket Industry & Entrepreneurship | Kadam Shah",
+    "Explore Kadam Shah's cricket industry experience, Sportsgood journey, KhelXI Sports venture and collaboration interests in equipment, sportswear and technology.",
   ],
   [
     "/it-experience",
-    "Professional Journey & Leadership",
-    "Professional Journey & Leadership | Kadam Shah",
+    "IT Experience & Leadership",
+    "IT Experience & Sports Leadership | Kadam Shah",
+    "Explore Kadam Shah's nearly 15 years of IT experience in quality assurance, Agile and project management, with potential applications in cricket operations and sports management.",
   ],
   [
     "/contact",
-    "Have a Conversation",
-    "Contact Kadam Shah | Cricket and Sports Collaboration",
+    "Let's Talk Cricket.",
+    "Contact Kadam Shah | Cricket Coach in Ahmedabad",
+    "Contact Kadam Shah for personal cricket coaching in Ahmedabad, online cricket mentoring, academy development guidance and cricket business opportunities.",
   ],
 ];
 
 test.describe("portfolio routes", () => {
-  for (const [path, heading, title] of pages) {
+  for (const [path, heading, title, description] of pages) {
     test(`loads and refreshes ${path}`, async ({ page }) => {
       await page.goto(path);
       await expect(
@@ -54,7 +62,7 @@ test.describe("portfolio routes", () => {
       await expect(page).toHaveTitle(title);
       await expect(page.locator('meta[name="description"]')).toHaveAttribute(
         "content",
-        /.+/,
+        description,
       );
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
         "href",
@@ -201,42 +209,50 @@ test("homepage previews and Hero calls to action reach their pages", async ({
     )
     .toBe(true);
   await expect(
-    page.getByText(/Former Cricketer.*Cricket Consultant/),
+    page.getByRole("heading", {
+      name: "Former Cricketer · Cricket Coach & Mentor · Founder of KhelXI Sports",
+    }),
   ).toBeVisible();
-  await expect(page.getByText(/Ahmedabad.*Cricket since 2002/)).toBeVisible();
+  await expect(
+    page.getByText(/AHMEDABAD.*ONLINE CRICKET COACHING/),
+  ).toBeVisible();
   const highlights = page.getByRole("list", { name: "Career highlights" });
   await expect(highlights.getByRole("listitem")).toHaveCount(3);
   await expect(highlights).toContainText("2002");
-  await expect(highlights).toContainText("Cricket journey begins");
+  await expect(highlights).toContainText("Cricket Journey Began");
   await expect(highlights).toContainText("2011");
-  await expect(highlights).toContainText("World Cup net bowler");
+  await expect(highlights).toContainText("World Cup Net-Bowling");
   await expect(highlights).toContainText("2017");
-  await expect(highlights).toContainText("Academy co-founder");
+  await expect(highlights).toContainText("Academy Co-founded");
 
   const previewLinks = [
     ["My journey", "/about"],
-    ["Explore my journey", "/playing-career"],
+    ["Explore My Journey", "/playing-career"],
     ["Awards", "/achievements"],
-    ["Academy & qualifications ↗", "/coaching"],
-    ["Explore both ventures ↗", "/cricket-industry"],
-    ["View professional journey ↗", "/it-experience"],
-    ["Let’s connect", "/contact"],
+    ["Explore Coaching & Mentoring", "/coaching"],
+    ["Explore My Cricket Ventures", "/cricket-industry"],
+    ["Explore My Professional Journey", "/it-experience"],
+    ["Contact", "/contact"],
   ];
 
   for (const [name, destination] of previewLinks) {
-    const link = page.getByRole("link", { name, exact: true });
-    await expect(link).toHaveAttribute("href", destination);
+    const matches = page.getByRole("link", { name, exact: true });
+    await expect(matches).toHaveCount(
+      ["Contact", "Explore Coaching & Mentoring"].includes(name) ? 2 : 1,
+    );
+    for (const link of await matches.all())
+      await expect(link).toHaveAttribute("href", destination);
   }
 
   await page.getByRole("link", { name: "Explore My Journey" }).click();
   await expect(page).toHaveURL(/\/playing-career$/);
   await expect(
-    page.getByRole("heading", { name: "Cricket Journey" }),
+    page.getByRole("heading", { name: "My Cricket Journey Since 2002" }),
   ).toBeVisible();
 
   await page.goto("/");
   await page
-    .getByRole("link", { name: "Let’s connect", exact: true })
+    .getByRole("link", { name: "Contact", exact: true })
     .first()
     .click();
   await expect(page).toHaveURL(/\/contact$/);
@@ -326,7 +342,9 @@ test("Hero stays responsive across viewport sizes and themes", async ({
         page.getByRole("link", { name: "Explore My Journey" }),
       ).toBeVisible();
       await expect(
-        page.getByRole("link", { name: "Let’s connect", exact: true }).first(),
+        page
+          .locator(".hero")
+          .getByRole("link", { name: /Book a Coaching Session/ }),
       ).toBeVisible();
 
       const layout = await page.evaluate(() => {
@@ -407,7 +425,7 @@ test("Coaching and Cricket Industry pages fit mobile width without horizontal ov
   await page.setViewportSize({ width: 390, height: 844 });
 
   for (const [path, heading] of [
-    ["/coaching", "Coaching & Academy Journey"],
+    ["/coaching", "Cricket Coaching & Mentoring in Ahmedabad"],
     ["/cricket-industry", "Cricket Industry & Entrepreneurship"],
   ]) {
     await page.goto(path);
@@ -430,7 +448,7 @@ test("IT Experience and Contact routes fit mobile width and expose working conta
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/it-experience");
   await expect(
-    page.getByRole("heading", { name: "Professional Journey & Leadership" }),
+    page.getByRole("heading", { name: "IT Experience & Leadership" }),
   ).toBeVisible();
   await expect
     .poll(() =>
@@ -444,15 +462,17 @@ test("IT Experience and Contact routes fit mobile width and expose working conta
 
   await page.goto("/contact");
   await expect(
-    page.getByRole("heading", { name: "Have a Conversation" }),
+    page.getByRole("heading", { name: "Let's Talk Cricket." }),
   ).toBeVisible();
   await expect(
     page.getByRole("link", {
-      name: "Email Kadam Shah at kadamshahcric@gmail.com",
+      name: "Email: kadamshahcric@gmail.com",
     }),
   ).toHaveAttribute("href", "mailto:kadamshahcric@gmail.com");
   await expect(
-    page.getByRole("link", { name: "Connect with Kadam Shah on LinkedIn" }),
+    page.getByRole("link", {
+      name: "LinkedIn (opens in new tab)",
+    }),
   ).toHaveAttribute("href", "https://www.linkedin.com/in/kadamshahh/");
   await expect
     .poll(() =>
@@ -623,7 +643,7 @@ test("direct hash navigation scrolls to the matching homepage preview", async ({
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#home-contact");
-  const target = page.locator("#home-contact");
+  const target = page.locator("#home-contact h2");
 
   await expect(target).toBeInViewport({ ratio: 0.1 });
   await expect(target).toBeInViewport({ ratio: 0.9 });
@@ -653,11 +673,11 @@ test("Entrepreneurship stays on one line at mobile and desktop widths", async ({
   for (const width of [320, 360, 390, 430, 600, 601, 900, 901, 1440]) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto("/");
-    const previewHeading = page.locator("#home-cricket-industry .label");
+    const previewHeading = page.locator("#home-cricket-industry h2");
     await expect(previewHeading).toBeVisible();
     const previewWordLayout = await getWordLayout(
       previewHeading,
-      "entrepreneurship",
+      "Entrepreneurship",
     );
     expect(previewWordLayout.lines).toBe(1);
 
@@ -737,9 +757,7 @@ test("keyboard timeline, gallery and reduced motion", async ({ page }) => {
 test("WhatsApp and safe external links", async ({ page }) => {
   for (const [path] of pages) {
     await page.goto(path);
-    await expect(page.locator(".whatsapp")).toHaveCount(
-      ["/", "/contact"].includes(path) ? 2 : 1,
-    );
+    await expect(page.locator(".whatsapp")).toHaveCount(1);
     for (const link of await page.locator(".whatsapp").all())
       await expect(link).toHaveAttribute(
         "href",
@@ -755,4 +773,44 @@ test("WhatsApp and safe external links", async ({ page }) => {
         ),
     ).toBe(true);
   }
+});
+
+test("category messages, phone and keyboard FAQs", async ({ page }) => {
+  for (const [path, count] of [
+    ["/coaching", 9],
+    ["/contact", 5],
+  ]) {
+    await page.goto(path);
+    const items = page.locator(".faq");
+    await expect(items).toHaveCount(count);
+    for (const item of await items.all()) {
+      await item.locator("summary").press("Enter");
+      await expect(item.locator("p")).toBeVisible();
+    }
+  }
+  await expect(page.locator('a[href="tel:+919510037787"]')).toBeVisible();
+  for (const [label, text] of [
+    [
+      "Book a Coaching Session",
+      "Hello Kadam,\n\nI would like to enquire about cricket coaching and mentoring.\n\nPlayer's age:\nCurrent playing level:\nAreas of improvement:\nPreferred format (in-person/online):\nLocation:\n\nPlease share further details about availability and sessions.",
+    ],
+    [
+      "Discuss a Collaboration",
+      "Hello Kadam,\n\nI would like to discuss a potential cricket industry collaboration.\n\nName:\nCompany or organisation:\nArea of collaboration:\nLocation:\nBrief requirements:\n\nLooking forward to connecting.",
+    ],
+  ]) {
+    const links = page.getByRole("link", { name: new RegExp(label) });
+    await expect(links).toHaveCount(2);
+    for (const link of await links.all()) {
+      const url = new URL(await link.getAttribute("href"));
+      expect(url.origin + url.pathname).toBe("https://wa.me/919510037787");
+      expect(url.searchParams.get("text")).toBe(text);
+    }
+  }
+  await expect(
+    page.getByRole("link", { name: "Discuss Professional Opportunities" }),
+  ).toHaveAttribute(
+    "href",
+    "mailto:kadamshahcric@gmail.com?subject=Professional%20Opportunity",
+  );
 });
