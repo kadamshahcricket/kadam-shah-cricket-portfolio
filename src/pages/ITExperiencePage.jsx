@@ -1,3 +1,4 @@
+import { Icon } from "../components/Details";
 import { Actions } from "../components/Actions";
 export default function ITExperiencePage() {
   return (
@@ -28,11 +29,21 @@ export default function ITExperiencePage() {
           </p>
         </div>
       </div>
-      <div className="metrics">
-        <div>~15 Years of IT experience</div>
-        <div>~7 Years in SEO & digital marketing</div>
-        <div>~5 Years in quality assurance</div>
-        <div>3+ Years in Project Management & Agile.</div>
+      <div className="metrics experience">
+        {[
+          ["screen", "~15", "Years of IT experience"],
+          ["chart", "~7", "Years in SEO & digital marketing"],
+          ["check", "~5", "Years in quality assurance"],
+          ["plan", "3+", "Years in Project Management & Agile."],
+        ].map(([icon, count, label]) => (
+          <div key={label}>
+            <b>
+              <Icon name={icon} />
+              {count}
+            </b>{" "}
+            {label}
+          </div>
+        ))}
       </div>
       <section aria-label="Professional Career Timeline">
         <h2>Professional Career Timeline</h2>
@@ -90,38 +101,56 @@ export default function ITExperiencePage() {
         <h2>Professional Capabilities</h2>
         <div className="copy-grid">
           <article>
-            <h3>Team Leadership</h3>
+            <h3 className="with-icon">
+              <Icon name="people" />
+              Team Leadership
+            </h3>
             <p>
               Cross-functional team coordination, communication and
               accountability.
             </p>
           </article>
           <article>
-            <h3>Project Management</h3>
+            <h3 className="with-icon">
+              <Icon name="plan" />
+              Project Management
+            </h3>
             <p>
               Planning, execution, progress tracking and delivery coordination.
             </p>
           </article>
           <article>
-            <h3>Quality Assurance</h3>
+            <h3 className="with-icon">
+              <Icon name="check" />
+              Quality Assurance
+            </h3>
             <p>
               Quality standards, defect identification and continuous
               improvement.
             </p>
           </article>
           <article>
-            <h3>Agile & Scrum</h3>
+            <h3 className="with-icon">
+              <Icon name="repeat" />
+              Agile & Scrum
+            </h3>
             <p>
               Structured delivery, collaborative planning and iterative
               improvement.
             </p>
           </article>
           <article>
-            <h3>Digital Marketing & SEO</h3>
+            <h3 className="with-icon">
+              <Icon name="chart" />
+              Digital Marketing & SEO
+            </h3>
             <p>Search visibility, digital strategy and analytical reporting.</p>
           </article>
           <article>
-            <h3>Stakeholder Management</h3>
+            <h3 className="with-icon">
+              <Icon name="message" />
+              Stakeholder Management
+            </h3>
             <p>
               Client communication, requirement understanding and expectation
               management.
@@ -133,7 +162,10 @@ export default function ITExperiencePage() {
         <h2>How My IT Experience Contributes to Cricket</h2>
         <div className="copy-grid">
           <article>
-            <h3>Cricket Academy Operations</h3>
+            <h3 className="with-icon">
+              <Icon name="plan" />
+              Cricket Academy Operations
+            </h3>
             <p>
               Applying structured planning and operational thinking to areas
               such as academy schedules, admissions processes, coach
@@ -141,7 +173,10 @@ export default function ITExperiencePage() {
             </p>
           </article>
           <article>
-            <h3>Player Development Processes</h3>
+            <h3 className="with-icon">
+              <Icon name="chart" />
+              Player Development Processes
+            </h3>
             <p>
               Exploring structured practice plans, individual development goals,
               regular feedback and organised progress tracking for developing
@@ -149,7 +184,10 @@ export default function ITExperiencePage() {
             </p>
           </article>
           <article>
-            <h3>Sports Business Management</h3>
+            <h3 className="with-icon">
+              <Icon name="case" />
+              Sports Business Management
+            </h3>
             <p>
               Applying project planning, supplier coordination, process
               improvement and operational visibility to sports businesses and
@@ -157,7 +195,10 @@ export default function ITExperiencePage() {
             </p>
           </article>
           <article>
-            <h3>Sports Technology</h3>
+            <h3 className="with-icon">
+              <Icon name="screen" />
+              Sports Technology
+            </h3>
             <p>
               Exploring practical digital solutions for cricket organisations,
               including player records, academy management, communication and
@@ -165,7 +206,7 @@ export default function ITExperiencePage() {
             </p>
           </article>
         </div>
-        <p>
+        <p className="note">
           These are potential applications of my professional experience, not
           claims of completed sports technology projects or consulting
           engagements.
@@ -213,55 +254,70 @@ export default function ITExperiencePage() {
           </tbody>
         </table>
       </section>
-      <section aria-label="Education & Professional Qualifications">
-        <h2>Education & Professional Qualifications</h2>
-        <ul>
-          <li>Bachelor of Commerce (B.Com), Gujarat University, 2010.</li>
-          <li>Certified ScrumMaster (CSM), Scrum Alliance.</li>
-          <li>Scrum Fundamentals, SCRUMstudy.</li>
-          <li>AI & Agility, Scrum Alliance — Professional development.</li>
-          <li>
-            Generative AI for Project Management, Project Management Institute
-            (PMI) — Professional development.
-          </li>
-        </ul>
-      </section>
-      <section aria-label="Professional Tools & Working Knowledge">
-        <h2>Professional Tools & Working Knowledge</h2>
-        <p>
-          Project & Delivery Management: Jira, Confluence, Asana, Trello,
-          ClickUp, Notion.
-        </p>
-        <p>
-          Team Communication & Coordination: Microsoft Teams, Slack, Agile /
-          Scrum.
-        </p>
-      </section>
-      <section aria-label="Professional Direction Today">
+      <div className="pair credentials">
+        <section aria-label="Education & Professional Qualifications">
+          <h2>Education & Professional Qualifications</h2>
+          <ul>
+            <li>Bachelor of Commerce (B.Com), Gujarat University, 2010.</li>
+            <li>Certified ScrumMaster (CSM), Scrum Alliance.</li>
+            <li>Scrum Fundamentals, SCRUMstudy.</li>
+            <li>AI & Agility, Scrum Alliance — Professional development.</li>
+            <li>
+              Generative AI for Project Management, Project Management Institute
+              (PMI) — Professional development.
+            </li>
+          </ul>
+        </section>
+        <section aria-label="Professional Tools & Working Knowledge">
+          <h2>Professional Tools & Working Knowledge</h2>
+          <h3>Project & Delivery Management</h3>
+          <ul className="tools">
+            <li>Jira</li>
+            <li>Confluence</li>
+            <li>Asana</li>
+            <li>Trello</li>
+            <li>ClickUp</li>
+            <li>Notion</li>
+          </ul>
+          <h3>Team Communication & Coordination</h3>
+          <ul className="tools">
+            <li>Microsoft Teams</li>
+            <li>Slack</li>
+            <li>Agile / Scrum</li>
+          </ul>
+        </section>
+      </div>
+      <section className="note" aria-label="Professional Direction Today">
         <h2>Professional Direction Today</h2>
-        <p>
-          My professional journey in technology has given me a broader
-          perspective on leadership, structured delivery and operational
-          management.
-        </p>
-        <p>
-          I am interested in bringing these capabilities into cricket and sports
-          environments where better planning, communication, technology and
-          efficient processes can support player development and organisational
-          growth.
-        </p>
-        <p>
-          I remain open to professional opportunities involving cricket
-          operations, academy management, sports business development and
-          technology-enabled improvements across India and internationally.
-        </p>
-        <h3>Explore Professional Opportunities</h3>
-        <p>
-          I welcome conversations with cricket organisations, academy owners,
-          sports businesses and technology teams interested in exploring
-          relevant collaborations.
-        </p>
-        <Actions ids={["professional", "linkedin"]} />
+        <div className="pair closing">
+          <div>
+            <p>
+              My professional journey in technology has given me a broader
+              perspective on leadership, structured delivery and operational
+              management.
+            </p>
+            <p>
+              I am interested in bringing these capabilities into cricket and
+              sports environments where better planning, communication,
+              technology and efficient processes can support player development
+              and organisational growth.
+            </p>
+            <p>
+              I remain open to professional opportunities involving cricket
+              operations, academy management, sports business development and
+              technology-enabled improvements across India and internationally.
+            </p>
+          </div>
+          <div className="invitation">
+            <h3>Explore Professional Opportunities</h3>
+            <p>
+              I welcome conversations with cricket organisations, academy
+              owners, sports businesses and technology teams interested in
+              exploring relevant collaborations.
+            </p>
+            <Actions ids={["professional", "linkedin"]} />
+          </div>
+        </div>
       </section>
     </section>
   );

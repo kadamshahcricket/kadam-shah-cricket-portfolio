@@ -1,3 +1,4 @@
+import { Icon, Highlights } from "../components/Details";
 import { Link } from "react-router";
 import Hero from "../sections/Hero";
 import Achievements from "../sections/Achievements";
@@ -19,7 +20,10 @@ export default function HomePage() {
           <div className="pair groups">
             <div>
               <article>
-                <h3>Personal Cricket Coaching</h3>
+                <h3 className="with-icon">
+                  <Icon name="people" />
+                  Personal Cricket Coaching
+                </h3>
                 <p>
                   Individual sessions tailored to a player's ability and goals.
                 </p>
@@ -31,7 +35,10 @@ export default function HomePage() {
             </div>
             <div>
               <article>
-                <h3>Fast-Bowling Coaching</h3>
+                <h3 className="with-icon">
+                  <Icon name="target" />
+                  Fast-Bowling Coaching
+                </h3>
                 <p>
                   Rhythm, control, accuracy, body positioning and workload
                   awareness.
@@ -40,7 +47,10 @@ export default function HomePage() {
             </div>
             <div>
               <article>
-                <h3>Online Cricket Mentoring</h3>
+                <h3 className="with-icon">
+                  <Icon name="video" />
+                  Online Cricket Mentoring
+                </h3>
                 <p>
                   Personal video sessions and development guidance across India
                   and internationally.
@@ -57,7 +67,10 @@ export default function HomePage() {
             </div>
             <div>
               <article>
-                <h3>Academy Development Guidance</h3>
+                <h3 className="with-icon">
+                  <Icon name="plan" />
+                  Academy Development Guidance
+                </h3>
                 <p>
                   Training programme planning, admissions and operational
                   guidance.
@@ -65,13 +78,48 @@ export default function HomePage() {
               </article>
             </div>
           </div>
-          <p>
-            Available by appointment across Ahmedabad (Sardar Patel Stadium),
-            with online mentoring worldwide. Individual, group and online
-            formats; Gujarati, Hindi and English; generally from around age 5–6
-            depending on readiness. Fees discussed during enquiry.
-          </p>
-          <Actions ids={["coach", "book"]} />
+
+          <div className="audiences">
+            {[
+              [
+                "Parents & Young Cricketers",
+                "Building strong foundations, confidence and genuine interest in cricket.",
+              ],
+              [
+                "Aspiring & Competitive Players",
+                "Improving technique, performance and understanding of the game.",
+              ],
+              [
+                "Online Cricket Learners",
+                "Personalised mentoring, practice-video feedback and career guidance.",
+              ],
+              [
+                "Cricket Academies & Clubs",
+                "Practical guidance and opportunities for professional collaboration.",
+              ],
+            ].map(([title, body]) => (
+              <div key={title}>
+                <h3>{title}</h3>
+                <p>{body}</p>
+              </div>
+            ))}
+          </div>
+          <Highlights
+            className="strip"
+            items={[
+              [
+                "calendar",
+                "Available by appointment across Ahmedabad (Sardar Patel Stadium), with online mentoring worldwide.",
+              ],
+              ["people", "Individual, group and online formats;"],
+              ["message", "Gujarati, Hindi and English;"],
+              [
+                "ball",
+                "generally from around age 5–6 depending on readiness. Fees discussed during enquiry.",
+              ],
+            ]}
+          />
+          <Actions ids={["book", "coach"]} />
         </div>
       </section>
       <section id="playing-career" className="">
@@ -141,13 +189,15 @@ export default function HomePage() {
                 their own abilities, rather than chase immediate results or
                 force pace.
               </p>
-              <ul className="items">
-                <li>Discipline</li>
-                <li>Focus</li>
-                <li>Respect</li>
-                <li>Strong Fundamentals</li>
-                <li>Purposeful practice</li>
-              </ul>
+              <Highlights
+                items={[
+                  ["check", "Discipline"],
+                  ["pulse", "Physical readiness"],
+                  ["bat", "Strong Fundamentals"],
+                  ["people", "Teamwork"],
+                  ["heart", "Passion"],
+                ]}
+              />
             </div>
             <div>
               <h3>Balance Cricket Academy — Later GETABAT Cricket Academy</h3>
@@ -228,21 +278,30 @@ export default function HomePage() {
           </p>
           <div className="copy-grid">
             <article>
-              <h3>Cricket Equipment & Sportswear</h3>
+              <h3 className="with-icon">
+                <Icon name="shirt" />
+                Cricket Equipment & Sportswear
+              </h3>
               <p>
                 Product sourcing, custom teamwear, supplier relationships and
                 manufacturing coordination.
               </p>
             </article>
             <article>
-              <h3>Sports Business Partnerships</h3>
+              <h3 className="with-icon">
+                <Icon name="link" />
+                Sports Business Partnerships
+              </h3>
               <p>
                 Exploring collaboration opportunities with manufacturers,
                 cricket academies, clubs and sports businesses.
               </p>
             </article>
             <article>
-              <h3>Sports Technology</h3>
+              <h3 className="with-icon">
+                <Icon name="screen" />
+                Sports Technology
+              </h3>
               <p>
                 Exploring practical digital solutions for cricket organisations,
                 academy operations and player development.

@@ -1,5 +1,5 @@
 import { Actions } from "../components/Actions";
-import Social from "../components/Social";
+
 import { useRef, useState } from "react";
 import runs from "../assets/cbca-highest-run-scorer-2010-11.jpg";
 import wickets from "../assets/cbca-highest-wicket-taker-2012-13.jpg";
@@ -44,14 +44,16 @@ export default function Achievements({ preview = false }) {
               </>
             )}
           </div>
-          <Social ids={[4]} />
         </div>
         <AwardGallery preview={preview} />
         {preview ? (
           <Actions ids={["awards"]} />
         ) : (
           <>
-            <section aria-label="Inter-Zonal Championship Winners (2011–12)">
+            <section
+              className="note team"
+              aria-label="Inter-Zonal Championship Winners (2011–12)"
+            >
               <h2>Inter-Zonal Championship Winners (2011–12)</h2>
               <p>
                 Being part of the college cricket team that won the Inter-Zonal
@@ -153,20 +155,18 @@ export function AwardGallery({ preview = true }) {
               <span>⤢</span>
             </button>
             <figcaption>
-              {preview && <small>{i ? "2012–13" : "2010–11"}</small>}
+              <small>CBCA · {i ? "2012–13" : "2010–11"}</small>
               <h3 className="award-title">
-                {preview
-                  ? ["CBCA Leading Run-Scorer", "CBCA Leading Wicket-Taker"][i]
-                  : [
-                      "2010–11 Season — CBCA Leading Run-Scorer",
-                      "2012–13 Season — CBCA Leading Wicket-Taker",
-                    ][i]}
+                {i ? "Leading Wicket-Taker" : "Leading Run-Scorer"}
               </h3>
+              <p className="presenter">
+                Presented by: {i ? "Narhari Amin" : "Narendra Modi"}.
+              </p>
               {preview ? (
                 <p>
                   {i
-                    ? "Recognised for bowling performance during the 2012–13 season. Presented by Narhari Amin."
-                    : "Recognised for batting performance during the 2010–11 season. Presented by Narendra Modi."}
+                    ? "Recognised for bowling performance during the 2012–13 season."
+                    : "Recognised for batting performance during the 2010–11 season."}
                 </p>
               ) : i ? (
                 <>
@@ -179,7 +179,6 @@ export function AwardGallery({ preview = true }) {
                     the most significant individual achievements of my playing
                     career.
                   </p>
-                  <p>Presented by: Narhari Amin. Original award photograph.</p>
                 </>
               ) : (
                 <>
@@ -192,9 +191,9 @@ export function AwardGallery({ preview = true }) {
                     particularly meaningful to me and reflected my contribution
                     with the bat.
                   </p>
-                  <p>Presented by: Narendra Modi. Original award photograph.</p>
                 </>
               )}
+              <p className="source">Original award photograph.</p>
             </figcaption>
           </figure>
         ))}

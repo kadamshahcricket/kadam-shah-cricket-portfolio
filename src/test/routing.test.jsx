@@ -306,14 +306,18 @@ describe("portfolio routes", () => {
 
     expect(screen.getByText("Recognition")).toBeTruthy();
     expect(container.querySelectorAll(".achievement-card")).toHaveLength(2);
+    for (const [i, season] of ["2010–11", "2012–13"].entries())
+      expect(
+        container.querySelectorAll(".achievement-card small")[i].textContent,
+      ).toBe("CBCA · " + season);
     expect(
       screen.getByRole("heading", {
-        name: "2010–11 Season — CBCA Leading Run-Scorer",
+        name: "Leading Run-Scorer",
       }),
     ).toBeTruthy();
     expect(
       screen.getByRole("heading", {
-        name: "2012–13 Season — CBCA Leading Wicket-Taker",
+        name: "Leading Wicket-Taker",
       }),
     ).toBeTruthy();
     expect(
@@ -440,7 +444,9 @@ describe("portfolio routes", () => {
       "Generative AI for Project Management, Project Management Institute (PMI) — Professional development.",
     ])
       expect(screen.getByText(text)).toBeTruthy();
-    expect(screen.getByText(/3\+ Years in Project Management/)).toBeTruthy();
+    expect(screen.getByText("3+").parentElement.textContent).toContain(
+      "3+ Years in Project Management & Agile",
+    );
     expect(screen.queryByText(/PMI-CPMAI/)).toBeNull();
   });
 

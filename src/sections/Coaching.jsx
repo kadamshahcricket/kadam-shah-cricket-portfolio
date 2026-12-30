@@ -1,39 +1,50 @@
+import { Icon, Facts, Highlights } from "../components/Details";
 import { Actions } from "../components/Actions";
 export default function Coaching() {
   return (
     <section id="coaching" className="coaching-section">
-      <div className="label">Ahmedabad · Online & In-Person</div>
-      <h1>Cricket Coaching & Mentoring in Ahmedabad</h1>
-      <strong>
-        Strong fundamentals. Better understanding. Purposeful practice.
-      </strong>
-      <div className="opening">
-        <div>
-          <p>
-            Whether you are beginning your cricket journey, looking to improve
-            your bowling or batting, or seeking guidance to progress in
-            competitive cricket, I offer personalised coaching and mentoring
-            based on my playing and academy experience.
-          </p>
+      <header className="coaching-intro">
+        <div className="label">Ahmedabad · Online & In-Person</div>
+        <h1>Cricket Coaching & Mentoring in Ahmedabad</h1>
+        <strong>
+          Strong fundamentals. Better understanding. Purposeful practice.
+        </strong>
+        <div className="opening">
+          <div>
+            <p>
+              Whether you are beginning your cricket journey, looking to improve
+              your bowling or batting, or seeking guidance to progress in
+              competitive cricket, I offer personalised coaching and mentoring
+              based on my playing and academy experience.
+            </p>
+          </div>
+          <div>
+            <p>
+              My approach focuses on understanding each player's abilities,
+              strengthening their fundamentals and supporting their development
+              through structured practice and individual feedback.
+            </p>
+          </div>
         </div>
-        <div>
-          <p>
-            My approach focuses on understanding each player's abilities,
-            strengthening their fundamentals and supporting their development
-            through structured practice and individual feedback.
-          </p>
-          <p>
-            Highlights: In-person across Ahmedabad; online mentoring worldwide;
-            children, juniors and adults; Gujarati, Hindi and English.
-          </p>
-          <Actions ids={["book", "requirements"]} />
-        </div>
-      </div>
+        <Highlights
+          className="strip"
+          items={[
+            ["pin", "In-person across Ahmedabad"],
+            ["world", "Online mentoring worldwide"],
+            ["people", "Children, juniors and adults"],
+            ["message", "Gujarati, Hindi and English"],
+          ]}
+        />
+        <Actions ids={["book", "requirements"]} />
+      </header>
       <section aria-label="Cricket Coaching & Mentoring Services">
         <h2>Cricket Coaching & Mentoring Services</h2>
         <div className="copy-grid services">
           <article>
-            <h3>Personal Cricket Coaching</h3>
+            <h3 className="with-icon">
+              <Icon name="people" />
+              Personal Cricket Coaching
+            </h3>
             <p>
               Individual coaching tailored to a player's current ability,
               technical needs and development goals. Cricket fundamentals;
@@ -42,7 +53,10 @@ export default function Coaching() {
             </p>
           </article>
           <article>
-            <h3>Fast-Bowling Coaching</h3>
+            <h3 className="with-icon">
+              <Icon name="target" />
+              Fast-Bowling Coaching
+            </h3>
             <p>
               Helping fast bowlers develop rhythm, control and an understanding
               of their bowling action without unnecessarily forcing pace. Run-up
@@ -52,7 +66,10 @@ export default function Coaching() {
             </p>
           </article>
           <article>
-            <h3>Batting Fundamentals</h3>
+            <h3 className="with-icon">
+              <Icon name="bat" />
+              Batting Fundamentals
+            </h3>
             <p>
               Supporting beginners and developing cricketers in building a sound
               batting foundation. Stance and grip; footwork and balance; shot
@@ -60,7 +77,10 @@ export default function Coaching() {
             </p>
           </article>
           <article>
-            <h3>Online Cricket Mentoring</h3>
+            <h3 className="with-icon">
+              <Icon name="video" />
+              Online Cricket Mentoring
+            </h3>
             <p>
               Personal mentoring sessions for players looking for an experienced
               cricket perspective, regardless of location. Individual video
@@ -69,7 +89,10 @@ export default function Coaching() {
             </p>
           </article>
           <article>
-            <h3>Cricket Video Analysis</h3>
+            <h3 className="with-icon">
+              <Icon name="video" />
+              Cricket Video Analysis
+            </h3>
             <p>
               Review of recorded bowling and batting practice to identify areas
               of improvement and provide practical feedback. Bowling action
@@ -78,7 +101,10 @@ export default function Coaching() {
             </p>
           </article>
           <article>
-            <h3>Cricket Career Guidance</h3>
+            <h3 className="with-icon">
+              <Icon name="chart" />
+              Cricket Career Guidance
+            </h3>
             <p>
               Helping players and parents better understand cricket development
               pathways and make informed decisions about their cricket journey.
@@ -88,7 +114,10 @@ export default function Coaching() {
             </p>
           </article>
           <article>
-            <h3>Cricket Academy Development Guidance</h3>
+            <h3 className="with-icon">
+              <Icon name="plan" />
+              Cricket Academy Development Guidance
+            </h3>
             <p>
               Drawing on my experience co-founding and operating a cricket
               academy, I am open to supporting new and growing academies in
@@ -138,58 +167,46 @@ export default function Coaching() {
         <h2>Coaching Formats & Availability</h2>
         <div className="copy-grid">
           <article>
-            <h3>One-to-One Coaching</h3>
+            <h3 className="with-icon">
+              <Icon name="target" />
+              One-to-One Coaching
+            </h3>
             <p>
               Individual attention and feedback based on the player's needs.
             </p>
           </article>
           <article>
-            <h3>Group Coaching</h3>
+            <h3 className="with-icon">
+              <Icon name="people" />
+              Group Coaching
+            </h3>
             <p>
               Structured practice with an emphasis on learning and teamwork.
             </p>
           </article>
           <article>
-            <h3>Online Mentoring</h3>
+            <h3 className="with-icon">
+              <Icon name="video" />
+              Online Mentoring
+            </h3>
             <p>
               Remote conversations, video feedback and development guidance.
             </p>
           </article>
         </div>
-        <dl className="copy-grid playing-profile">
-          <div>
-            <dt>Coaching location</dt>
-            <dd>Sardar Patel Stadium, Ahmedabad</dd>
-          </div>
-          <div>
-            <dt>Service area</dt>
-            <dd>Across Ahmedabad</dd>
-          </div>
-          <div>
-            <dt>Online availability</dt>
-            <dd>India and international</dd>
-          </div>
-          <div>
-            <dt>Minimum age</dt>
-            <dd>Around 5–6 years, subject to readiness</dd>
-          </div>
-          <div>
-            <dt>Languages</dt>
-            <dd>Gujarati, Hindi and English</dd>
-          </div>
-          <div>
-            <dt>Booking</dt>
-            <dd>By appointment</dd>
-          </div>
-          <div>
-            <dt>Pricing</dt>
-            <dd>Discussed directly based on requirements</dd>
-          </div>
-          <div>
-            <dt>Coaching formats</dt>
-            <dd>Individual, group and online</dd>
-          </div>
-        </dl>
+        <Facts
+          className="copy-grid playing-profile"
+          items={[
+            ["pin", "Coaching location", "Sardar Patel Stadium, Ahmedabad"],
+            ["pin", "Service area", "Across Ahmedabad"],
+            ["world", "Online availability", "India and international"],
+            ["people", "Minimum age", "Around 5–6 years, subject to readiness"],
+            ["message", "Languages", "Gujarati, Hindi and English"],
+            ["calendar", "Booking", "By appointment"],
+            ["message", "Pricing", "Discussed directly based on requirements"],
+            ["video", "Coaching formats", "Individual, group and online"],
+          ]}
+        />
         <p>
           Session timing and the precise meeting location are confirmed during
           booking.
@@ -216,14 +233,16 @@ export default function Coaching() {
             simply asking them to bowl more.
           </p>
           <h3>Values</h3>
-          <ul className="items">
-            <li>Strong Fundamentals</li>
-            <li>Physical Preparation</li>
-            <li>Game Awareness</li>
-            <li>Workload Awareness</li>
-            <li>Consistent Practice</li>
-            <li>Teamwork & Discipline</li>
-          </ul>
+          <Highlights
+            items={[
+              ["bat", "Strong Fundamentals"],
+              ["pulse", "Physical Preparation"],
+              ["target", "Game Awareness"],
+              ["plan", "Workload Awareness"],
+              ["repeat", "Consistent Practice"],
+              ["people", "Teamwork & Discipline"],
+            ]}
+          />
         </section>
         <section className="note" aria-label="Let Your Child Discover the Game">
           <h2>Let Your Child Discover the Game</h2>
@@ -246,52 +265,69 @@ export default function Coaching() {
       </div>
       <section aria-label="Building a Cricket Learning Environment">
         <h2>Building a Cricket Learning Environment</h2>
-        <h3>
-          Balance Cricket Academy — Later GETABAT Cricket Academy; Co-founded in
-          April 2017
-        </h3>
-        <p>
-          In April 2017, I co-founded Balance Cricket Academy, which later
-          became GETABAT Cricket Academy.
-        </p>
-        <p>
-          While continuing my playing career, I was actively involved in
-          coaching, student admissions and day-to-day operations. At our peak,
-          the academy had approximately 50 students.
-        </p>
-        <p>
-          Our training activities included batting and bowling drills, net
-          sessions, open nets, practice matches, recovery and yoga sessions.
-          There were also occasions when experienced state and Ranji Trophy
-          players joined practice activities.
-        </p>
-        <p>
-          One of the biggest challenges was maintaining the academy premises and
-          ensuring basic facilities, practice nets, equipment, ground staff and
-          a positive training environment.
-        </p>
-        <p>
-          This experience taught me that running an academy involves much more
-          than conducting cricket coaching sessions.
-        </p>
-        <div className="metrics">
-          <div>2017 — Academy co-founded</div>
-          <div>~50 — Students at peak</div>
+        <div className="academy-story">
+          <div>
+            <h3>
+              Balance Cricket Academy — Later GETABAT Cricket Academy;
+              Co-founded in April 2017
+            </h3>
+            <p>
+              In April 2017, I co-founded Balance Cricket Academy, which later
+              became GETABAT Cricket Academy.
+            </p>
+            <p>
+              While continuing my playing career, I was actively involved in
+              coaching, student admissions and day-to-day operations. At our
+              peak, the academy had approximately 50 students.
+            </p>
+            <p>
+              Our training activities included batting and bowling drills, net
+              sessions, open nets, practice matches, recovery and yoga sessions.
+              There were also occasions when experienced state and Ranji Trophy
+              players joined practice activities.
+            </p>
+            <p>
+              One of the biggest challenges was maintaining the academy premises
+              and ensuring basic facilities, practice nets, equipment, ground
+              staff and a positive training environment.
+            </p>
+            <p>
+              This experience taught me that running an academy involves much
+              more than conducting cricket coaching sessions.
+            </p>
+          </div>
+          <div className="metrics">
+            <div>
+              <b>2017</b>Academy co-founded
+            </div>
+            <div>
+              <b>~50</b>Students at peak
+            </div>
+          </div>
         </div>
       </section>
       <section aria-label="Coaching Qualifications & Professional Development">
         <h2>Coaching Qualifications & Professional Development</h2>
         <div className="copy-grid">
           <article>
-            <h3>ICC Coaching Foundation Certificate</h3>
+            <h3 className="with-icon">
+              <Icon name="award" />
+              ICC Coaching Foundation Certificate
+            </h3>
             <p>International Cricket Council; completed 17 December 2026.</p>
           </article>
           <article>
-            <h3>Cricket Coach Skills Programme</h3>
+            <h3 className="with-icon">
+              <Icon name="check" />
+              Cricket Coach Skills Programme
+            </h3>
             <p>Beep Learning; completed and passed skill assessment.</p>
           </article>
           <article>
-            <h3>Sports Management Fundamentals</h3>
+            <h3 className="with-icon">
+              <Icon name="case" />
+              Sports Management Fundamentals
+            </h3>
             <p>Beep Learning; completed 15 December 2026.</p>
           </article>
         </div>
@@ -300,27 +336,38 @@ export default function Coaching() {
         <h2>How to Get Started</h2>
         <ol className="steps">
           <li>
-            Share Your Requirements — Tell me about the player's age, cricket
-            experience and areas of improvement.
+            <h3>Share Your Requirements</h3>
+            <p>
+              Tell me about the player's age, cricket experience and areas of
+              improvement.
+            </p>
           </li>
           <li>
-            Discuss Your Goals — We discuss your requirements and identify
-            whether personal coaching, online mentoring or video feedback is
-            suitable.
+            <h3>Discuss Your Goals</h3>
+            <p>
+              We discuss your requirements and identify whether personal
+              coaching, online mentoring or video feedback is suitable.
+            </p>
           </li>
           <li>
-            Arrange a Session — Confirm the coaching format, location, timing
-            and applicable fees.
+            <h3>Arrange a Session</h3>
+            <p>
+              Confirm the coaching format, location, timing and applicable fees.
+            </p>
           </li>
           <li>
-            Work on Your Development — Begin coaching or mentoring with a focus
-            on practical improvement and constructive feedback.
+            <h3>Work on Your Development</h3>
+            <p>
+              Begin coaching or mentoring with a focus on practical improvement
+              and constructive feedback.
+            </p>
           </li>
         </ol>
         <p>
           For children, enquiries should be made by a parent or guardian. Please
           do not include sensitive personal or medical information.
         </p>
+        <Actions ids={["book"]} />
       </section>
       <section aria-label="Frequently Asked Questions">
         <h2>Frequently Asked Questions</h2>

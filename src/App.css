@@ -291,11 +291,7 @@ main > .playing-career-section {
   font-size: 0.9rem;
   border-radius: 4px;
 }
-.signature summary {
-  color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
+
 .signature strong {
   font-size: clamp(64px, 8vw, 108px);
 }
@@ -368,14 +364,6 @@ main > .playing-career-section {
 .coaching-section > .pair section {
   margin-top: 0;
 }
-.steps {
-  list-style: decimal;
-  padding-left: 24px;
-}
-.steps li::marker {
-  font-weight: bold;
-  color: var(--accent);
-}
 .enquiries article {
   display: flex;
   padding-top: 0;
@@ -445,7 +433,6 @@ th:first-child {
   .legacy .photo {
     border-radius: 0 8px 8px 0;
   }
-  .profile,
   .era-links {
     grid-template-columns: repeat(4, 1fr);
   }
@@ -524,4 +511,385 @@ th:first-child {
 
 .floating.obstructed:not(:focus) {
   visibility: hidden;
+}
+
+/* Shared facts and editorial layouts */
+.symbol {
+  flex: none;
+  color: var(--accent);
+}
+.with-icon,
+dt,
+.highlights li,
+.contact-method,
+.experience b,
+.profiles a {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.with-icon .symbol,
+dt .symbol,
+.highlights .symbol {
+  margin-top: 0.12em;
+}
+dt {
+  color: var(--accent);
+  font-weight: 600;
+  align-items: center;
+}
+dd {
+  margin-top: 6px;
+}
+.playing-profile > div {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.about-playing-profile > div:last-child {
+  grid-column: 1/-1;
+}
+.highlights,
+.profiles,
+.regions,
+.steps,
+.audiences,
+.academy-story {
+  display: grid;
+  gap: 16px;
+}
+.highlights li {
+  font-weight: 600;
+  line-height: 1.45;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.highlights.strip {
+  padding: 20px;
+  margin-block: 24px;
+  background: var(--tint);
+  border-radius: 8px;
+}
+.tint .strip {
+  background: var(--bg);
+}
+.strip li {
+  border: none;
+  padding: 0;
+}
+.audiences {
+  margin-top: 32px;
+}
+.audiences h3 {
+  font-size: 1.1rem;
+  color: var(--accent);
+}
+.audiences p,
+.steps p,
+.presenter,
+.source {
+  margin-top: 6px;
+}
+.lesson {
+  align-items: center;
+}
+.lesson .note,
+.closing p:first-child,
+.perspectives .copy-grid {
+  margin-top: 0;
+}
+.closing {
+  align-items: center;
+}
+.invitation,
+.brand-panel,
+.guidance {
+  padding: clamp(16px, 2vw, 28px);
+  border-radius: 8px;
+  background: var(--bg);
+}
+.invitation h3,
+.presenter {
+  color: var(--accent);
+}
+.invitation .actions {
+  align-items: flex-start;
+  flex-direction: column;
+}
+#eras summary,
+.signature summary {
+  border-radius: 6px;
+  padding: 16px;
+  min-height: 54px;
+}
+#eras details[open] summary,
+.era-links a:hover {
+  background: var(--tint);
+  box-shadow: inset 4px 0 var(--accent);
+}
+.signature summary {
+  grid-template-columns: auto 1fr auto;
+  background: #e4f3e9;
+  color: #103827;
+  --accent: #103827;
+}
+.signature details {
+  border: 0;
+}
+.signature summary + p {
+  margin-top: 16px;
+}
+.signature summary:after,
+#eras summary:after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  margin: 0 4px 4px 8px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.signature details[open] summary:after,
+#eras details[open] summary:after {
+  content: "";
+  transform: rotate(225deg);
+  margin-block: 4px 0;
+}
+.expand {
+  padding-inline: 16px;
+  color: var(--accent);
+}
+.award-title {
+  font-size: clamp(21px, 2vw, 27px);
+}
+.presenter {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.source {
+  font-size: 0.875rem;
+}
+.team {
+  margin-block: 32px;
+}
+.team p {
+  max-width: 72ch;
+}
+#home-achievements ul {
+  grid-template-columns: 1fr;
+}
+.services article:nth-child(2) {
+  background: var(--green);
+  color: white;
+  --accent: var(--lime);
+  --muted: #eff7ef;
+}
+.academy-story {
+  align-items: start;
+}
+.academy-story .metrics {
+  margin: 0;
+}
+.metrics b {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: clamp(28px, 2.8vw, 40px);
+  line-height: 1.25;
+  margin-bottom: 8px;
+}
+.steps {
+  counter-reset: step;
+  margin-block: 24px;
+}
+.steps li {
+  counter-increment: step;
+  border-top: 2px solid var(--accent);
+  padding-top: 12px;
+}
+.steps li:before {
+  content: counter(step) / "";
+  display: block;
+  font-size: 1.45rem;
+  font-weight: bold;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.brand-panel,
+.guidance {
+  background: var(--tint);
+}
+.brand-panel .brand {
+  margin: 0 auto 24px;
+}
+.brand-panel .social {
+  margin-top: 12px;
+}
+.partners + h3 {
+  margin-top: 32px;
+}
+.regions li,
+.credentials section:first-child li {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.regions b,
+.it-experience-item b {
+  color: var(--accent);
+}
+.it-experience-item {
+  position: relative;
+  border-top: none;
+  margin: 0;
+  padding: 0 0 28px 24px;
+  border-left: 2px solid var(--line);
+}
+.it-experience-item:before {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  left: -7px;
+  top: 6px;
+}
+.it-experience-item:last-child {
+  border-color: transparent;
+  padding-bottom: 0;
+}
+.it-experience-item b {
+  display: block;
+  margin-top: 4px;
+}
+.it-experience-section ol {
+  padding: 8px 0 0 8px;
+}
+.it-experience-section .note + table {
+  margin-top: 12px;
+}
+.it-experience-section p.note {
+  max-width: 80ch;
+  color: var(--ink);
+}
+.credentials {
+  margin-top: 40px;
+}
+.credentials section {
+  margin: 0;
+}
+.credentials h2 {
+  font-size: clamp(25px, 2.2vw, 34px);
+}
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.tools li {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.contact-content > div + div {
+  background: var(--tint);
+  border-radius: 8px;
+  padding: 20px;
+}
+.contact-method:first-child {
+  border: 0;
+  padding-top: 0;
+}
+.contact-method {
+  min-height: 44px;
+  align-items: center;
+}
+.guidance {
+  margin-top: 16px;
+}
+.guidance li {
+  list-style: disc;
+  margin-left: 20px;
+  padding: 0;
+}
+.profiles > div {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  color: var(--accent);
+}
+.profiles a {
+  min-height: 44px;
+  align-items: center;
+}
+.profiles svg {
+  flex: none;
+}
+.profiles p {
+  margin: 0 0 0 32px;
+  line-height: 1.6;
+}
+@media (max-width: 359px) {
+  .about-playing-profile,
+  .profile {
+    grid-template-columns: 1fr;
+  }
+  .profile dt {
+    gap: 6px;
+  }
+}
+@media (min-width: 360px) {
+  .metrics.experience {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 540px) {
+  .highlights,
+  .regions,
+  .steps,
+  .profiles,
+  .audiences {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 741px) {
+  #home-achievements ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .academy-story {
+    grid-template-columns: 2fr 1fr;
+    gap: 40px;
+  }
+  .academy-story .metrics {
+    grid-template-columns: 1fr;
+  }
+  .perspectives .copy-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (min-width: 741px) and (max-width: 959px) {
+  .highlights:not(.strip, .partners) {
+    grid-template-columns: 1fr;
+  }
+}
+@media (min-width: 600px) and (max-width: 959px) {
+  .services article:last-child,
+  .enquiries article:last-child {
+    grid-column: 1/-1;
+  }
+}
+@media (min-width: 960px) {
+  .profile,
+  .metrics.experience,
+  .steps,
+  .audiences,
+  .highlights.strip,
+  .regions {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .highlights.partners {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .perspectives .copy-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }

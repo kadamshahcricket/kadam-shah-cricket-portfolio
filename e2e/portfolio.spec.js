@@ -800,7 +800,10 @@ test("category messages, phone and keyboard FAQs", async ({ page }) => {
     ],
   ]) {
     const links = page.getByRole("link", { name: new RegExp(label) });
-    await expect(links).toHaveCount(2);
+    await expect(links).toHaveCount(1);
+    await expect(
+      page.locator(".enquiries").getByRole("link", { name: new RegExp(label) }),
+    ).toBeVisible();
     for (const link of await links.all()) {
       const url = new URL(await link.getAttribute("href"));
       expect(url.origin + url.pathname).toBe("https://wa.me/919510037787");

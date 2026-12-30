@@ -1,3 +1,4 @@
+import { Icon } from "./Details";
 import { Link } from "react-router";
 const email = "mailto:kadamshahcric@gmail.com";
 const whatsapp = "https://wa.me/919510037787";
@@ -75,9 +76,11 @@ export function ContactDetails() {
   return (
     <>
       <a className="contact-method" href="tel:+919510037787">
+        <Icon name="phone" />
         Phone & WhatsApp: +91 95100 37787
       </a>
       <a className="contact-method" href={email}>
+        <Icon name="mail" />
         Email: kadamshahcric@gmail.com
       </a>
     </>

@@ -1,3 +1,4 @@
+import { Facts, Highlights } from "../components/Details";
 import { Actions } from "../components/Actions";
 function About() {
   return (
@@ -64,28 +65,20 @@ function About() {
               </p>
             </div>
             <div>
-              <dl className="about-playing-profile">
-                <div>
-                  <dt>Primary role</dt>
-                  <dd>Right-arm fast bowler</dd>
-                </div>
-                <div>
-                  <dt>Playing style</dt>
-                  <dd>Bowling-first all-rounder</dd>
-                </div>
-                <div>
-                  <dt>Batting positions</dt>
-                  <dd>Nos. 4, 5 and 6</dd>
-                </div>
-                <div>
-                  <dt>Batting</dt>
-                  <dd>Right-handed batsman</dd>
-                </div>
-                <div>
-                  <dt>Cricket journey began</dt>
-                  <dd>2002 · Ahmedabad, Gujarat</dd>
-                </div>
-              </dl>
+              <Facts
+                className="about-playing-profile"
+                items={[
+                  ["ball", "Primary role", "Right-arm fast bowler"],
+                  ["target", "Playing style", "Bowling-first all-rounder"],
+                  ["plan", "Batting positions", "Nos. 4, 5 and 6"],
+                  ["bat", "Batting", "Right-handed batsman"],
+                  [
+                    "calendar",
+                    "Cricket journey began",
+                    "2002 · Ahmedabad, Gujarat",
+                  ],
+                ]}
+              />
               <Actions ids={["career"]} />
             </div>
           </div>
@@ -98,15 +91,17 @@ function About() {
           <div className="about-editorial-heading">
             <h2 id="about-mentors-title">Coaches &amp; Mentors</h2>
           </div>
-          <p>
-            I have been fortunate to learn from coaches who contributed to my
-            understanding of cricket, both technically and personally.
-          </p>
-          <p>
-            What I admired most about Valera Sir was his discipline. The
-            importance he placed on fitness, focus and basic batting and bowling
-            drills remains relevant to how I approach coaching today.
-          </p>
+          <div className="pair lesson">
+            <p>
+              I have been fortunate to learn from coaches who contributed to my
+              understanding of cricket, both technically and personally.
+            </p>
+            <p className="note">
+              What I admired most about Valera Sir was his discipline. The
+              importance he placed on fitness, focus and basic batting and
+              bowling drills remains relevant to how I approach coaching today.
+            </p>
+          </div>
           <div className="about-mentor-groups">
             <section
               className="about-mentor-group"
@@ -191,14 +186,16 @@ function About() {
               understand the game rather than being pressured to pursue it.
             </p>
             <h3>Values</h3>
-            <ul className="items">
-              <li>Discipline</li>
-              <li>Teamwork</li>
-              <li>Respect</li>
-              <li>Consistency</li>
-              <li>Continuous Learning</li>
-              <li>Spirit of Cricket</li>
-            </ul>
+            <Highlights
+              items={[
+                ["check", "Discipline"],
+                ["people", "Teamwork"],
+                ["heart", "Respect"],
+                ["repeat", "Consistency"],
+                ["book", "Continuous Learning"],
+                ["ball", "Spirit of Cricket"],
+              ]}
+            />
           </section>
         </div>
         <div className="pair">
@@ -252,28 +249,35 @@ function About() {
         </div>
         <section className="note" aria-label="My Direction Today">
           <h2>My Direction Today</h2>
-          <p>
-            My focus today is on contributing to cricket through personal
-            coaching, mentoring, player development, academy development and
-            entrepreneurship.
-          </p>
-          <p>
-            I am particularly interested in helping young and developing
-            cricketers strengthen their fundamentals, understand their potential
-            and make informed decisions about their cricket journey.
-          </p>
-          <p>
-            I am also open to professional opportunities and collaborations with
-            cricket organisations, academies, clubs and sports businesses across
-            India and internationally.
-          </p>
-          <h3>Let's Connect Through Cricket</h3>
-          <p>
-            Whether you are a player, parent, coach, academy owner or sports
-            industry professional, I welcome meaningful conversations about
-            cricket.
-          </p>
-          <Actions ids={["coach", "contact"]} />
+          <div className="pair closing">
+            <div>
+              <p>
+                My focus today is on contributing to cricket through personal
+                coaching, mentoring, player development, academy development and
+                entrepreneurship.
+              </p>
+              <p>
+                I am particularly interested in helping young and developing
+                cricketers strengthen their fundamentals, understand their
+                potential and make informed decisions about their cricket
+                journey.
+              </p>
+              <p>
+                I am also open to professional opportunities and collaborations
+                with cricket organisations, academies, clubs and sports
+                businesses across India and internationally.
+              </p>
+            </div>
+            <div className="invitation">
+              <h3>Let's Connect Through Cricket</h3>
+              <p>
+                Whether you are a player, parent, coach, academy owner or sports
+                industry professional, I welcome meaningful conversations about
+                cricket.
+              </p>
+              <Actions ids={["coach", "contact"]} />
+            </div>
+          </div>
         </section>
       </div>
     </section>

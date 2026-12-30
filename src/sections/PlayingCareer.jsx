@@ -1,3 +1,4 @@
+import { Icon, Facts } from "../components/Details";
 import { useRef, useState } from "react";
 import { Link } from "react-router";
 import { PlayingPhoto } from "./Hero";
@@ -178,24 +179,16 @@ export default function PlayingCareer() {
           <b>2017</b>Academy co-founded
         </Link>
       </div>
-      <dl className="profile" aria-label="Playing Profile">
-        <div>
-          <dt>Primary role</dt>
-          <dd>Right-arm fast bowler</dd>
-        </div>
-        <div>
-          <dt>Playing style</dt>
-          <dd>Bowling-first all-rounder</dd>
-        </div>{" "}
-        <div>
-          <dt>Batting</dt>
-          <dd>Right-handed batsman</dd>
-        </div>
-        <div>
-          <dt>Batting positions</dt>
-          <dd>Nos. 4, 5 and 6</dd>
-        </div>
-      </dl>
+      <Facts
+        className="profile"
+        label="Playing Profile"
+        items={[
+          ["ball", "Primary role", "Right-arm fast bowler"],
+          ["target", "Playing style", "Bowling-first all-rounder"],
+          ["bat", "Batting", "Right-handed batsman"],
+          ["plan", "Batting positions", "Nos. 4, 5 and 6"],
+        ]}
+      />
       <div className="pair">
         <p>
           As a right-arm fast bowler and bowling-first all-rounder, I progressed
@@ -261,7 +254,10 @@ export default function PlayingCareer() {
             Association, not selection into a World Cup tournament squad.
           </p>
           <details>
-            <summary>Explore my World Cup recollections</summary>
+            <summary>
+              <Icon name="book" />
+              Explore my World Cup recollections
+            </summary>
             <p>
               I had the opportunity to bowl in practice sessions involving
               India, Australia, Zimbabwe and New Zealand. Among the experiences

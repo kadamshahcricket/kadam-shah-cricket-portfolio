@@ -1,3 +1,4 @@
+import { Icon, Highlights } from "../components/Details";
 import { Actions } from "../components/Actions";
 import { Brand } from "../components/Actions";
 import Social from "../components/Social";
@@ -55,21 +56,23 @@ export default function CricketIndustry() {
           </div>
           <div>
             <h3>Areas of practical experience</h3>
-            <ul className="items">
-              <li>Cricket Apparel & Teamwear</li>
-              <li>Cricket Equipment Sourcing</li>
-              <li>Manufacturing Coordination</li>
-              <li>Supplier Relationships</li>
-              <li>Customer Relationships</li>
-              <li>Business Operations</li>
-            </ul>
+            <Highlights
+              items={[
+                ["shirt", "Cricket Apparel & Teamwear"],
+                ["ball", "Cricket Equipment Sourcing"],
+                ["plan", "Manufacturing Coordination"],
+                ["link", "Supplier Relationships"],
+                ["people", "Customer Relationships"],
+                ["case", "Business Operations"],
+              ]}
+            />
             <Social ids={[5]} />
           </div>
         </div>
       </section>
       <section aria-label="KhelXI Sports" className="industry-card">
         <h2>KhelXI Sports</h2>
-        <div className="label">Founder · In development</div>
+
         <div className="grid">
           <div>
             <p>
@@ -86,11 +89,12 @@ export default function CricketIndustry() {
               what players, teams and sports organisations need, while gradually
               establishing the right product and supplier relationships.
             </p>
+          </div>
+          <div className="brand-panel">
+            <Brand />
+            <div className="label">Founder · In development</div>
             <p>The brand has not yet commercially launched.</p>
             <Actions ids={["visit"]} />
-          </div>
-          <div>
-            <Brand />
             <Social ids={[6, 7]} />
           </div>
         </div>
@@ -127,7 +131,10 @@ export default function CricketIndustry() {
         <h2>Professional Collaboration Areas</h2>
         <div className="copy-grid">
           <article>
-            <h3>Cricket Equipment & Sportswear</h3>
+            <h3 className="with-icon">
+              <Icon name="shirt" />
+              Cricket Equipment & Sportswear
+            </h3>
             <p>
               I am interested in working with manufacturers, suppliers and
               sports organisations to explore opportunities involving cricket
@@ -137,7 +144,10 @@ export default function CricketIndustry() {
             </p>
           </article>
           <article>
-            <h3>Sports Business Partnerships</h3>
+            <h3 className="with-icon">
+              <Icon name="link" />
+              Sports Business Partnerships
+            </h3>
             <p>
               I welcome professional conversations with cricket academies,
               clubs, manufacturers and sports businesses interested in exploring
@@ -147,7 +157,10 @@ export default function CricketIndustry() {
             </p>
           </article>
           <article>
-            <h3>Sports Technology</h3>
+            <h3 className="with-icon">
+              <Icon name="screen" />
+              Sports Technology
+            </h3>
             <p>
               Drawing on my IT experience, I am interested in exploring
               practical digital solutions that could help cricket organisations
@@ -160,58 +173,72 @@ export default function CricketIndustry() {
       </section>
       <section aria-label="Understanding Cricket From Different Perspectives">
         <h2>Understanding Cricket From Different Perspectives</h2>
-        <p>
-          My experience as a competitive cricketer helped me understand the
-          requirements of players. Co-founding a cricket academy gave me
-          practical exposure to coaching and academy operations.
-        </p>
-        <p>
-          Working in cricket equipment and sportswear introduced me to sourcing,
-          suppliers and customer requirements, while my IT career developed my
-          understanding of project management, structured processes and
-          operational improvement.
-        </p>
-        <p>
-          I believe these experiences can contribute to practical solutions for
-          cricket organisations and sports businesses.
-        </p>
-        <div className="copy-grid">
-          <article>
-            <h3>Player Experience</h3>
-            <p>Understanding the needs of cricketers.</p>
-          </article>
-          <article>
-            <h3>Academy Experience</h3>
-            <p>Understanding training environments and operations.</p>
-          </article>
-          <article>
-            <h3>Business Experience</h3>
-            <p>Understanding products, suppliers and customers.</p>
-          </article>
-          <article>
-            <h3>Technology Experience</h3>
-            <p>Understanding processes, systems and delivery.</p>
-          </article>
+        <div className="pair perspectives">
+          <div>
+            <p>
+              My experience as a competitive cricketer helped me understand the
+              requirements of players. Co-founding a cricket academy gave me
+              practical exposure to coaching and academy operations.
+            </p>
+            <p>
+              Working in cricket equipment and sportswear introduced me to
+              sourcing, suppliers and customer requirements, while my IT career
+              developed my understanding of project management, structured
+              processes and operational improvement.
+            </p>
+            <p>
+              I believe these experiences can contribute to practical solutions
+              for cricket organisations and sports businesses.
+            </p>
+            <Actions ids={["it"]} />
+          </div>
+          <div className="copy-grid">
+            <article>
+              <h3>Player Experience</h3>
+              <p>Understanding the needs of cricketers.</p>
+            </article>
+            <article>
+              <h3>Academy Experience</h3>
+              <p>Understanding training environments and operations.</p>
+            </article>
+            <article>
+              <h3>Business Experience</h3>
+              <p>Understanding products, suppliers and customers.</p>
+            </article>
+            <article>
+              <h3>Technology Experience</h3>
+              <p>Understanding processes, systems and delivery.</p>
+            </article>
+          </div>
         </div>
-        <Actions ids={["it"]} />
       </section>
       <section aria-label="Who I Am Open to Collaborating With">
         <h2>Who I Am Open to Collaborating With</h2>
-        <ul className="items">
-          <li>Manufacturers</li>
-          <li>cricket academies</li>
-          <li>cricket clubs & teams</li>
-          <li>sports equipment suppliers</li>
-          <li>sports technology companies</li>
-          <li>international cricket organisations</li>
-        </ul>
-        <ul className="items">
-          <li>Ahmedabad — primary local professional network</li>
-          <li>Gujarat — regional cricket and sports collaborations</li>
-          <li>India — national business and industry opportunities</li>
+        <Highlights
+          className="partners"
+          items={[
+            ["case", "Manufacturers"],
+            ["ball", "Cricket Academies"],
+            ["people", "Cricket Clubs & Teams"],
+            ["bat", "Sports Equipment Suppliers"],
+            ["screen", "Sports Technology Companies"],
+            ["world", "International Cricket Organisations"],
+          ]}
+        />
+        <h3>Geographic focus</h3>
+        <ul className="regions">
           <li>
-            International — open to suitable collaborations and professional
-            opportunities
+            <b>Ahmedabad</b> — primary local professional network
+          </li>
+          <li>
+            <b>Gujarat</b> — regional cricket and sports collaborations
+          </li>
+          <li>
+            <b>India</b> — national business and industry opportunities
+          </li>
+          <li>
+            <b>International</b> — open to suitable collaborations and
+            professional opportunities
           </li>
         </ul>
       </section>

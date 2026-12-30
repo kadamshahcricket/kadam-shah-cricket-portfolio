@@ -1,3 +1,4 @@
+import { Icon, Facts } from "../components/Details";
 import { Actions } from "../components/Actions";
 import { ContactDetails } from "../components/Actions";
 import Social from "../components/Social";
@@ -22,11 +23,13 @@ export default function Contact() {
         </div>
         <div>
           <ContactDetails />
-          <p>
+          <p className="with-icon">
+            <Icon name="pin" />
             Based in: Ahmedabad, Gujarat, India. In-person coaching by
             appointment.
           </p>
-          <p>
+          <p className="with-icon">
+            <Icon name="world" />
             Online Availability: India & International. Gujarati, Hindi and
             English.
           </p>
@@ -38,7 +41,10 @@ export default function Contact() {
         <div className="copy-grid enquiries">
           <article className="contact-opportunity">
             <div>
-              <h3>Cricket Coaching & Mentoring</h3>
+              <h3 className="with-icon">
+                <Icon name="ball" />
+                Cricket Coaching & Mentoring
+              </h3>
               <p>
                 For parents, beginners, developing players and competitive
                 cricketers looking for personal coaching, fast-bowling guidance,
@@ -49,7 +55,10 @@ export default function Contact() {
           </article>
           <article className="contact-opportunity">
             <div>
-              <h3>Cricket & Sports Business Collaborations</h3>
+              <h3 className="with-icon">
+                <Icon name="link" />
+                Cricket & Sports Business Collaborations
+              </h3>
               <p>
                 For academies, clubs, manufacturers and sports businesses
                 interested in equipment sourcing, sportswear, academy
@@ -60,7 +69,10 @@ export default function Contact() {
           </article>
           <article className="contact-opportunity">
             <div>
-              <h3>Professional Opportunities</h3>
+              <h3 className="with-icon">
+                <Icon name="case" />
+                Professional Opportunities
+              </h3>
               <p>
                 Open to conversations involving cricket coaching, sports
                 management, academy operations, leadership and
@@ -74,49 +86,53 @@ export default function Contact() {
       </section>
       <section aria-label="Start a Conversation">
         <h2>Start a Conversation</h2>
-        <p>Choose your enquiry type and prepare a WhatsApp message.</p>
+        <p>
+          Choose your enquiry type above to prepare a WhatsApp message or email.
+        </p>
+        <div className="pair guidance">
+          <div>
+            <h3>Coaching</h3>
+            <ul>
+              <li>Player’s age and current playing level</li>
+              <li>Areas of improvement</li>
+              <li>Preferred format (in-person or online)</li>
+              <li>Location</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Business</h3>
+            <ul>
+              <li>Name and organisation</li>
+              <li>Area of collaboration</li>
+              <li>Location</li>
+              <li>Brief requirements</li>
+            </ul>
+          </div>
+        </div>
         <p>
           For children, enquiries should be made by a parent or guardian. Please
           do not include sensitive personal or medical information.
         </p>
-        <Actions ids={["book", "business"]} />
       </section>
       <section aria-label="Coaching Location & Availability">
         <h2>Coaching Location & Availability</h2>
-        <dl className="copy-grid playing-profile">
-          <div>
-            <dt>Primary coaching venue</dt>
-            <dd>Sardar Patel Stadium, Ahmedabad</dd>
-          </div>
-          <div>
-            <dt>Service areas</dt>
-            <dd>Across Ahmedabad</dd>
-          </div>
-          <div>
-            <dt>Online mentoring</dt>
-            <dd>India and international</dd>
-          </div>
-          <div>
-            <dt>Session formats</dt>
-            <dd>One-to-one, group and online</dd>
-          </div>
-          <div>
-            <dt>Minimum age</dt>
-            <dd>Around 5–6 years, based on readiness</dd>
-          </div>
-          <div>
-            <dt>Languages</dt>
-            <dd>Gujarati, Hindi and English</dd>
-          </div>
-          <div>
-            <dt>Availability</dt>
-            <dd>By appointment</dd>
-          </div>
-          <div>
-            <dt>Session fees</dt>
-            <dd>Discussed during enquiry</dd>
-          </div>
-        </dl>
+        <Facts
+          className="copy-grid playing-profile"
+          items={[
+            [
+              "pin",
+              "Primary coaching venue",
+              "Sardar Patel Stadium, Ahmedabad",
+            ],
+            ["pin", "Service areas", "Across Ahmedabad"],
+            ["world", "Online mentoring", "India and international"],
+            ["video", "Session formats", "One-to-one, group and online"],
+            ["people", "Minimum age", "Around 5–6 years, based on readiness"],
+            ["message", "Languages", "Gujarati, Hindi and English"],
+            ["calendar", "Availability", "By appointment"],
+            ["message", "Session fees", "Discussed during enquiry"],
+          ]}
+        />
         <p>
           The exact meeting location and session timing will be confirmed when
           arranging your coaching session.
@@ -124,11 +140,15 @@ export default function Contact() {
       </section>
       <section aria-label="Connect With Me">
         <h2>Connect With Me</h2>
-        <Social ids={[0, 3, 1, 8]} />
-        <p>LinkedIn — Professional networking and opportunities.</p>
-        <p>Instagram — Cricket journey and personal updates.</p>
-        <p>Facebook — Cricket community and updates.</p>
-        <p>KhelXI Sports — Independent sports brand in development.</p>
+        <Social
+          ids={[0, 3, 1, 8]}
+          descriptions={{
+            0: "Professional networking and opportunities.",
+            3: "Cricket journey and personal updates.",
+            1: "Cricket community and updates.",
+            8: "Independent sports brand in development.",
+          }}
+        />
       </section>
       <section aria-label="Frequently Asked Questions">
         <h2>Frequently Asked Questions</h2>
