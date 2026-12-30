@@ -14,7 +14,6 @@ function About() {
             alt="Portrait of Kadam Shah"
           />
           <div className="about-intro-copy">
-            <p className="section-label">ABOUT ME</p>
             <h1 id="about-title">About Kadam Shah</h1>
             <p className="about-lead">
               Former Cricketer · Cricket Coach & Mentor · Founder of KhelXI
@@ -39,53 +38,56 @@ function About() {
           aria-labelledby="about-cricket-title"
         >
           <div className="about-editorial-heading">
-            <p className="section-label">THE GAME</p>
             <h2 id="about-cricket-title">My Cricket Journey</h2>
           </div>
           <div className="about-editorial-body">
-            <p>
-              My cricket journey began in 2002, at the age of 13, under the
-              guidance of Valera Sir at Sardar Patel Stadium in Ahmedabad.
-            </p>
-            <p>
-              I developed as a right-arm fast bowler and bowling-first
-              all-rounder, progressing through school, district, university and
-              competitive cricket.
-            </p>
-            <p>
-              Representing Gujarat at the Under-14 National School Games, being
-              selected for the Kolkata Knight Riders Talent Hunt in 2008 and
-              undertaking net-bowling duties through the Gujarat Cricket
-              Association during the 2011 ICC Cricket World Cup were significant
-              experiences in my playing career.
-            </p>
-            <p>
-              Cricket taught me discipline, teamwork, resilience and the
-              importance of getting the fundamentals right.
-            </p>
-            <dl className="about-playing-profile">
-              <div>
-                <dt>Primary role</dt>
-                <dd>Right-arm fast bowler</dd>
-              </div>
-              <div>
-                <dt>Playing style</dt>
-                <dd>Bowling-first all-rounder</dd>
-              </div>
-              <div>
-                <dt>Batting positions</dt>
-                <dd>Nos. 4, 5 and 6</dd>
-              </div>
-              <div>
-                <dt>Batting</dt>
-                <dd>Right-handed batsman</dd>
-              </div>
-              <div>
-                <dt>Cricket journey began</dt>
-                <dd>2002 · Ahmedabad, Gujarat</dd>
-              </div>
-            </dl>
-            <Actions ids={["career"]} />
+            <div>
+              <p>
+                My cricket journey began in 2002, at the age of 13, under the
+                guidance of Valera Sir at Sardar Patel Stadium in Ahmedabad.
+              </p>
+              <p>
+                I developed as a right-arm fast bowler and bowling-first
+                all-rounder, progressing through school, district, university
+                and competitive cricket.
+              </p>
+              <p>
+                Representing Gujarat at the Under-14 National School Games,
+                being selected for the Kolkata Knight Riders Talent Hunt in 2008
+                and undertaking net-bowling duties through the Gujarat Cricket
+                Association during the 2011 ICC Cricket World Cup were
+                significant experiences in my playing career.
+              </p>
+              <p>
+                Cricket taught me discipline, teamwork, resilience and the
+                importance of getting the fundamentals right.
+              </p>
+            </div>
+            <div>
+              <dl className="about-playing-profile">
+                <div>
+                  <dt>Primary role</dt>
+                  <dd>Right-arm fast bowler</dd>
+                </div>
+                <div>
+                  <dt>Playing style</dt>
+                  <dd>Bowling-first all-rounder</dd>
+                </div>
+                <div>
+                  <dt>Batting positions</dt>
+                  <dd>Nos. 4, 5 and 6</dd>
+                </div>
+                <div>
+                  <dt>Batting</dt>
+                  <dd>Right-handed batsman</dd>
+                </div>
+                <div>
+                  <dt>Cricket journey began</dt>
+                  <dd>2002 · Ahmedabad, Gujarat</dd>
+                </div>
+              </dl>
+              <Actions ids={["career"]} />
+            </div>
           </div>
         </section>
 
@@ -94,7 +96,6 @@ function About() {
           aria-labelledby="about-mentors-title"
         >
           <div className="about-editorial-heading">
-            <p className="section-label">PEOPLE WHO HELPED SHAPE MY JOURNEY</p>
             <h2 id="about-mentors-title">Coaches &amp; Mentors</h2>
           </div>
           <p>
@@ -143,101 +144,113 @@ function About() {
           </div>
         </section>
 
-        <section aria-label="From Playing to Coaching">
-          <h2>From Playing to Coaching</h2>
-          <p>
-            In April 2017, I co-founded Balance Cricket Academy, which later
-            became GETABAT Cricket Academy.
-          </p>
-          <p>
-            Alongside my playing career, I was involved in coaching, student
-            admissions and daily academy operations. Working with approximately
-            50 students gave me practical experience of the responsibilities
-            involved in developing young cricketers and maintaining a productive
-            training environment.
-          </p>
-          <p>
-            On 17 December 2026, I completed the ICC Coaching Foundation
-            Certificate to further develop my understanding of structured
-            coaching and player development.
-          </p>
-          <p>
-            Today, I offer personal cricket coaching in Ahmedabad and online
-            mentoring for players across India and internationally.
-          </p>
-          <Actions ids={["coach"]} />
-        </section>
-        <section aria-label="My Philosophy of Cricket">
-          <h2>My Philosophy of Cricket</h2>
-          <p>
-            Cricket is more than individual performance. It is a team game with
-            a rich culture, built on discipline, focus, respect and the spirit
-            in which it is played.
-          </p>
-          <p>
-            During my playing years, travelling for practice and matches was
-            part of our routine. Our primary focus was improving our game.
-          </p>
-          <p>
-            Social media has changed how cricket is experienced today, but I
-            believe genuine development still comes from consistent practice,
-            physical preparation, patience and commitment.
-          </p>
-          <p>
-            For young players, the most important starting point is a genuine
-            interest in cricket. Children should be encouraged to enjoy and
-            understand the game rather than being pressured to pursue it.
-          </p>
-          <p>
-            Values: Discipline; Teamwork; Respect; Consistency; Continuous
-            Learning; Spirit of Cricket.
-          </p>
-        </section>
-        <section aria-label="Life Beyond the Cricket Field">
-          <h2>Life Beyond the Cricket Field</h2>
-          <p>
-            Alongside cricket, I spent nearly 15 years in the IT industry,
-            working across SEO, quality assurance, Agile delivery and project
-            management.
-          </p>
-          <p>
-            Managing teams, coordinating projects and solving operational
-            challenges strengthened my understanding of planning, communication
-            and accountability.
-          </p>
-          <p>
-            My professional experience also helps me identify opportunities to
-            bring better organisation, structured processes and practical
-            technology into cricket environments.
-          </p>
-          <p>
-            Education & professional qualifications: Bachelor of Commerce,
-            Gujarat University, 2010; ICC Coaching Foundation Certificate,
-            International Cricket Council, 2026; Certified ScrumMaster (CSM),
-            Scrum Alliance.
-          </p>
-          <Actions ids={["it"]} />
-        </section>
-        <section aria-label="Cricket Entrepreneurship">
-          <h2>Cricket Entrepreneurship</h2>
-          <p>My interest in cricket extends beyond playing and coaching.</p>
-          <p>
-            Through Sportsgood, from 2012 to 2018/19, I gained practical
-            experience in cricket apparel, equipment sourcing, supplier
-            coordination and business operations.
-          </p>
-          <p>
-            I am now developing KhelXI Sports, an independent sports brand with
-            an initial focus on sportswear and future opportunities in cricket
-            equipment.
-          </p>
-          <p>
-            These experiences have helped me understand cricket from both a
-            player's and a business perspective.
-          </p>
-          <Actions ids={["ventures"]} />
-        </section>
-        <section aria-label="My Direction Today">
+        <div className="pair">
+          <section aria-label="From Playing to Coaching">
+            <h2>From Playing to Coaching</h2>
+            <p>
+              In April 2017, I co-founded Balance Cricket Academy, which later
+              became GETABAT Cricket Academy.
+            </p>
+            <p>
+              Alongside my playing career, I was involved in coaching, student
+              admissions and daily academy operations. Working with
+              approximately 50 students gave me practical experience of the
+              responsibilities involved in developing young cricketers and
+              maintaining a productive training environment.
+            </p>
+            <p>
+              On 17 December 2026, I completed the ICC Coaching Foundation
+              Certificate to further develop my understanding of structured
+              coaching and player development.
+            </p>
+            <p>
+              Today, I offer personal cricket coaching in Ahmedabad and online
+              mentoring for players across India and internationally.
+            </p>
+            <Actions ids={["coach"]} />
+          </section>
+          <section aria-label="My Philosophy of Cricket">
+            <h2>My Philosophy of Cricket</h2>
+            <p>
+              Cricket is more than individual performance. It is a team game
+              with a rich culture, built on discipline, focus, respect and the
+              spirit in which it is played.
+            </p>
+            <p>
+              During my playing years, travelling for practice and matches was
+              part of our routine. Our primary focus was improving our game.
+            </p>
+            <p>
+              Social media has changed how cricket is experienced today, but I
+              believe genuine development still comes from consistent practice,
+              physical preparation, patience and commitment.
+            </p>
+            <p>
+              For young players, the most important starting point is a genuine
+              interest in cricket. Children should be encouraged to enjoy and
+              understand the game rather than being pressured to pursue it.
+            </p>
+            <h3>Values</h3>
+            <ul className="items">
+              <li>Discipline</li>
+              <li>Teamwork</li>
+              <li>Respect</li>
+              <li>Consistency</li>
+              <li>Continuous Learning</li>
+              <li>Spirit of Cricket</li>
+            </ul>
+          </section>
+        </div>
+        <div className="pair">
+          <section aria-label="Life Beyond the Cricket Field">
+            <h2>Life Beyond the Cricket Field</h2>
+            <p>
+              Alongside cricket, I spent nearly 15 years in the IT industry,
+              working across SEO, quality assurance, Agile delivery and project
+              management.
+            </p>
+            <p>
+              Managing teams, coordinating projects and solving operational
+              challenges strengthened my understanding of planning,
+              communication and accountability.
+            </p>
+            <p>
+              My professional experience also helps me identify opportunities to
+              bring better organisation, structured processes and practical
+              technology into cricket environments.
+            </p>
+            <h3>Education & professional qualifications</h3>
+            <ul className="items">
+              <li>Bachelor of Commerce, Gujarat University, 2010</li>
+              <li>
+                ICC Coaching Foundation Certificate, International Cricket
+                Council, 2026
+              </li>
+              <li>Certified ScrumMaster (CSM), Scrum Alliance</li>
+            </ul>
+            <Actions ids={["it"]} />
+          </section>
+          <section aria-label="Cricket Entrepreneurship">
+            <h2>Cricket Entrepreneurship</h2>
+            <p>My interest in cricket extends beyond playing and coaching.</p>
+            <p>
+              Through Sportsgood, from 2012 to 2018/19, I gained practical
+              experience in cricket apparel, equipment sourcing, supplier
+              coordination and business operations.
+            </p>
+            <p>
+              I am now developing KhelXI Sports, an independent sports brand
+              with an initial focus on sportswear and future opportunities in
+              cricket equipment.
+            </p>
+            <p>
+              These experiences have helped me understand cricket from both a
+              player's and a business perspective.
+            </p>
+            <Actions ids={["ventures"]} />
+          </section>
+        </div>
+        <section className="note" aria-label="My Direction Today">
           <h2>My Direction Today</h2>
           <p>
             My focus today is on contributing to cricket through personal

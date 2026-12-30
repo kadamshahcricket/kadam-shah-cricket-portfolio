@@ -407,8 +407,8 @@ test("Hero stays responsive across viewport sizes and themes", async ({
       if (width <= 740) {
         expect(
           layout.imageTop,
-          `${width}x${height} ${theme} image precedes CTAs`,
-        ).toBeLessThan(layout.actionsBottom);
+          `${width}x${height} ${theme} image follows CTAs`,
+        ).toBeGreaterThanOrEqual(layout.actionsBottom);
       } else {
         expect(
           layout.imageLeft,
@@ -813,4 +813,67 @@ test("category messages, phone and keyboard FAQs", async ({ page }) => {
     "href",
     "mailto:kadamshahcric@gmail.com?subject=Professional%20Opportunity",
   );
+});
+
+test("Career landmarks, disclosures and history", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/playing-career");
+  const open = page.locator("#eras details[open]");
+  await expect(open).toHaveCount(1);
+  await expect(open).toHaveId("era-foundation");
+  await expect(page.locator(".entry")).toHaveCount(12);
+  await expect(page.locator("#milestones + section li")).toHaveCount(6);
+  for (const id of ["origins", "nets", "transition"]) {
+    await page.locator('.stats a[href$="#' + id + '"]').click();
+    await expect(page.locator("#" + id)).toBeInViewport();
+  }
+  const recollections = page.locator("#nets summary");
+  await recollections.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByText(/Brett Lee/)).toBeVisible();
+  await page.getByRole("button", { name: "Expand all" }).click();
+  await expect(open).toHaveCount(4);
+  await page.getByRole("button", { name: "Collapse all" }).click();
+  await expect(open).toHaveCount(0);
+  for (const id of ["foundation", "progression", "recognition", "coaching"]) {
+    const anchor = "#era-" + id;
+    await page.locator('.era-links a[href$="' + anchor + '"]').click();
+    await expect(page.locator(anchor)).toHaveJSProperty("open", true);
+    await expect
+      .poll(() =>
+        page.locator(anchor).evaluate((el) => el.getBoundingClientRect().top),
+      )
+      .toBeGreaterThan(64);
+  }
+  await page.locator("#era-recognition summary").click();
+  await page.goBack();
+  await expect(page.locator("#era-recognition")).toHaveJSProperty("open", true);
+  await page.goForward();
+  await expect(page.locator("#era-coaching")).toBeInViewport();
+  await page.reload();
+  await expect(page.locator("#era-coaching")).toHaveJSProperty("open", true);
+});
+test("Native archive and FAQs remain readable without scripts", async ({
+  browser,
+  baseURL,
+}) => {
+  test.skip(process.env.TEST_BUILD !== "1", "Requires prerendered HTML");
+  const page = await browser.newPage({ baseURL, javaScriptEnabled: false });
+  await page.goto("/playing-career");
+  await expect(page.locator(".expand")).toBeHidden();
+  await page.locator("#era-recognition summary").click();
+  await expect(page.locator("#era-recognition article")).toHaveCount(5);
+  await page.locator("#nets summary").click();
+  await expect(page.getByText(/Brett Lee/)).toBeVisible();
+  for (const [route, count] of [
+    ["/contact", 5],
+    ["/coaching", 9],
+  ]) {
+    await page.goto(route);
+    await expect(page.locator("details")).toHaveCount(count);
+    for (const summary of await page.locator("summary").all())
+      await summary.press("Enter");
+    await expect(page.locator("details[open]")).toHaveCount(count);
+  }
+  await page.close();
 });

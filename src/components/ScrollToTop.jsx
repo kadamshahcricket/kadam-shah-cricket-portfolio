@@ -23,6 +23,7 @@ function scrollToHash(hash) {
   const target = document.getElementById(id);
 
   if (!target) return;
+  if (target instanceof HTMLDetailsElement) target.open = true;
 
   if (typeof target.scrollIntoView === 'function') {
     target.scrollIntoView();

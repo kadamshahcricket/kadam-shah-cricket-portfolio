@@ -6,26 +6,34 @@ export default function ITExperiencePage() {
       <strong>
         A professional journey shaped by quality, planning and teamwork.
       </strong>
-      <p>
-        Alongside my cricket journey, I built a professional career spanning
-        nearly 15 years in the IT industry, starting in digital marketing and
-        SEO before progressing into quality assurance, Agile delivery and
-        project management.
-      </p>
-      <p>
-        Working with cross-functional teams, international stakeholders and
-        complex projects strengthened my understanding of leadership,
-        operational planning, communication and accountability.
-      </p>
-      <p>
-        Today, I see opportunities to bring these capabilities into cricket
-        academy operations, sports business management and practical technology
-        solutions.
-      </p>
-      <p>
-        ~15 Years of IT experience; ~7 Years in SEO & digital marketing; ~5
-        Years in quality assurance; 3+ Years in Project Management & Agile.
-      </p>
+      <div className="opening">
+        <div>
+          <p>
+            Alongside my cricket journey, I built a professional career spanning
+            nearly 15 years in the IT industry, starting in digital marketing
+            and SEO before progressing into quality assurance, Agile delivery
+            and project management.
+          </p>
+        </div>
+        <div>
+          <p>
+            Working with cross-functional teams, international stakeholders and
+            complex projects strengthened my understanding of leadership,
+            operational planning, communication and accountability.
+          </p>
+          <p>
+            Today, I see opportunities to bring these capabilities into cricket
+            academy operations, sports business management and practical
+            technology solutions.
+          </p>
+        </div>
+      </div>
+      <div className="metrics">
+        <div>~15 Years of IT experience</div>
+        <div>~7 Years in SEO & digital marketing</div>
+        <div>~5 Years in quality assurance</div>
+        <div>3+ Years in Project Management & Agile.</div>
+      </div>
       <section aria-label="Professional Career Timeline">
         <h2>Professional Career Timeline</h2>
         <ol aria-label="Employment history">
@@ -162,36 +170,48 @@ export default function ITExperiencePage() {
           claims of completed sports technology projects or consulting
           engagements.
         </p>
-        <dl className="copy-grid playing-profile">
-          <div>
-            <dt>Quality assurance</dt>
-            <dd>Clear practice standards and identifying improvement areas</dd>
-          </div>
-          <div>
-            <dt>Project planning</dt>
-            <dd>Structured coaching programmes and academy schedules</dd>
-          </div>
-          <div>
-            <dt>Agile management</dt>
-            <dd>Reviewing player progress and adapting training priorities</dd>
-          </div>
-          <div>
-            <dt>Stakeholder communication</dt>
-            <dd>Coordination between coaches, players, parents and staff</dd>
-          </div>
-          <div>
-            <dt>Digital marketing and SEO</dt>
-            <dd>Improving cricket organisation visibility</dd>
-          </div>
-          <div>
-            <dt>Process management</dt>
-            <dd>Academy administration and sports business operations</dd>
-          </div>
-          <div>
-            <dt>Technology experience</dt>
-            <dd>Identifying opportunities for useful digital solutions</dd>
-          </div>
-        </dl>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Professional experience</th>
+              <th scope="col">Potential cricket application</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Quality assurance</th>
+              <td>
+                Clear practice standards and identifying improvement areas
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Project planning</th>
+              <td>Structured coaching programmes and academy schedules</td>
+            </tr>
+            <tr>
+              <th scope="row">Agile management</th>
+              <td>
+                Reviewing player progress and adapting training priorities
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Stakeholder communication</th>
+              <td>Coordination between coaches, players, parents and staff</td>
+            </tr>
+            <tr>
+              <th scope="row">Digital marketing and SEO</th>
+              <td>Improving cricket organisation visibility</td>
+            </tr>
+            <tr>
+              <th scope="row">Process management</th>
+              <td>Academy administration and sports business operations</td>
+            </tr>
+            <tr>
+              <th scope="row">Technology experience</th>
+              <td>Identifying opportunities for useful digital solutions</td>
+            </tr>
+          </tbody>
+        </table>
       </section>
       <section aria-label="Education & Professional Qualifications">
         <h2>Education & Professional Qualifications</h2>

@@ -35,39 +35,42 @@ export default function Contact() {
       </div>
       <section aria-label="How Can I Help You?">
         <h2>How Can I Help You?</h2>
-        <article className="contact-opportunity">
-          <div>
-            <h3>Cricket Coaching & Mentoring</h3>
-            <p>
-              For parents, beginners, developing players and competitive
-              cricketers looking for personal coaching, fast-bowling guidance,
-              batting fundamentals, video analysis or online mentoring.
-            </p>
-            <Actions ids={["book"]} />
-          </div>
-        </article>
-        <article className="contact-opportunity">
-          <div>
-            <h3>Cricket & Sports Business Collaborations</h3>
-            <p>
-              For academies, clubs, manufacturers and sports businesses
-              interested in equipment sourcing, sportswear, academy development
-              and potential sports technology collaborations.
-            </p>
-            <Actions ids={["business"]} />
-          </div>
-        </article>
-        <article className="contact-opportunity">
-          <div>
-            <h3>Professional Opportunities</h3>
-            <p>
-              Open to conversations involving cricket coaching, sports
-              management, academy operations, leadership and technology-enabled
-              opportunities across India and internationally.
-            </p>
-            <Actions ids={["professional"]} />
-          </div>
-        </article>
+        <div className="copy-grid enquiries">
+          <article className="contact-opportunity">
+            <div>
+              <h3>Cricket Coaching & Mentoring</h3>
+              <p>
+                For parents, beginners, developing players and competitive
+                cricketers looking for personal coaching, fast-bowling guidance,
+                batting fundamentals, video analysis or online mentoring.
+              </p>
+              <Actions ids={["book"]} />
+            </div>
+          </article>
+          <article className="contact-opportunity">
+            <div>
+              <h3>Cricket & Sports Business Collaborations</h3>
+              <p>
+                For academies, clubs, manufacturers and sports businesses
+                interested in equipment sourcing, sportswear, academy
+                development and potential sports technology collaborations.
+              </p>
+              <Actions ids={["business"]} />
+            </div>
+          </article>
+          <article className="contact-opportunity">
+            <div>
+              <h3>Professional Opportunities</h3>
+              <p>
+                Open to conversations involving cricket coaching, sports
+                management, academy operations, leadership and
+                technology-enabled opportunities across India and
+                internationally.
+              </p>
+              <Actions ids={["professional"]} />
+            </div>
+          </article>
+        </div>
       </section>
       <section aria-label="Start a Conversation">
         <h2>Start a Conversation</h2>

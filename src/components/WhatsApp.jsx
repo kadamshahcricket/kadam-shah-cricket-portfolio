@@ -9,7 +9,7 @@ export default function WhatsApp({ floating = false }) {
       const bounds = button.getBoundingClientRect();
       const covered = [
         ...document.querySelectorAll(
-          "a:not(.floating),button,summary,input,textarea",
+          "a:not(.floating),button,summary,input,textarea,.photo small",
         ),
       ].some((control) => {
         const box = control.getBoundingClientRect();

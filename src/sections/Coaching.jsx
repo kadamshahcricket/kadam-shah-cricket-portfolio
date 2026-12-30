@@ -7,25 +7,31 @@ export default function Coaching() {
       <strong>
         Strong fundamentals. Better understanding. Purposeful practice.
       </strong>
-      <p>
-        Whether you are beginning your cricket journey, looking to improve your
-        bowling or batting, or seeking guidance to progress in competitive
-        cricket, I offer personalised coaching and mentoring based on my playing
-        and academy experience.
-      </p>
-      <p>
-        My approach focuses on understanding each player's abilities,
-        strengthening their fundamentals and supporting their development
-        through structured practice and individual feedback.
-      </p>
-      <p>
-        Highlights: In-person across Ahmedabad; online mentoring worldwide;
-        children, juniors and adults; Gujarati, Hindi and English.
-      </p>
-      <Actions ids={["book", "requirements"]} />
+      <div className="opening">
+        <div>
+          <p>
+            Whether you are beginning your cricket journey, looking to improve
+            your bowling or batting, or seeking guidance to progress in
+            competitive cricket, I offer personalised coaching and mentoring
+            based on my playing and academy experience.
+          </p>
+        </div>
+        <div>
+          <p>
+            My approach focuses on understanding each player's abilities,
+            strengthening their fundamentals and supporting their development
+            through structured practice and individual feedback.
+          </p>
+          <p>
+            Highlights: In-person across Ahmedabad; online mentoring worldwide;
+            children, juniors and adults; Gujarati, Hindi and English.
+          </p>
+          <Actions ids={["book", "requirements"]} />
+        </div>
+      </div>
       <section aria-label="Cricket Coaching & Mentoring Services">
         <h2>Cricket Coaching & Mentoring Services</h2>
-        <div className="copy-grid">
+        <div className="copy-grid services">
           <article>
             <h3>Personal Cricket Coaching</h3>
             <p>
@@ -189,47 +195,55 @@ export default function Coaching() {
           booking.
         </p>
       </section>
-      <section aria-label="Learn the Game Before Chasing Results">
-        <h2>Learn the Game Before Chasing Results</h2>
-        <p>
-          Cricket is a game of discipline, preparation, focus and teamwork. I
-          believe player development begins with understanding the fundamentals
-          rather than chasing immediate results.
-        </p>
-        <p>
-          One of the most common mistakes I have observed in young fast bowlers
-          is trying to generate pace beyond their current physical ability. Fast
-          bowling requires more than effort alone. Rhythm, balance, fitness,
-          strength, recovery and appropriate footwear all matter.
-        </p>
-        <p>
-          I believe in purposeful net practice, appropriate bowling workloads
-          and helping players understand their own development rather than
-          simply asking them to bowl more.
-        </p>
-        <p>
-          Values: Strong Fundamentals; Physical Preparation; Game Awareness;
-          Workload Awareness; Consistent Practice; Teamwork & Discipline.
-        </p>
-      </section>
-      <section aria-label="Let Your Child Discover the Game">
-        <h2>Let Your Child Discover the Game</h2>
-        <p>
-          Before enrolling your child in a cricket academy, take time to
-          understand whether they genuinely enjoy the game.
-        </p>
-        <p>
-          Every child develops differently. Some may enjoy competitive cricket,
-          while others may simply enjoy playing, learning new skills and being
-          part of a team.
-        </p>
-        <p>
-          As parents and coaches, our responsibility is to recognise their
-          interests, encourage their development and create an environment where
-          they can enjoy cricket without unnecessary pressure.
-        </p>
-        <p>Cricket should begin with interest, not expectation.</p>
-      </section>
+      <div className="pair">
+        <section aria-label="Learn the Game Before Chasing Results">
+          <h2>Learn the Game Before Chasing Results</h2>
+          <p>
+            Cricket is a game of discipline, preparation, focus and teamwork. I
+            believe player development begins with understanding the
+            fundamentals rather than chasing immediate results.
+          </p>
+          <p>
+            One of the most common mistakes I have observed in young fast
+            bowlers is trying to generate pace beyond their current physical
+            ability. Fast bowling requires more than effort alone. Rhythm,
+            balance, fitness, strength, recovery and appropriate footwear all
+            matter.
+          </p>
+          <p>
+            I believe in purposeful net practice, appropriate bowling workloads
+            and helping players understand their own development rather than
+            simply asking them to bowl more.
+          </p>
+          <h3>Values</h3>
+          <ul className="items">
+            <li>Strong Fundamentals</li>
+            <li>Physical Preparation</li>
+            <li>Game Awareness</li>
+            <li>Workload Awareness</li>
+            <li>Consistent Practice</li>
+            <li>Teamwork & Discipline</li>
+          </ul>
+        </section>
+        <section className="note" aria-label="Let Your Child Discover the Game">
+          <h2>Let Your Child Discover the Game</h2>
+          <p>
+            Before enrolling your child in a cricket academy, take time to
+            understand whether they genuinely enjoy the game.
+          </p>
+          <p>
+            Every child develops differently. Some may enjoy competitive
+            cricket, while others may simply enjoy playing, learning new skills
+            and being part of a team.
+          </p>
+          <p>
+            As parents and coaches, our responsibility is to recognise their
+            interests, encourage their development and create an environment
+            where they can enjoy cricket without unnecessary pressure.
+          </p>
+          <p>Cricket should begin with interest, not expectation.</p>
+        </section>
+      </div>
       <section aria-label="Building a Cricket Learning Environment">
         <h2>Building a Cricket Learning Environment</h2>
         <h3>
@@ -260,7 +274,10 @@ export default function Coaching() {
           This experience taught me that running an academy involves much more
           than conducting cricket coaching sessions.
         </p>
-        <p>Highlights: 2017 — Academy co-founded; ~50 — Students at peak.</p>
+        <div className="metrics">
+          <div>2017 — Academy co-founded</div>
+          <div>~50 — Students at peak</div>
+        </div>
       </section>
       <section aria-label="Coaching Qualifications & Professional Development">
         <h2>Coaching Qualifications & Professional Development</h2>

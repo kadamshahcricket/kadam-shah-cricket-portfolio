@@ -1,174 +1,495 @@
-.word,
-.word:hover,
-.word.active {
-  text-decoration: none;
+/* Photographs and landmark strips */
+.hero {
+  padding-top: 24px;
 }
-.toggle {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
+.intro h1 {
+  font-size: clamp(40px, 10.5vw, 48px);
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  margin-top: 8px;
 }
 .intro h2 {
-  margin: 0;
-  letter-spacing: -0.05em;
-  line-height: 1.14;
+  font-size: clamp(20px, 2.1vw, 30px);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: normal;
 }
-.photo:before {
-  content: "";
+.photo {
+  position: relative;
+  aspect-ratio: 1.46;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.photo img {
   position: absolute;
-  inset: 0;
-  backdrop-filter: brightness(1.32) contrast(0.94);
-  mask-image: radial-gradient(ellipse 21% 26% at 38% 32%, black, transparent);
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 43%;
 }
-.green .text {
-  color: var(--lime);
+.photo small {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  max-width: 90%;
+  background: #091f19df;
+  color: white;
+  padding: 6px 9px;
+  font: 13px/1.4 Arial;
+  text-transform: none;
+  letter-spacing: normal;
+  margin: 0;
+  border-radius: 3px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 12px;
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg));
+  border-radius: 6px;
+  padding: 14px 0;
+}
+.stats > * {
+  font: 14px/1.4 Arial;
+  padding-inline: clamp(8px, 1.7vw, 24px);
+}
+.stats > * + * {
+  border-left: 1px solid color-mix(in srgb, var(--accent) 23%, var(--bg));
+}
+.stats b,
+.era-links b {
+  display: block;
+  font-size: clamp(22px, 4vw, 32px);
+  color: var(--accent);
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+.groups > div {
+  background: var(--bg);
+  border-top: 3px solid var(--accent);
+}
+.groups article + article {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.feature strong,
+.signature strong {
+  display: block;
+  font-size: clamp(64px, 8vw, 116px);
+  line-height: 1.15;
+  color: #eaf5da;
+  margin-bottom: 12px;
+}
+.feature h3 {
+  font-size: clamp(24px, 2.4vw, 36px);
 }
 #home-achievements .row {
-  flex-wrap: wrap;
+  align-items: start;
 }
-.award-title {
-  font-size: clamp(23px, 2.1vw, 32px);
-  color: var(--ink);
-  letter-spacing: -0.045em;
-  margin: 12px 0 6px;
+#home-achievements h2:not(:first-child) {
+  margin-top: 24px;
 }
-#home-achievements .text {
-  margin-right: 24px;
-}
-#home-achievements .archive,
-main > [class$="-section"] h1,
-.not-found h1 {
-  font-size: clamp(34px, 5vw, 74px);
-  letter-spacing: -0.06em;
-  line-height: 1.05;
-  overflow-wrap: anywhere;
-  margin: 12px 0 24px;
-}
-main > [class$="-section"],
-.not-found {
-  width: min(90%, 1110px);
-  margin: auto;
-  min-height: 65vh;
-  padding-block: 5vw;
-}
-main > [class$="-section"] h2 {
-  font-size: clamp(26px, 3vw, 44px);
-  letter-spacing: -0.045em;
-  margin: 12px 0;
-}
-main > [class$="-section"] h3 {
-  font-size: clamp(20px, 2vw, 28px);
-}
-main > [class$="-section"] section {
-  padding: 30px 0;
-}
-.section-label,
-.career-period,
-.it-experience-period,
-.industry-number,
-.career-category {
-  font-size: 14px;
-  font-weight: bold;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--label);
-  margin: 0 0 12px;
+figure button {
   display: block;
+  position: relative;
+  width: 100%;
 }
-.career-category {
-  margin: 16px 0 0;
-  color: var(--accent);
+figure img {
+  aspect-ratio: 1.5;
+  object-fit: cover;
+  border-radius: 6px;
 }
-.about-intro,
-.career-layout,
-.it-supporting-grid,
-.contact-content,
-.about-mentors-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4vw;
-  margin: 32px 0;
+figure span {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background: #0b1513cc;
+  padding: 8px;
+  color: white;
 }
-.about-intro {
-  grid-template-columns: 30% 1fr;
-  align-items: center;
+figcaption {
+  margin-top: 16px;
 }
-.about-portrait {
-  aspect-ratio: 4/5;
-  height: auto;
-  object-position: center top;
+figcaption h3 {
+  color: var(--ink);
 }
-.career-layout {
-  grid-template-columns: 2fr 1fr;
+dialog {
+  width: min(940px, 94vw);
+  border: 1px solid var(--line);
+  padding: 16px;
 }
-ol {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+dialog::backdrop {
+  background: #000c;
 }
-.career-item,
-.it-experience-item,
-.contact-opportunity,
+dialog img {
+  max-height: 60vh;
+  object-fit: contain;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.brand {
+  aspect-ratio: 2.6;
+  background: white
+    url("/images/Website_Header_Logo_Light_Header_Transparent.svg") center/84%
+    auto no-repeat;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  margin: 16px 0;
+}
+html[data-theme="dark"] .brand {
+  background-color: #0a0a0a;
+  background-image: url("/images/Website_Header_Logo_Dark_Header_Transparent.svg");
+}
+#sportsgood,
 .industry-card,
-.coaching-section article,
-.about-section article {
+.about-editorial-row,
+.about-container > .pair,
+.it-experience-item {
+  margin-top: 32px;
+  padding-top: 24px;
   border-top: 1px solid var(--line);
-  padding: 26px 0;
 }
-.career-item,
-.it-experience-item,
-.contact-opportunity {
-  display: flex;
-  gap: 24px;
-  align-items: baseline;
+.lead img,
+.about-portrait {
+  width: min(60%, 240px);
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 8px;
 }
-.career-marker,
-.contact-opportunity > span {
-  font-size: 24px;
-  color: var(--accent);
-  font-weight: bold;
-}
-.it-experience-period {
-  flex: 0 0 32%;
-}
-.playing-profile,
-.it-information-panel {
-  background: var(--tint);
-  padding: 24px !important;
-}
-dt {
-  font-size: 15px;
-  color: var(--muted);
-}
-dd {
-  margin: 2px 0 18px;
-  font-weight: bold;
-}
-.industry-grid,
-.coaching-section h2,
-.contact-content {
-  margin-top: 40px;
-}
-.industry-card .brand {
-  max-width: 400px;
-  padding: 32px;
-  margin-top: 20px;
+.contact-band {
+  background: #e6fcb3;
+  color: #0b1513;
+  --muted: #243a27;
+  --accent: #0b1513;
+  --bg: white;
+  --line: #96ac82;
 }
 .contact-method {
-  display: grid;
-  gap: 5px;
+  display: block;
+  padding: 14px 0;
   border-top: 1px solid var(--line);
-  padding: 20px 0;
-  overflow-wrap: anywhere;
 }
-.contact-method-value {
-  font-size: clamp(17px, 2vw, 28px);
+.opportunities {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+.opportunities p {
+  background: #ffffff60;
+  padding: 16px;
+  margin: 0;
+}
+.opportunities b {
+  display: block;
+}
+.about-playing-profile,
+.profile,
+.era-links {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.about-playing-profile {
+  background: var(--tint);
+  padding: 24px;
+}
+.about-mentor-group,
+.about-container > .pair section {
+  margin-top: 0;
+}
+.about-mentor-group ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.about-container > .note p {
+  max-width: 78ch;
+}
+/* Playing Career */
+main > .playing-career-section {
+  padding-top: 16px;
+}
+.legacy,
+.signature {
+  display: grid;
+  background: #102f25;
+  color: white;
+  --accent: #cae6d6;
+  --muted: #e4efe9;
+  --line: #769887;
+  border-radius: 9px;
+}
+.legacy > div:first-child,
+.signature {
+  padding: clamp(20px, 3vw, 40px);
+}
+.legacy h1 {
+  max-width: 13ch;
+}
+.legacy h1 span {
+  display: block;
+  font-size: 0.68em;
+  margin-top: 6px;
+}
+.legacy .btn {
+  color: #103a2a;
+  background: #f7faf3;
+  font-size: 15px;
+  padding: 10px 12px;
+}
+.legacy .btn:after {
+  content: "↓" / "";
+}
+.legacy .second {
+  background: transparent;
+  color: white;
+  border-color: var(--line);
+}
+.legacy .photo {
+  border-radius: 0 0 8px 8px;
+}
+.profile {
+  padding: 16px 0;
+  margin-top: 20px;
+  border-block: 1px solid var(--line);
+}
+.profile + .pair {
+  gap: 0 32px;
+}
+.jumps {
+  margin: 16px 0 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
   color: var(--accent);
 }
-.contact-opportunity p,
-.it-experience-item p {
+.chapters section {
+  border-top: 2px solid var(--accent);
+  padding-top: 20px;
   margin: 0;
+}
+.chapters h2 {
+  font-size: clamp(24px, 2.2vw, 32px);
+}
+.scope {
+  padding-left: 12px;
+  font-size: 0.92em;
+  margin-bottom: 16px;
+}
+.signature {
+  background: #113829;
+  gap: 20px;
+}
+.signature ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.signature li {
+  border: 1px solid var(--line);
+  padding: 6px 8px;
+  font-size: 0.9rem;
+  border-radius: 4px;
+}
+.signature summary {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.signature strong {
+  font-size: clamp(64px, 8vw, 108px);
+}
+#milestones h2 {
+  margin: 0;
+}
+.era-links {
+  margin: 20px 0;
+  gap: 8px;
+}
+.era-links a {
+  background: var(--tint);
+  padding: 12px;
+  font-size: 14px;
+  border-radius: 5px;
+}
+.era-links b {
+  font-size: 18px;
+}
+#eras li {
+  padding: 0;
+}
+#eras summary b {
+  display: block;
+  color: var(--accent);
+}
+.entry {
+  display: grid;
+  gap: 8px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.entry > b,
+.it-experience-period {
+  color: var(--accent);
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+.entry p {
+  margin-bottom: 0;
+}
+#milestones + section ul,
+#home-achievements ul {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+#milestones + section li,
+#home-achievements li {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+#transition {
+  padding-top: 24px;
+  border-top: 2px solid var(--accent);
+}
+/* Services, experience and enquiries */
+.services article:nth-child(-n + 2),
+.enquiries article:first-child {
+  border-color: var(--accent);
+}
+.services article:nth-child(-n + 2) {
+  padding: 20px;
+  background: var(--tint);
+}
+.coaching-section > .pair {
+  margin-top: 40px;
+  align-items: start;
+}
+.coaching-section > .pair section {
+  margin-top: 0;
+}
+.steps {
+  list-style: decimal;
+  padding-left: 24px;
+}
+.steps li::marker {
+  font-weight: bold;
+  color: var(--accent);
+}
+.enquiries article {
+  display: flex;
+  padding-top: 0;
+}
+.enquiries article > div {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+.enquiries article p {
+  margin-bottom: 20px;
+}
+.enquiries .actions {
+  margin-top: auto;
+}
+.enquiries article:first-child > div {
+  background: color-mix(in srgb, var(--accent) 9%, var(--bg));
+}
+.industry-card .brand {
+  max-width: 480px;
+}
+.it-experience-item {
+  margin-top: 20px;
+  display: grid;
+  gap: 8px;
+}
+.it-experience-item p {
+  margin-top: 8px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  table-layout: fixed;
+  text-align: left;
+  margin-top: 24px;
+}
+th,
+td {
+  padding: 12px 8px;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+thead {
+  background: var(--tint);
+}
+th:first-child {
+  width: 36%;
+}
+@media (min-width: 600px) {
+  .opportunities {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 741px) {
+  .hero {
+    padding-top: 48px;
+  }
+  .intro h1 {
+    font-size: clamp(48px, 6.2vw, 80px);
+  }
+  .photo {
+    aspect-ratio: auto;
+  }
+  .legacy {
+    grid-template-columns: 58% 42%;
+  }
+  .legacy .photo {
+    border-radius: 0 8px 8px 0;
+  }
+  .profile,
+  .era-links {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .signature {
+    grid-template-columns: 32% 1fr;
+    gap: 32px;
+  }
+  .entry,
+  .it-experience-item {
+    grid-template-columns: 26% 1fr;
+    gap: 32px;
+  }
+  #eras summary b {
+    display: inline-block;
+    min-width: 26%;
+  }
+  .lead {
+    grid-template-columns: 26% 1fr;
+  }
+  .lead img,
+  .about-portrait {
+    width: 100%;
+  }
+  .venture {
+    grid-template-columns: 39% 1fr;
+  }
+  .contact-band .grid {
+    align-items: start;
+  }
+  .about-intro {
+    margin-bottom: 40px;
+  }
+}
+@media (min-width: 960px) {
+  .services.copy-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .services article {
+    grid-column: span 2;
+  }
+  .services article:nth-child(-n + 2),
+  .services article:nth-last-child(-n + 2) {
+    grid-column: span 3;
+  }
 }
 .whatsapp {
   display: inline-flex;
@@ -190,73 +511,6 @@ dd {
   box-shadow: 0 3px 12px #0003;
   z-index: 3;
 }
-footer {
-  padding-bottom: 76px;
-}
-:focus-visible {
-  scroll-margin-block: 90px;
-}
-:where(button, a, summary):focus-visible {
-  outline: 3px solid #0570e3;
-  box-shadow: 0 0 0 6px white;
-}
-@media (max-width: 1100px) {
-  nav {
-    gap: 2vw;
-  }
-}
-@media (max-width: 740px) {
-  .about-intro,
-  .career-layout,
-  .it-supporting-grid,
-  .contact-content,
-  .about-mentors-grid {
-    grid-template-columns: 1fr;
-    gap: 26px;
-  }
-  .about-portrait {
-    width: 65%;
-  }
-  .it-experience-item {
-    display: block;
-  }
-  .it-experience-item h3 {
-    margin: 12px 0;
-  }
-  .contact-band .actions {
-    flex-wrap: wrap;
-  }
-  .floating {
-    width: 44px;
-    right: 5px;
-  }
-  .contact-opportunity,
-  .career-item {
-    gap: 12px;
-  }
-  .menu,
-  .toggle {
-    min-width: 50px;
-  }
-  .navbar .word {
-    font-size: 19px;
-  }
-  .intro h2 {
-    margin-top: 20px;
-  }
-}
-@media (max-width: 365px) {
-  .actions {
-    flex-direction: column;
-    align-items: stretch;
-  }
-  .actions .btn {
-    flex: auto;
-    padding-inline: 16px;
-    font-size: 15px;
-  }
-}
-
 @media (max-width: 1100px) {
   body:has(a:focus-visible, button:focus-visible, summary:focus-visible)
     .floating:not(:focus) {
@@ -270,101 +524,4 @@ footer {
 
 .floating.obstructed:not(:focus) {
   visibility: hidden;
-}
-.actions {
-  flex-wrap: wrap;
-  margin-top: 1.25rem;
-  gap: 12px;
-}
-.actions .btn {
-  max-width: 100%;
-  padding-block: 10px;
-}
-.contact-band .second {
-  color: inherit;
-  border-color: currentColor;
-}
-.copy-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr));
-  gap: 24px;
-  margin-top: 28px;
-}
-.copy-grid article {
-  padding: 20px 0 0;
-}
-.copy-grid p {
-  margin-top: 0.6em;
-}
-main :is(h2, h3, summary, .grid > *, .contact-content > *, .career-item) {
-  overflow-wrap: anywhere;
-  min-width: 0;
-}
-main section h3 {
-  margin-top: 1em;
-}
-.copy-grid article h3 {
-  margin: 0;
-}
-.faq summary {
-  grid-template-columns: 1fr auto;
-}
-.faq p {
-  margin-left: 0;
-}
-.career-item details {
-  border: none;
-  flex: 1;
-}
-.career-item summary {
-  padding-top: 0;
-  font-size: clamp(20px, 2vw, 28px);
-}
-.steps {
-  list-style: decimal;
-  padding-left: 1.5em;
-}
-main li {
-  margin-bottom: 0.7em;
-}
-.brand {
-  margin-block: 22px;
-  aspect-ratio: 2.6;
-  padding: 0;
-  background: white
-    url("/images/Website_Header_Logo_Light_Header_Transparent.svg") center/80%
-    auto no-repeat;
-}
-html[data-theme="dark"] .brand {
-  background-color: #0a0a0a;
-  background-image: url("/images/Website_Header_Logo_Dark_Header_Transparent.svg");
-}
-#home-cricket-industry h2 {
-  font-size: clamp(29px, 4.8vw, 70px);
-}
-#home-contact .contact-method {
-  border-color: #96ac82;
-}
-#playing-career .grid {
-  margin-top: 32px;
-}
-.intro .dot {
-  letter-spacing: 0.075em;
-}
-@media (max-width: 740px) {
-  .intro .dot {
-    margin-top: 22px;
-  }
-  .actions .btn {
-    flex-basis: auto;
-  }
-  .contact-content,
-  .career-layout {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-@media (max-width: 365px) {
-  .industry-heading h1 {
-    font-size: 30px !important;
-  }
 }

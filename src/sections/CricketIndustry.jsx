@@ -5,51 +5,67 @@ export default function CricketIndustry() {
   return (
     <section id="cricket-industry" className="cricket-industry-section">
       <div className="industry-heading">
-        <div className="label">Cricket Ventures</div>
         <h1>Cricket Industry & Entrepreneurship</h1>
         <strong>
           Experience in cricket. An understanding of the business behind it.
         </strong>
-        <p>
-          My involvement in cricket extends beyond playing and coaching. Through
-          my entrepreneurial journey, I have gained practical experience in
-          cricket equipment, sportswear, product sourcing, supplier coordination
-          and business operations.
-        </p>
-        <p>
-          Today, I am developing KhelXI Sports while remaining open to
-          meaningful collaborations across the cricket and wider sports
-          industry.
-        </p>
-        <Actions ids={["business", "explore"]} />
+        <div className="opening">
+          <div>
+            <p>
+              My involvement in cricket extends beyond playing and coaching.
+              Through my entrepreneurial journey, I have gained practical
+              experience in cricket equipment, sportswear, product sourcing,
+              supplier coordination and business operations.
+            </p>
+          </div>
+          <div>
+            <p>
+              Today, I am developing KhelXI Sports while remaining open to
+              meaningful collaborations across the cricket and wider sports
+              industry.
+            </p>
+            <Actions ids={["business", "explore"]} />
+          </div>
+        </div>
       </div>
       <section aria-label="Sportsgood" className="industry-card">
         <h2>Sportsgood</h2>
         <div className="label">2012–2018/19 · Previous venture</div>
-        <p>
-          I co-founded Sportsgood in 2012, focusing on cricket apparel,
-          equipment and related sports products.
-        </p>
-        <p>
-          As a competitive cricketer at the time, I was interested in
-          understanding not only how equipment was used by players, but also how
-          products were sourced, manufactured and supplied.
-        </p>
-        <p>
-          Through Sportsgood, I gained hands-on experience in supplier
-          coordination, product sourcing, manufacturing coordination, sales and
-          customer relationships.
-        </p>
-        <p>
-          This experience gave me a practical understanding of the opportunities
-          and challenges within the cricket equipment and sportswear industry.
-        </p>
-        <p>
-          Areas of practical experience: Cricket Apparel & Teamwear; Cricket
-          Equipment Sourcing; Manufacturing Coordination; Supplier
-          Relationships; Customer Relationships; Business Operations.
-        </p>
-        <Social ids={[5]} />
+        <div className="pair">
+          <div>
+            <p>
+              I co-founded Sportsgood in 2012, focusing on cricket apparel,
+              equipment and related sports products.
+            </p>
+            <p>
+              As a competitive cricketer at the time, I was interested in
+              understanding not only how equipment was used by players, but also
+              how products were sourced, manufactured and supplied.
+            </p>
+            <p>
+              Through Sportsgood, I gained hands-on experience in supplier
+              coordination, product sourcing, manufacturing coordination, sales
+              and customer relationships.
+            </p>
+            <p>
+              This experience gave me a practical understanding of the
+              opportunities and challenges within the cricket equipment and
+              sportswear industry.
+            </p>
+          </div>
+          <div>
+            <h3>Areas of practical experience</h3>
+            <ul className="items">
+              <li>Cricket Apparel & Teamwear</li>
+              <li>Cricket Equipment Sourcing</li>
+              <li>Manufacturing Coordination</li>
+              <li>Supplier Relationships</li>
+              <li>Customer Relationships</li>
+              <li>Business Operations</li>
+            </ul>
+            <Social ids={[5]} />
+          </div>
+        </div>
       </section>
       <section aria-label="KhelXI Sports" className="industry-card">
         <h2>KhelXI Sports</h2>
@@ -181,17 +197,23 @@ export default function CricketIndustry() {
       </section>
       <section aria-label="Who I Am Open to Collaborating With">
         <h2>Who I Am Open to Collaborating With</h2>
-        <p>
-          Manufacturers; cricket academies; cricket clubs & teams; sports
-          equipment suppliers; sports technology companies; international
-          cricket organisations.
-        </p>
-        <p>
-          Ahmedabad — primary local professional network; Gujarat — regional
-          cricket and sports collaborations; India — national business and
-          industry opportunities; International — open to suitable
-          collaborations and professional opportunities.
-        </p>
+        <ul className="items">
+          <li>Manufacturers</li>
+          <li>cricket academies</li>
+          <li>cricket clubs & teams</li>
+          <li>sports equipment suppliers</li>
+          <li>sports technology companies</li>
+          <li>international cricket organisations</li>
+        </ul>
+        <ul className="items">
+          <li>Ahmedabad — primary local professional network</li>
+          <li>Gujarat — regional cricket and sports collaborations</li>
+          <li>India — national business and industry opportunities</li>
+          <li>
+            International — open to suitable collaborations and professional
+            opportunities
+          </li>
+        </ul>
       </section>
       <section aria-label="Let's Explore Cricket Business Opportunities">
         <h2>Let's Explore Cricket Business Opportunities</h2>

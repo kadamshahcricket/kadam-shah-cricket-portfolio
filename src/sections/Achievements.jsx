@@ -10,12 +10,6 @@ const captions = [
   "CBCA Highest Wicket-Taker · 2012–13 · Presented by Narhari Amin",
 ];
 export default function Achievements({ preview = false }) {
-  const [opened, show] = useState(false);
-  const ref = useRef(),
-    [index, set] = useState(0);
-  function move(d) {
-    set((i) => (i + d + 3) % 3);
-  }
   return (
     <section id="home-achievements">
       <div className="wrap">
@@ -33,119 +27,26 @@ export default function Achievements({ preview = false }) {
             ) : (
               <>
                 <h1 className="archive">Cricket Honours & Achievements</h1>
-                <p>
-                  Throughout my playing career, I have been fortunate to receive
-                  recognition for both my batting and bowling performances,
-                  alongside opportunities to represent teams and participate in
-                  competitive cricket.
-                </p>
-                <p>
-                  These achievements reflect the importance of preparation,
-                  consistency and contributing to the team — principles that
-                  continue to guide my approach to cricket coaching today.
-                </p>
+                <div className="pair">
+                  <p>
+                    Throughout my playing career, I have been fortunate to
+                    receive recognition for both my batting and bowling
+                    performances, alongside opportunities to represent teams and
+                    participate in competitive cricket.
+                  </p>
+                  <p>
+                    These achievements reflect the importance of preparation,
+                    consistency and contributing to the team — principles that
+                    continue to guide my approach to cricket coaching today.
+                  </p>
+                </div>
                 <h2>Individual Awards</h2>
               </>
             )}
           </div>
           <Social ids={[4]} />
         </div>
-        <div className="awards">
-          {awards.map((name, i) => (
-            <figure className="achievement-card" key={name}>
-              <button
-                aria-label={"Enlarge " + name}
-                onClick={() => {
-                  set(i);
-                  show(true);
-                  ref.current.showModal();
-                }}
-              >
-                <img
-                  loading={preview ? "lazy" : "eager"}
-                  width={i ? 960 : 2048}
-                  height={i ? 640 : 1360}
-                  sizes="(max-width:740px) 90vw, 48vw"
-                  srcSet={
-                    i
-                      ? "/images/ball-600.webp 600w, " + wickets + " 960w"
-                      : "/images/bat-600.webp 600w, /images/bat-1000.webp 1000w, " +
-                        runs +
-                        " 2048w"
-                  }
-                  src={photos[i + 2]}
-                  alt={
-                    "Kadam Shah receiving the CBCA " +
-                    name +
-                    " Award from " +
-                    (i ? "Narhari Amin" : "Narendra Modi")
-                  }
-                />
-                <span>⤢</span>
-              </button>
-              <figcaption>
-                <h3 className="award-title">
-                  {preview
-                    ? [
-                        "CBCA Leading Run-Scorer — 2010–11",
-                        "CBCA Leading Wicket-Taker — 2012–13",
-                      ][i]
-                    : [
-                        "2010–11 Season — CBCA Leading Run-Scorer",
-                        "2012–13 Season — CBCA Leading Wicket-Taker",
-                      ][i]}
-                </h3>
-                {preview ? (
-                  <p>
-                    {i
-                      ? "Recognised for bowling performance during the 2012–13 season. Presented by Narhari Amin."
-                      : "Recognised for batting performance during the 2010–11 season. Presented by Narendra Modi."}
-                  </p>
-                ) : i ? (
-                  <>
-                    <p>
-                      Recognised for my bowling performances during the 2012–13
-                      cricket season.
-                    </p>
-                    <p>
-                      As a right-arm fast bowler, this recognition remains one
-                      of the most significant individual achievements of my
-                      playing career.
-                    </p>
-                    <p>
-                      Presented by: Narhari Amin. Original award photograph.
-                    </p>
-                  </>
-                ) : (
-                  <>
-                    <p>
-                      Recognised for my batting performances during the 2010–11
-                      cricket season.
-                    </p>
-                    <p>
-                      As a bowling-first all-rounder, this achievement was
-                      particularly meaningful to me and reflected my
-                      contribution with the bat.
-                    </p>
-                    <p>
-                      Presented by: Narendra Modi. Original award photograph.
-                    </p>
-                  </>
-                )}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-        <button
-          className="text"
-          onClick={() => {
-            set(2);
-            show(true);
-            ref.current.showModal();
-          }}
-        >
-          View cricket gallery · 3 photographs ↗
-        </button>
+        <AwardGallery preview={preview} />
         {preview ? (
           <Actions ids={["awards"]} />
         ) : (
@@ -203,34 +104,138 @@ export default function Achievements({ preview = false }) {
             </section>
           </>
         )}
-        <dialog
-          aria-label="Cricket photographs"
-          ref={ref}
-          onKeyDown={(e) => {
-            if (e.key === "ArrowRight") move(1);
-            if (e.key === "ArrowLeft") move(-1);
-          }}
-        >
-          <div className="row">
-            <b>{index + 1} / 3</b>
-            <button onClick={() => ref.current.close()}>Close ×</button>
-          </div>
-          {opened && (
-            <img
-              key={index}
-              src={opened ? photos[[2, 3, 0][index]] : undefined}
-              alt={awards[index] || "Kadam tossing a cricket ball"}
-            />
-          )}
-          <p aria-live="polite">
-            {captions[index] || "From the playing years · Kadam Shah"}
-          </p>
-          <div className="row">
-            <button onClick={() => move(-1)}>← Previous</button>
-            <button onClick={() => move(1)}>Next →</button>
-          </div>
-        </dialog>
       </div>
     </section>
+  );
+}
+
+export function AwardGallery({ preview = true }) {
+  const [opened, show] = useState(false);
+  const ref = useRef(),
+    [index, set] = useState(0);
+  function move(d) {
+    set((i) => (i + d + 3) % 3);
+  }
+  return (
+    <>
+      {" "}
+      <div className="awards">
+        {awards.map((name, i) => (
+          <figure className="achievement-card" key={name}>
+            <button
+              aria-label={"Enlarge " + name}
+              onClick={() => {
+                set(i);
+                show(true);
+                ref.current.showModal();
+              }}
+            >
+              <img
+                loading={preview ? "lazy" : "eager"}
+                width={i ? 960 : 2048}
+                height={i ? 640 : 1360}
+                sizes="(max-width:740px) 90vw, 48vw"
+                srcSet={
+                  i
+                    ? "/images/ball-600.webp 600w, " + wickets + " 960w"
+                    : "/images/bat-600.webp 600w, /images/bat-1000.webp 1000w, " +
+                      runs +
+                      " 2048w"
+                }
+                src={photos[i + 2]}
+                alt={
+                  "Kadam Shah receiving the CBCA " +
+                  name +
+                  " Award from " +
+                  (i ? "Narhari Amin" : "Narendra Modi")
+                }
+              />
+              <span>⤢</span>
+            </button>
+            <figcaption>
+              {preview && <small>{i ? "2012–13" : "2010–11"}</small>}
+              <h3 className="award-title">
+                {preview
+                  ? ["CBCA Leading Run-Scorer", "CBCA Leading Wicket-Taker"][i]
+                  : [
+                      "2010–11 Season — CBCA Leading Run-Scorer",
+                      "2012–13 Season — CBCA Leading Wicket-Taker",
+                    ][i]}
+              </h3>
+              {preview ? (
+                <p>
+                  {i
+                    ? "Recognised for bowling performance during the 2012–13 season. Presented by Narhari Amin."
+                    : "Recognised for batting performance during the 2010–11 season. Presented by Narendra Modi."}
+                </p>
+              ) : i ? (
+                <>
+                  <p>
+                    Recognised for my bowling performances during the 2012–13
+                    cricket season.
+                  </p>
+                  <p>
+                    As a right-arm fast bowler, this recognition remains one of
+                    the most significant individual achievements of my playing
+                    career.
+                  </p>
+                  <p>Presented by: Narhari Amin. Original award photograph.</p>
+                </>
+              ) : (
+                <>
+                  <p>
+                    Recognised for my batting performances during the 2010–11
+                    cricket season.
+                  </p>
+                  <p>
+                    As a bowling-first all-rounder, this achievement was
+                    particularly meaningful to me and reflected my contribution
+                    with the bat.
+                  </p>
+                  <p>Presented by: Narendra Modi. Original award photograph.</p>
+                </>
+              )}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <button
+        className="text"
+        onClick={() => {
+          set(2);
+          show(true);
+          ref.current.showModal();
+        }}
+      >
+        View cricket gallery · 3 photographs ↗
+      </button>
+      <dialog
+        aria-label="Cricket photographs"
+        ref={ref}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight") move(1);
+          if (e.key === "ArrowLeft") move(-1);
+        }}
+      >
+        <div className="row">
+          <b>{index + 1} / 3</b>
+          <button onClick={() => ref.current.close()}>Close ×</button>
+        </div>
+        {opened && (
+          <img
+            key={index}
+            src={opened ? photos[[2, 3, 0][index]] : undefined}
+            alt={awards[index] || "Kadam tossing a cricket ball"}
+          />
+        )}
+        <p aria-live="polite">
+          {captions[index] || "From the playing years · Kadam Shah"}
+        </p>
+        <div className="row">
+          <button onClick={() => move(-1)}>← Previous</button>
+          <button onClick={() => move(1)}>Next →</button>
+        </div>
+      </dialog>
+    </>
   );
 }

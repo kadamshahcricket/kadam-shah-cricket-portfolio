@@ -16,46 +16,54 @@ export default function HomePage() {
             focuses on strong fundamentals, individual feedback and purposeful
             practice.
           </p>
-          <div className="copy-grid">
-            <article>
-              <h3>Personal Cricket Coaching</h3>
-              <p>
-                Individual sessions tailored to a player's ability and goals.
-              </p>
-            </article>
-            <article>
-              <h3>Fast-Bowling Coaching</h3>
-              <p>
-                Rhythm, control, accuracy, body positioning and workload
-                awareness.
-              </p>
-            </article>
-            <article>
-              <h3>Batting Fundamentals</h3>
-              <p>Stance, balance, footwork and shot selection.</p>
-            </article>
-            <article>
-              <h3>Online Cricket Mentoring</h3>
-              <p>
-                Personal video sessions and development guidance across India
-                and internationally.
-              </p>
-            </article>
-            <article>
-              <h3>Cricket Video Analysis</h3>
-              <p>Feedback on recorded bowling and batting practice.</p>
-            </article>
-            <article>
-              <h3>Cricket Career Guidance</h3>
-              <p>Practical guidance for players and parents.</p>
-            </article>
-            <article>
-              <h3>Academy Development Guidance</h3>
-              <p>
-                Training programme planning, admissions and operational
-                guidance.
-              </p>
-            </article>
+          <div className="pair groups">
+            <div>
+              <article>
+                <h3>Personal Cricket Coaching</h3>
+                <p>
+                  Individual sessions tailored to a player's ability and goals.
+                </p>
+              </article>
+              <article>
+                <h3>Batting Fundamentals</h3>
+                <p>Stance, balance, footwork and shot selection.</p>
+              </article>
+            </div>
+            <div>
+              <article>
+                <h3>Fast-Bowling Coaching</h3>
+                <p>
+                  Rhythm, control, accuracy, body positioning and workload
+                  awareness.
+                </p>
+              </article>
+            </div>
+            <div>
+              <article>
+                <h3>Online Cricket Mentoring</h3>
+                <p>
+                  Personal video sessions and development guidance across India
+                  and internationally.
+                </p>
+              </article>
+              <article>
+                <h3>Cricket Video Analysis</h3>
+                <p>Feedback on recorded bowling and batting practice.</p>
+              </article>
+              <article>
+                <h3>Cricket Career Guidance</h3>
+                <p>Practical guidance for players and parents.</p>
+              </article>
+            </div>
+            <div>
+              <article>
+                <h3>Academy Development Guidance</h3>
+                <p>
+                  Training programme planning, admissions and operational
+                  guidance.
+                </p>
+              </article>
+            </div>
           </div>
           <p>
             Available by appointment across Ahmedabad (Sardar Patel Stadium),
@@ -69,13 +77,20 @@ export default function HomePage() {
       <section id="playing-career" className="">
         <div className="wrap">
           <h2>My Cricket Journey</h2>
+
+          <p>
+            I began cricket training in 2002 at Sardar Patel Stadium in
+            Ahmedabad. As a right-arm fast bowler and bowling-first all-rounder,
+            I progressed through age-group, district, university and competitive
+            cricket.
+          </p>
           <div className="grid">
             <div className="feature green">
+              <strong>2011</strong>
+              <h3>ICC Cricket World Cup Net-Bowling</h3>
               <p>
-                I began cricket training in 2002 at Sardar Patel Stadium in
-                Ahmedabad. As a right-arm fast bowler and bowling-first
-                all-rounder, I progressed through age-group, district,
-                university and competitive cricket.
+                Selected through the Gujarat Cricket Association for net-bowling
+                duties.
               </p>
             </div>
             <div>
@@ -103,19 +118,9 @@ export default function HomePage() {
                   Ahmedabad.
                 </p>
               </details>
+
               <details name="timeline">
-                <summary>
-                  <small>2011</small>ICC Cricket World Cup Net-Bowling
-                </summary>
-                <p>
-                  Selected through the Gujarat Cricket Association for
-                  net-bowling duties.
-                </p>
-              </details>
-              <details name="timeline">
-                <summary>
-                  <small></small>District & University Cricket
-                </summary>
+                <summary>District & University Cricket</summary>
                 <p>Representative and competitive cricket experience.</p>
               </details>
               <Actions ids={["career"]} />
@@ -136,6 +141,15 @@ export default function HomePage() {
                 their own abilities, rather than chase immediate results or
                 force pace.
               </p>
+              <ul className="items">
+                <li>Discipline</li>
+                <li>Focus</li>
+                <li>Respect</li>
+                <li>Strong Fundamentals</li>
+                <li>Purposeful practice</li>
+              </ul>
+            </div>
+            <div>
               <h3>Balance Cricket Academy — Later GETABAT Cricket Academy</h3>
               <p>
                 In April 2017, I co-founded Balance Cricket Academy, later
@@ -149,23 +163,22 @@ export default function HomePage() {
                 environment taught me what academy development requires beyond
                 coaching.
               </p>
-              <Link className="text" to="/coaching">
-                Explore Coaching & Mentoring
-              </Link>
-            </div>
-            <div className="facts">
-              <div>
-                <b>2017</b>Academy Co-founded
-              </div>
-              <div>
-                <b>~50</b>Students at Peak
-              </div>
-              <div>
-                ICC Coaching Foundation Certificate — completed 17 December
-                2026.
-              </div>
             </div>
           </div>
+          <div className="facts">
+            <div>
+              <b>2017</b>Academy Co-founded
+            </div>
+            <div>
+              <b>~50</b>Students at Peak
+            </div>
+            <div>
+              ICC Coaching Foundation Certificate — completed 17 December 2026.
+            </div>
+          </div>
+          <Link className="text" to="/coaching">
+            Explore Coaching & Mentoring
+          </Link>
         </div>
       </section>
       <section id="home-cricket-industry" className="tint">
@@ -271,10 +284,11 @@ export default function HomePage() {
                 management and practical technology solutions for cricket
                 organisations.
               </p>
-              <p>
-                ~15 Years of IT Experience; 3+ Years in Project Management &
-                Agile; Certified ScrumMaster (CSM).
-              </p>
+              <div className="metrics">
+                <div>~15 Years of IT Experience</div>
+                <div>3+ Years in Project Management & Agile</div>
+                <div>Certified ScrumMaster (CSM).</div>
+              </div>
             </div>
           </div>
           <h3>Professional capabilities</h3>
@@ -315,6 +329,7 @@ export default function HomePage() {
                 organisation exploring new opportunities, I would be happy to
                 hear from you.
               </p>
+              <Actions ids={["book", "email"]} />
               <p>
                 I offer personal cricket coaching in Ahmedabad and online
                 cricket mentoring for players across India and internationally.
@@ -335,24 +350,26 @@ export default function HomePage() {
             </div>
             <div>
               <h3>Areas of Opportunity</h3>
-              <p>
-                Cricket Coaching & Mentoring — Personal coaching, fast-bowling
-                development, batting fundamentals, video analysis and cricket
-                career guidance.
-              </p>
-              <p>
-                Academy Development — Training programme planning, academy
-                development and operational guidance.
-              </p>
-              <p>
-                Business Collaborations — Cricket equipment, sportswear, sports
-                technology and industry partnerships.
-              </p>
-              <p>
-                Professional Opportunities — Coaching, cricket operations,
-                sports management and international cricket industry
-                opportunities.
-              </p>
+              <div className="opportunities">
+                <p>
+                  <b>Cricket Coaching & Mentoring</b> — Personal coaching,
+                  fast-bowling development, batting fundamentals, video analysis
+                  and cricket career guidance.
+                </p>
+                <p>
+                  <b>Academy Development</b> — Training programme planning,
+                  academy development and operational guidance.
+                </p>
+                <p>
+                  <b>Business Collaborations</b> — Cricket equipment,
+                  sportswear, sports technology and industry partnerships.
+                </p>
+                <p>
+                  <b>Professional Opportunities</b> — Coaching, cricket
+                  operations, sports management and international cricket
+                  industry opportunities.
+                </p>
+              </div>
             </div>
           </div>
           <p>
@@ -368,7 +385,6 @@ export default function HomePage() {
             For children, enquiries should be made by a parent or guardian.
             Please do not include sensitive personal or medical information.
           </p>
-          <Actions ids={["book", "email"]} />
         </div>
       </section>
     </>
