@@ -171,6 +171,30 @@ html[data-theme="dark"] .brand {
   padding: 14px 0;
   border-top: 1px solid var(--line);
 }
+.availability dd {
+  color: var(--muted);
+  font-weight: 400;
+}
+.contact-band .grid > div:first-child > p:first-child {
+  margin-top: 0;
+}
+.enquiry-info {
+  margin-top: 24px;
+  padding: 16px;
+  border-radius: 8px;
+  background: #ffffff60;
+  display: grid;
+  gap: 12px 32px;
+}
+.enquiry-info p {
+  margin: 0;
+}
+.enquiry-info .appointment {
+  grid-column: 1 / -1;
+  max-width: none;
+  padding-block: 12px;
+  border-block: 1px solid var(--line);
+}
 .opportunities {
   display: grid;
   gap: 12px;
@@ -459,6 +483,9 @@ th:first-child {
   .venture {
     grid-template-columns: 39% 1fr;
   }
+  .enquiry-info {
+    grid-template-columns: repeat(2, 1fr);
+  }
   .contact-band .grid {
     align-items: start;
   }
@@ -596,6 +623,10 @@ dd {
 .closing p:first-child,
 .perspectives .copy-grid {
   margin-top: 0;
+}
+.perspectives .copy-grid {
+  align-content: start;
+  row-gap: 16px;
 }
 .closing {
   align-items: center;

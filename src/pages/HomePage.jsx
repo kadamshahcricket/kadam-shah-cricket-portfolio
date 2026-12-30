@@ -1,4 +1,4 @@
-import { Icon, Highlights } from "../components/Details";
+import { Icon, Highlights, Facts } from "../components/Details";
 import { Link } from "react-router";
 import Hero from "../sections/Hero";
 import Achievements from "../sections/Achievements";
@@ -104,18 +104,20 @@ export default function HomePage() {
               </div>
             ))}
           </div>
-          <Highlights
-            className="strip"
+          <Facts
+            className="highlights strip availability"
             items={[
               [
                 "calendar",
+                "Availability",
                 "Available by appointment across Ahmedabad (Sardar Patel Stadium), with online mentoring worldwide.",
               ],
-              ["people", "Individual, group and online formats;"],
-              ["message", "Gujarati, Hindi and English;"],
+              ["people", "Formats", "Individual, group and online"],
+              ["message", "Languages", "Gujarati, Hindi and English"],
               [
                 "ball",
-                "generally from around age 5–6 depending on readiness. Fees discussed during enquiry.",
+                "Age and fees",
+                "Generally from around age 5–6 depending on readiness. Fees discussed during enquiry.",
               ],
             ]}
           />
@@ -396,14 +398,6 @@ export default function HomePage() {
                 collaborations and professional opportunities within the cricket
                 industry.
               </p>
-              <p>
-                Location: Ahmedabad, Gujarat, India. In-person coaching across
-                Ahmedabad · Sardar Patel Stadium.
-              </p>
-              <p>
-                Online Mentoring: India & International. Individual video
-                sessions and practice-video feedback.
-              </p>
               <ContactDetails />
               <Social ids={[0, 3]} />
             </div>
@@ -431,19 +425,29 @@ export default function HomePage() {
               </div>
             </div>
           </div>
-          <p>
-            Coaching by appointment · Gujarati, Hindi and English · Children and
-            adults · Individual, group and online sessions.
-          </p>
-          <p>
-            For coaching enquiries, please share the player's age, current
-            playing level, areas they wish to improve and preference for
-            in-person or online sessions.
-          </p>
-          <p>
-            For children, enquiries should be made by a parent or guardian.
-            Please do not include sensitive personal or medical information.
-          </p>
+          <div className="enquiry-info">
+            <p>
+              Location: Ahmedabad, Gujarat, India. In-person coaching across
+              Ahmedabad · Sardar Patel Stadium.
+            </p>
+            <p>
+              Online Mentoring: India & International. Individual video sessions
+              and practice-video feedback.
+            </p>
+            <p className="appointment">
+              Coaching by appointment · Gujarati, Hindi and English · Children
+              and adults · Individual, group and online sessions.
+            </p>
+            <p>
+              For coaching enquiries, please share the player's age, current
+              playing level, areas they wish to improve and preference for
+              in-person or online sessions.
+            </p>
+            <p>
+              For children, enquiries should be made by a parent or guardian.
+              Please do not include sensitive personal or medical information.
+            </p>
+          </div>
         </div>
       </section>
     </>
