@@ -167,7 +167,7 @@ function Navbar() {
             fallbackHref="#it-experience"
             onClick={closeMenu}
           >
-            Leadership
+            IT &amp; Leadership
           </RouteLink>
           <RouteLink to="/contact" fallbackHref="#contact" onClick={closeMenu}>
             Contact

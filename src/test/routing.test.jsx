@@ -55,13 +55,11 @@ describe("portfolio routes", () => {
   it("renders the concise homepage previews with one shared layout", () => {
     const { container } = renderAtPath("/");
 
-    expect(screen.getByRole("heading", { name: "Kadam Shah" })).toBeTruthy();
     expect(
-      screen.getByRole("heading", {
-        name: "Former Cricketer · Cricket Coach & Mentor · Founder of KhelXI Sports",
-      }),
+      screen.getByRole("heading", { level: 1, name: "Kadam Shah." }),
     ).toBeTruthy();
-    expect(screen.getByText(/AHMEDABAD.*ONLINE CRICKET COACHING/)).toBeTruthy();
+    expect(screen.getByText("Cricket Coach & Mentor.")).toBeTruthy();
+    expect(screen.getByText("Ahmedabad · In-person & online")).toBeTruthy();
     const heroPhoto = screen.getByRole("img", {
       name: "Kadam Shah in cricket whites tossing a red cricket ball on a cricket ground.",
     });
@@ -72,36 +70,19 @@ describe("portfolio routes", () => {
     expect(heroPhoto.getAttribute("height")).toBe("1600");
     expect(heroPhoto.getAttribute("loading")).toBe("eager");
     expect(heroPhoto.getAttribute("fetchpriority")).toBe("high");
-    const heroHighlights = within(container).getByRole("list", {
-      name: "Career highlights",
-    });
-    expect(within(heroHighlights).getAllByRole("listitem")).toHaveLength(3);
+    expect(container.querySelectorAll(".homepage > section")).toHaveLength(8);
     expect(
-      within(heroHighlights).getByText("2002", { exact: true }),
-    ).toBeTruthy();
-    expect(
-      within(heroHighlights).getByText("Cricket Journey Began"),
-    ).toBeTruthy();
-    expect(
-      within(heroHighlights).getByText("2011", { exact: true }),
-    ).toBeTruthy();
-    expect(
-      within(heroHighlights).getByText("World Cup Net-Bowling"),
-    ).toBeTruthy();
-    expect(
-      within(heroHighlights).getByText("2017", { exact: true }),
-    ).toBeTruthy();
-    expect(within(heroHighlights).getByText("Academy Co-founded")).toBeTruthy();
-    for (const name of [
-      "Cricket Coaching & Mentoring Services",
+      screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent),
+    ).toEqual([
+      "What brings you here?",
       "My Cricket Journey",
       "Achievements & Recognition",
+      "Cricket Coaching & Mentoring",
       "Coaching Philosophy & Academy Experience",
-      "Cricket Industry & Entrepreneurship",
-      "Professional Journey & Leadership",
+      "Beyond the Cricket Field",
       "Let's Talk Cricket.",
-    ])
-      expect(screen.getByRole("heading", { name })).toBeTruthy();
+    ]);
+    expect(screen.getByText("KhelXI Sports · In development")).toBeTruthy();
     expect(container.querySelector(".career-timeline")).toBeNull();
     expect(container.querySelector(".achievements-grid")).toBeNull();
     expect(container.querySelectorAll(".navbar")).toHaveLength(1);
@@ -113,16 +94,33 @@ describe("portfolio routes", () => {
 
     for (const [name, href] of [
       ["My journey", "/about"],
-      ["Explore My Journey", "/playing-career"],
-      ["View Achievements", "/achievements"],
-      ["Explore Coaching & Mentoring", "/coaching"],
-      ["Explore My Cricket Ventures", "/cricket-industry"],
+      ["Explore My Playing Career", "/playing-career"],
+      ["Explore My Achievements", "/achievements"],
+      ["Explore All Coaching Services", "/coaching"],
+      ["Explore Cricket Ventures", "/cricket-industry"],
       ["Explore My Professional Journey", "/it-experience"],
       ["Contact", "/contact"],
     ]) {
       const matches = screen.getAllByRole("link", { name, exact: true });
       for (const link of matches) expect(link.getAttribute("href")).toBe(href);
     }
+  });
+  it("keeps the three visitor paths and both coaching enquiry templates", () => {
+    const { container } = renderAtPath("/");
+    expect(
+      [...container.querySelectorAll(".home-three a")].map((a) => a.pathname),
+    ).toEqual(["/coaching", "/playing-career", "/contact"]);
+    const bookings = screen.getAllByRole("link", {
+      name: /Book a Coaching Session/,
+    });
+    expect(bookings).toHaveLength(2);
+    expect(bookings[0].href).toBe(bookings[1].href);
+    expect(new URL(bookings[0].href).searchParams.get("text")).toContain(
+      "Preferred format (in-person/online):",
+    );
+    expect(screen.getByRole("link", { name: "Discover My Journey" }).hash).toBe(
+      "#journey",
+    );
   });
   it.each([
     ["/about", "About Kadam Shah"],

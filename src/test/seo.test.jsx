@@ -8,7 +8,7 @@ import { SITE_URL } from "../config/site";
 const routes = [
   [
     "/",
-    "Kadam Shah",
+    "Kadam Shah.",
     "Kadam Shah | Cricket Coach in Ahmedabad & Online Mentor",
     "Meet Kadam Shah, former competitive cricketer, cricket coach and mentor in Ahmedabad and founder of KhelXI Sports. Explore his career and hybrid coaching services.",
   ],

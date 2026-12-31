@@ -3,6 +3,9 @@ import { Link } from "react-router";
 const email = "mailto:kadamshahcric@gmail.com";
 const whatsapp = "https://wa.me/919510037787";
 const links = {
+  discover: ["Discover My Journey", "#journey"],
+  services: ["Explore All Coaching Services", "/coaching"],
+  recognition: ["Explore My Achievements", "/achievements"],
   book: [
     "Book a Coaching Session",
     whatsapp +

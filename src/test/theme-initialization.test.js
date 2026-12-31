@@ -80,15 +80,15 @@ describe("early theme initialization", () => {
     ).toBe("dark");
   });
 
-  it("falls back to the system preference for an invalid saved value", () => {
+  it("defaults to light for an invalid preference even on dark systems", () => {
     expect(
-      runInitializer({ systemPreference: "light", savedPreference: "sepia" }),
+      runInitializer({ systemPreference: "dark", savedPreference: "sepia" }),
     ).toBe("light");
   });
 
   it("falls back safely when localStorage reads fail", () => {
     expect(
-      runInitializer({ systemPreference: "light", storageReadFails: true }),
+      runInitializer({ systemPreference: "dark", storageReadFails: true }),
     ).toBe("light");
   });
 

@@ -1,43 +1,25 @@
 import { Actions } from "../components/Actions";
+
 export default function Hero() {
   return (
-    <div className="wrap" id="home-about">
-      <div className="hero">
-        <div className="intro">
-          <div className="label dot">
-            AHMEDABAD · IN-PERSON & ONLINE CRICKET COACHING
-          </div>
-          <h1 aria-label="Kadam Shah">
-            KADAM <span>SHAH.</span>
-          </h1>
-          <h2>
-            Former Cricketer · Cricket Coach & Mentor · Founder of KhelXI Sports
-          </h2>
+    <section id="home-about">
+      <div className="wrap home-split">
+        <div>
+          <b>Ahmedabad · In-person & online</b>
+          <h1>Kadam Shah.</h1>
+          <strong>Cricket Coach & Mentor.</strong>
           <p>
-            My cricket journey began in 2002 at Sardar Patel Stadium in
-            Ahmedabad. I played competitive cricket, was selected by the Gujarat
-            Cricket Association for 2011 ICC Cricket World Cup net-bowling
-            duties, and later co-founded a cricket academy. Today, I offer
-            personal cricket coaching in Ahmedabad and online mentoring across
-            India and internationally.
+            Helping cricketers develop strong fundamentals, confidence and a
+            better understanding of the game.
           </p>
-          <Actions ids={["book", "journey"]} />
+          <Actions ids={["book", "discover"]} />
+          <p className="credential">
+            Selected by GCA for 2011 ICC Cricket World Cup net-bowling duties.
+          </p>
         </div>
-        <PlayingPhoto />{" "}
+        <PlayingPhoto archive />
       </div>
-      <div role="list" aria-label="Career highlights" className="stats">
-        {[
-          ["2002", "Cricket Journey Began"],
-          ["2011", "World Cup Net-Bowling"],
-          ["2017", "Academy Co-founded"],
-        ].map(([y, t]) => (
-          <div role="listitem" key={y}>
-            <b>{y}</b>
-            {t}
-          </div>
-        ))}
-      </div>
-    </div>
+    </section>
   );
 }
 

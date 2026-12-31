@@ -111,7 +111,7 @@ export default function Achievements({ preview = false }) {
   );
 }
 
-export function AwardGallery({ preview = true }) {
+export function AwardGallery({ compact = false, preview = true }) {
   const [opened, show] = useState(false);
   const ref = useRef(),
     [index, set] = useState(0);
@@ -136,7 +136,11 @@ export function AwardGallery({ preview = true }) {
                 loading={preview ? "lazy" : "eager"}
                 width={i ? 960 : 2048}
                 height={i ? 640 : 1360}
-                sizes="(max-width:740px) 90vw, 48vw"
+                sizes={
+                  compact
+                    ? "(max-width:799px) 37vw, (max-width:1240px) 48vw, 588px"
+                    : "(max-width:740px) 90vw, 48vw"
+                }
                 srcSet={
                   i
                     ? "/images/ball-600.webp 600w, " + wickets + " 960w"
@@ -160,9 +164,10 @@ export function AwardGallery({ preview = true }) {
                 {i ? "Leading Wicket-Taker" : "Leading Run-Scorer"}
               </h3>
               <p className="presenter">
-                Presented by: {i ? "Narhari Amin" : "Narendra Modi"}.
+                Presented by{compact ? "" : ":"}{" "}
+                {i ? "Narhari Amin" : "Narendra Modi"}.
               </p>
-              {preview ? (
+              {compact ? null : preview ? (
                 <p>
                   {i
                     ? "Recognised for bowling performance during the 2012–13 season."
@@ -193,21 +198,23 @@ export function AwardGallery({ preview = true }) {
                   </p>
                 </>
               )}
-              <p className="source">Original award photograph.</p>
+              {!compact && <p className="source">Original award photograph.</p>}
             </figcaption>
           </figure>
         ))}
       </div>
-      <button
-        className="text"
-        onClick={() => {
-          set(2);
-          show(true);
-          ref.current.showModal();
-        }}
-      >
-        View cricket gallery · 3 photographs ↗
-      </button>
+      {!compact && (
+        <button
+          className="text"
+          onClick={() => {
+            set(2);
+            show(true);
+            ref.current.showModal();
+          }}
+        >
+          View cricket gallery · 3 photographs ↗
+        </button>
+      )}
       <dialog
         aria-label="Cricket photographs"
         ref={ref}

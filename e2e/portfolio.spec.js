@@ -4,7 +4,7 @@ import { SITE_URL } from "../src/config/site.js";
 const pages = [
   [
     "/",
-    "Kadam Shah",
+    "Kadam Shah.",
     "Kadam Shah | Cricket Coach in Ahmedabad & Online Mentor",
     "Meet Kadam Shah, former competitive cricketer, cricket coach and mentor in Ahmedabad and founder of KhelXI Sports. Explore his career and hybrid coaching services.",
   ],
@@ -209,42 +209,31 @@ test("homepage previews and Hero calls to action reach their pages", async ({
     )
     .toBe(true);
   await expect(
-    page.getByRole("heading", {
-      name: "Former Cricketer · Cricket Coach & Mentor · Founder of KhelXI Sports",
-    }),
+    page.getByText("Cricket Coach & Mentor.", { exact: true }),
   ).toBeVisible();
-  await expect(
-    page.getByText(/AHMEDABAD.*ONLINE CRICKET COACHING/),
-  ).toBeVisible();
-  const highlights = page.getByRole("list", { name: "Career highlights" });
-  await expect(highlights.getByRole("listitem")).toHaveCount(3);
-  await expect(highlights).toContainText("2002");
-  await expect(highlights).toContainText("Cricket Journey Began");
-  await expect(highlights).toContainText("2011");
-  await expect(highlights).toContainText("World Cup Net-Bowling");
-  await expect(highlights).toContainText("2017");
-  await expect(highlights).toContainText("Academy Co-founded");
-
+  await expect(page.locator(".homepage > section")).toHaveCount(8);
+  await page.getByRole("link", { name: "Discover My Journey" }).press("Enter");
+  await expect(page.locator("#journey h2")).toBeInViewport();
   const previewLinks = [
     ["My journey", "/about"],
-    ["Explore My Journey", "/playing-career"],
+    ["Explore My Playing Career", "/playing-career"],
     ["Awards", "/achievements"],
-    ["Explore Coaching & Mentoring", "/coaching"],
-    ["Explore My Cricket Ventures", "/cricket-industry"],
+    ["Explore All Coaching Services", "/coaching"],
+    ["Explore Cricket Ventures", "/cricket-industry"],
     ["Explore My Professional Journey", "/it-experience"],
     ["Contact", "/contact"],
   ];
 
   for (const [name, destination] of previewLinks) {
     const matches = page.getByRole("link", { name, exact: true });
-    await expect(matches).toHaveCount(
-      ["Contact", "Explore Coaching & Mentoring"].includes(name) ? 2 : 1,
-    );
+    await expect(matches).toHaveCount(name === "Contact" ? 2 : 1);
     for (const link of await matches.all())
       await expect(link).toHaveAttribute("href", destination);
   }
 
-  await page.getByRole("link", { name: "Explore My Journey" }).click();
+  await page
+    .getByRole("link", { name: "Explore My Playing Career", exact: true })
+    .click();
   await expect(page).toHaveURL(/\/playing-career$/);
   await expect(
     page.getByRole("heading", { name: "My Cricket Journey Since 2002" }),
@@ -339,11 +328,11 @@ test("Hero stays responsive across viewport sizes and themes", async ({
         )
         .toBe(true);
       await expect(
-        page.getByRole("link", { name: "Explore My Journey" }),
+        page.getByRole("link", { name: "Discover My Journey", exact: true }),
       ).toBeVisible();
       await expect(
         page
-          .locator(".hero")
+          .locator("#home-about")
           .getByRole("link", { name: /Book a Coaching Session/ }),
       ).toBeVisible();
 
@@ -352,10 +341,10 @@ test("Hero stays responsive across viewport sizes and themes", async ({
           .querySelector(".navbar")
           .getBoundingClientRect().bottom;
         const headingTop = document
-          .querySelector(".hero h1")
+          .querySelector("#home-about h1")
           .getBoundingClientRect().top;
         const heroContent = document
-          .querySelector(".intro")
+          .querySelector("#home-about .wrap > div")
           .getBoundingClientRect();
         const heroImage = document
           .querySelector(".photo img")
@@ -364,7 +353,7 @@ test("Hero stays responsive across viewport sizes and themes", async ({
           .querySelector(".actions")
           .getBoundingClientRect();
         const highlights = document
-          .querySelector(".stats")
+          .querySelector(".credential")
           .getBoundingClientRect();
         return {
           gap: Math.round(headingTop - navbarBottom),
@@ -378,11 +367,11 @@ test("Hero stays responsive across viewport sizes and themes", async ({
           actionsBottom: actions.bottom,
           highlightsTop: highlights.top,
           heroHeadingFits:
-            document.querySelector(".hero h1").scrollWidth <=
-            document.querySelector(".hero h1").clientWidth,
+            document.querySelector("#home-about h1").scrollWidth <=
+            document.querySelector("#home-about h1").clientWidth,
         };
       });
-      const spacingRange = width <= 740 ? [48, 80] : [68, 130];
+      const spacingRange = width < 800 ? [48, 90] : [48, 190];
 
       expect(
         layout.gap,
@@ -402,9 +391,9 @@ test("Hero stays responsive across viewport sizes and themes", async ({
       ).toBe(true);
       expect(
         layout.highlightsTop,
-        `${width}x${height} ${theme} highlights follow the image`,
-      ).toBeGreaterThanOrEqual(layout.imageBottom);
-      if (width <= 740) {
+        `${width}x${height} ${theme} credential follows the actions`,
+      ).toBeGreaterThanOrEqual(layout.actionsBottom);
+      if (width < 800) {
         expect(
           layout.imageTop,
           `${width}x${height} ${theme} image follows CTAs`,
@@ -542,10 +531,10 @@ test("mobile navigation opens, navigates, closes, and leaves theme control avail
   ).toBeVisible();
 });
 
-test("theme follows system preference initially and explicit choices persist after reload", async ({
+test("theme starts light on a dark system and explicit choices persist after reload", async ({
   page,
 }) => {
-  await page.emulateMedia({ colorScheme: "light" });
+  await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
 
@@ -673,7 +662,7 @@ test("Entrepreneurship stays on one line at mobile and desktop widths", async ({
   for (const width of [320, 360, 390, 430, 600, 601, 900, 901, 1440]) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto("/");
-    const previewHeading = page.locator("#home-cricket-industry h2");
+    const previewHeading = page.locator("#sportsgood h3");
     await expect(previewHeading).toBeVisible();
     const previewWordLayout = await getWordLayout(
       previewHeading,
@@ -728,15 +717,16 @@ test("keyboard timeline, gallery and reduced motion", async ({ page }) => {
       () => getComputedStyle(document.documentElement).scrollBehavior,
     ),
   ).toBe("auto");
+  await page.goto("/playing-career");
   for (const s of await page.locator("summary").all()) {
     await s.focus();
     await page.keyboard.press("Enter");
     await expect(s).toBeFocused();
     expect(await s.evaluate((el) => el.matches(":focus-visible"))).toBe(true);
   }
-  for (const b of await page
-    .locator("figure button,#home-achievements button.text")
-    .all()) {
+  await page.goto("/");
+  await expect(page.locator("figure button")).toHaveCount(2);
+  for (const b of await page.locator("figure button").all()) {
     await b.click();
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
