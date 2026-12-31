@@ -31,7 +31,7 @@ export default function Footer() {
           <button
             onClick={() => {
               window.scrollTo({ top: 0 });
-              document.getElementById("top").focus();
+              document.getElementById("top").focus({ preventScroll: true });
             }}
           >
             Back to top ↑

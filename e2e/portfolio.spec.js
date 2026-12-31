@@ -744,6 +744,32 @@ test("keyboard timeline, gallery and reduced motion", async ({ page }) => {
   await expect(page.locator("#top")).toBeFocused();
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
 });
+test.describe("Back to top with smooth scrolling", () => {
+  test.use({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    reducedMotion: "no-preference",
+  });
+
+  test("one tap reaches zero without sticky header focus interrupting the scroll", async ({
+    page,
+  }) => {
+    await page.goto("/#journey");
+    await expect(page.locator("#journey h2")).toBeInViewport();
+    const button = page.getByRole("button", { name: /Back to top/ });
+    await page.evaluate(() =>
+      window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }),
+    );
+    await expect(button).toBeInViewport();
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+
+    await button.tap();
+    await expect(page.locator("#top")).toBeFocused();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+    await expect(page).toHaveURL(/\/#journey$/);
+  });
+});
+
 test("WhatsApp and safe external links", async ({ page }) => {
   for (const [path] of pages) {
     await page.goto(path);
