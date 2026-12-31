@@ -107,7 +107,7 @@ describe("portfolio routes", () => {
       for (const link of matches) expect(link.getAttribute("href")).toBe(href);
     }
   });
-  it("keeps the three visitor paths and both coaching enquiry templates", () => {
+  it("keeps the three visitor paths and both coaching enquiry links", () => {
     const { container } = renderAtPath("/");
     expect(
       [...container.querySelectorAll(".home-three a")].map((a) => a.pathname),
@@ -117,8 +117,8 @@ describe("portfolio routes", () => {
     });
     expect(bookings).toHaveLength(2);
     expect(bookings[0].href).toBe(bookings[1].href);
-    expect(new URL(bookings[0].href).searchParams.get("text")).toContain(
-      "Preferred format (in-person/online):",
+    expect(new URL(bookings[0].href).searchParams.get("text")).toBe(
+      "Hello Kadam,\n\nI am interested in cricket coaching and would like to know more about your sessions and availability.",
     );
     expect(screen.getByRole("link", { name: "Discover My Journey" }).hash).toBe(
       "#journey",
@@ -594,7 +594,10 @@ it("preserves the footer destinations and accessible SVG controls", () => {
     "/achievements",
     "/coaching",
     "/contact#professional-opportunities",
-    "https://wa.me/919510037787",
+    "https://wa.me/919510037787?text=" +
+      encodeURIComponent(
+        "Hello Kadam,\n\nI came across your website and would like to connect with you.",
+      ),
     "mailto:kadamshahcric@gmail.com",
     "/contact",
   ]);

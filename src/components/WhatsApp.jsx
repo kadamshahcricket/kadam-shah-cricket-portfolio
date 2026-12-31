@@ -1,3 +1,4 @@
+import { whatsapp } from "../config/whatsapp";
 import { useEffect, useRef } from "react";
 export default function WhatsApp({ floating = false }) {
   const ref = useRef(null);
@@ -45,7 +46,7 @@ export default function WhatsApp({ floating = false }) {
       }
       target="_blank"
       rel="noopener noreferrer"
-      href="https://wa.me/919510037787?text=Hi%20Kadam%2C%20I%20came%20across%20your%20cricket%20portfolio%20and%20would%20like%20to%20connect%20with%20you."
+      href={whatsapp.general}
     >
       <svg
         width="26"

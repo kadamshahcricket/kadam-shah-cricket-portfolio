@@ -1,3 +1,4 @@
+import { Icon } from "../components/Details";
 import { Actions } from "../components/Actions";
 
 export default function Hero() {
@@ -5,12 +6,15 @@ export default function Hero() {
     <section id="home-about">
       <div className="wrap home-split">
         <div>
-          <b>Ahmedabad · In-person & online</b>
           <h1>Kadam Shah</h1>
           <strong>Cricket Coach & Mentor.</strong>
           <p>
             Helping cricketers develop strong fundamentals, confidence and a
             better understanding of the game.
+          </p>
+          <p className="hero-location">
+            <Icon name="pin" />
+            Ahmedabad · In-person &amp; online
           </p>
           <Actions ids={["book", "discover"]} />
           <p className="credential">

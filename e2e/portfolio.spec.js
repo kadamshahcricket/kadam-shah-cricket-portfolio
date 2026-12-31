@@ -371,7 +371,21 @@ test("Hero stays responsive across viewport sizes and themes", async ({
             document.querySelector("#home-about h1").clientWidth,
         };
       });
-      const spacingRange = width < 800 ? [48, 90] : [48, 190];
+      await expect(
+        page.locator(
+          "#home-about .home-split > div:first-child > :first-child",
+        ),
+      ).toHaveText("Kadam Shah");
+      await expect(
+        page.locator(
+          "#home-about h1 + strong + p + .hero-location:has(+ .actions)",
+        ),
+      ).toHaveText("Ahmedabad · In-person & online");
+      await expect(page.locator(".hero-location svg")).toHaveAttribute(
+        "aria-hidden",
+        "true",
+      );
+      const spacingRange = width < 800 ? [24, 90] : [24, 190];
 
       expect(
         layout.gap,
@@ -771,15 +785,36 @@ test.describe("Back to top with smooth scrolling", () => {
   });
 });
 
+const coachingMessage =
+  "Hello Kadam,\n\nI am interested in cricket coaching and would like to know more about your sessions and availability.";
+const businessMessage =
+  "Hello Kadam,\n\nI would like to discuss a potential collaboration in cricket and sports.";
+const generalMessage =
+  "Hello Kadam,\n\nI came across your website and would like to connect with you.";
+
 test("WhatsApp and safe external links", async ({ page }) => {
   for (const [path] of pages) {
     await page.goto(path);
     await expect(page.locator(".whatsapp")).toHaveCount(1);
-    for (const link of await page.locator(".whatsapp").all())
-      await expect(link).toHaveAttribute(
+    const expected = {
+      "/": [coachingMessage, coachingMessage, generalMessage],
+      "/coaching": [coachingMessage, coachingMessage, coachingMessage],
+      "/cricket-industry": [businessMessage, businessMessage],
+      "/contact": [generalMessage, coachingMessage, businessMessage],
+    };
+    const links = page.locator('a[href^="https://wa.me/"]');
+    const messages = [
+      ...(expected[path] || []),
+      generalMessage,
+      generalMessage,
+    ];
+    await expect(links).toHaveCount(messages.length);
+    for (const [i, message] of messages.entries()) {
+      await expect(links.nth(i)).toHaveAttribute(
         "href",
-        "https://wa.me/919510037787?text=Hi%20Kadam%2C%20I%20came%20across%20your%20cricket%20portfolio%20and%20would%20like%20to%20connect%20with%20you.",
+        "https://wa.me/919510037787?text=" + encodeURIComponent(message),
       );
+    }
     expect(
       await page
         .locator('a[href^="https:"]')
@@ -807,14 +842,8 @@ test("category messages, phone and keyboard FAQs", async ({ page }) => {
   }
   await expect(page.locator('a[href="tel:+919510037787"]')).toBeVisible();
   for (const [label, text] of [
-    [
-      "Book a Coaching Session",
-      "Hello Kadam,\n\nI would like to enquire about cricket coaching and mentoring.\n\nPlayer's age:\nCurrent playing level:\nAreas of improvement:\nPreferred format (in-person/online):\nLocation:\n\nPlease share further details about availability and sessions.",
-    ],
-    [
-      "Discuss a Collaboration",
-      "Hello Kadam,\n\nI would like to discuss a potential cricket industry collaboration.\n\nName:\nCompany or organisation:\nArea of collaboration:\nLocation:\nBrief requirements:\n\nLooking forward to connecting.",
-    ],
+    ["Book a Coaching Session", coachingMessage],
+    ["Discuss a Collaboration", businessMessage],
   ]) {
     const links = page.getByRole("link", { name: new RegExp(label) });
     await expect(links).toHaveCount(1);

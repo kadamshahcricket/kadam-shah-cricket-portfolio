@@ -1,5 +1,6 @@
 import { Link, NavLink } from "react-router";
-import { email, whatsapp } from "./Actions";
+import { whatsapp } from "../config/whatsapp";
+import { email } from "./Actions";
 import { Icon } from "./Details";
 import Social from "./Social";
 import WhatsApp from "./WhatsApp";
@@ -32,7 +33,7 @@ export default function Footer() {
               Professional Opportunities
             </Link>
             <a
-              href={whatsapp}
+              href={whatsapp.general}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="WhatsApp (opens in new tab)"

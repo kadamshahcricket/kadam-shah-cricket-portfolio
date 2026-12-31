@@ -1,27 +1,14 @@
+import { whatsapp } from "../config/whatsapp";
 import { Icon } from "./Details";
 import { Link } from "react-router";
 export const email = "mailto:kadamshahcric@gmail.com";
-export const whatsapp = "https://wa.me/919510037787";
+
 const links = {
   discover: ["Discover My Journey", "#journey"],
   services: ["Explore All Coaching Services", "/coaching"],
   recognition: ["Explore My Achievements", "/achievements"],
-  book: [
-    "Book a Coaching Session",
-    whatsapp +
-      "?text=" +
-      encodeURIComponent(
-        "Hello Kadam,\n\nI would like to enquire about cricket coaching and mentoring.\n\nPlayer's age:\nCurrent playing level:\nAreas of improvement:\nPreferred format (in-person/online):\nLocation:\n\nPlease share further details about availability and sessions.",
-      ).replaceAll("'", "%27"),
-  ],
-  business: [
-    "Discuss a Collaboration",
-    whatsapp +
-      "?text=" +
-      encodeURIComponent(
-        "Hello Kadam,\n\nI would like to discuss a potential cricket industry collaboration.\n\nName:\nCompany or organisation:\nArea of collaboration:\nLocation:\nBrief requirements:\n\nLooking forward to connecting.",
-      ),
-  ],
+  book: ["Book a Coaching Session", whatsapp.coaching],
+  business: ["Discuss a Collaboration", whatsapp.business],
   professional: [
     "Discuss Professional Opportunities",
     email + "?subject=Professional%20Opportunity",
@@ -41,7 +28,7 @@ const links = {
   visit: ["Visit KhelXI Sports", "https://khelxi.com/"],
   explore: ["Explore KhelXI Sports", "https://khelxi.com/"],
   linkedin: ["Connect on LinkedIn", "https://www.linkedin.com/in/kadamshahh/"],
-  message: ["Message on WhatsApp", whatsapp],
+  message: ["Message on WhatsApp", whatsapp.general],
 };
 export function Actions({ ids }) {
   return (
