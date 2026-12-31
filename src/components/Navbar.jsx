@@ -81,7 +81,7 @@ function Navbar() {
           className="navbar-logo word"
           onClick={closeMenu}
         >
-          KADAM <span>SHAH.</span>
+          KADAM <span>SHAH</span>
         </RouteLink>
 
         {/* Mobile Menu Button */}

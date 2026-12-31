@@ -159,10 +159,10 @@ export default function PlayingCareer() {
           </p>
           <div className="actions">
             <Link className="btn" to="#nets">
-              Inside the World Cup Nets
+              Inside the World Cup Nets <Icon name="arrowDown" />
             </Link>
             <Link className="btn second" to="#milestones">
-              Career milestones
+              Career milestones <Icon name="arrowDown" />
             </Link>
           </div>
         </div>

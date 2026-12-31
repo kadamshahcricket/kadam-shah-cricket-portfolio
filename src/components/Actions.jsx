@@ -1,7 +1,7 @@
 import { Icon } from "./Details";
 import { Link } from "react-router";
-const email = "mailto:kadamshahcric@gmail.com";
-const whatsapp = "https://wa.me/919510037787";
+export const email = "mailto:kadamshahcric@gmail.com";
+export const whatsapp = "https://wa.me/919510037787";
 const links = {
   discover: ["Discover My Journey", "#journey"],
   services: ["Explore All Coaching Services", "/coaching"],
@@ -52,7 +52,7 @@ export function Actions({ ids }) {
         if (url.startsWith("/"))
           return (
             <Link key={id} className={className} to={url}>
-              {text}
+              {text} <Icon name="arrowDiagonal" />
             </Link>
           );
         return (
@@ -68,7 +68,8 @@ export function Actions({ ids }) {
                 }
               : {})}
           >
-            {text}
+            {text}{" "}
+            <Icon name={id === "discover" ? "arrowDown" : "arrowDiagonal"} />
           </a>
         );
       })}

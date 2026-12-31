@@ -100,6 +100,7 @@ figure img {
   border-radius: 6px;
 }
 figure span {
+  display: flex;
   position: absolute;
   bottom: 12px;
   right: 12px;
@@ -260,9 +261,6 @@ main > .playing-career-section {
   background: #f7faf3;
   font-size: 15px;
   padding: 10px 12px;
-}
-.legacy .btn:after {
-  content: "↓" / "";
 }
 .legacy .second {
   background: transparent;

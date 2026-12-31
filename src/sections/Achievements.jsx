@@ -1,3 +1,4 @@
+import { Icon } from "../components/Details";
 import { Actions } from "../components/Actions";
 
 import { useRef, useState } from "react";
@@ -156,7 +157,9 @@ export function AwardGallery({ compact = false, preview = true }) {
                   (i ? "Narhari Amin" : "Narendra Modi")
                 }
               />
-              <span>⤢</span>
+              <span>
+                <Icon name="arrowExpand" />
+              </span>
             </button>
             <figcaption>
               <small>CBCA · {i ? "2012–13" : "2010–11"}</small>
@@ -212,7 +215,7 @@ export function AwardGallery({ compact = false, preview = true }) {
             ref.current.showModal();
           }}
         >
-          View cricket gallery · 3 photographs ↗
+          View cricket gallery · 3 photographs <Icon name="arrowDiagonal" />
         </button>
       )}
       <dialog
@@ -238,8 +241,12 @@ export function AwardGallery({ compact = false, preview = true }) {
           {captions[index] || "From the playing years · Kadam Shah"}
         </p>
         <div className="row">
-          <button onClick={() => move(-1)}>← Previous</button>
-          <button onClick={() => move(1)}>Next →</button>
+          <button onClick={() => move(-1)}>
+            <Icon name="arrowLeft" /> Previous
+          </button>
+          <button onClick={() => move(1)}>
+            Next <Icon name="arrowRight" />
+          </button>
         </div>
       </dialog>
     </>

@@ -6,7 +6,7 @@ export default function Hero() {
       <div className="wrap home-split">
         <div>
           <b>Ahmedabad · In-person & online</b>
-          <h1>Kadam Shah.</h1>
+          <h1>Kadam Shah</h1>
           <strong>Cricket Coach & Mentor.</strong>
           <p>
             Helping cricketers develop strong fundamentals, confidence and a

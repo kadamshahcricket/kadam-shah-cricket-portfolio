@@ -4,7 +4,7 @@ import { SITE_URL } from "../src/config/site.js";
 const pages = [
   [
     "/",
-    "Kadam Shah.",
+    "Kadam Shah",
     "Kadam Shah | Cricket Coach in Ahmedabad & Online Mentor",
     "Meet Kadam Shah, former competitive cricketer, cricket coach and mentor in Ahmedabad and founder of KhelXI Sports. Explore his career and hybrid coaching services.",
   ],
@@ -215,9 +215,9 @@ test("homepage previews and Hero calls to action reach their pages", async ({
   await page.getByRole("link", { name: "Discover My Journey" }).press("Enter");
   await expect(page.locator("#journey h2")).toBeInViewport();
   const previewLinks = [
-    ["My journey", "/about"],
+    ["About Me", "/about"],
     ["Explore My Playing Career", "/playing-career"],
-    ["Awards", "/achievements"],
+    ["Achievements", "/achievements"],
     ["Explore All Coaching Services", "/coaching"],
     ["Explore Cricket Ventures", "/cricket-industry"],
     ["Explore My Professional Journey", "/it-experience"],
@@ -226,7 +226,7 @@ test("homepage previews and Hero calls to action reach their pages", async ({
 
   for (const [name, destination] of previewLinks) {
     const matches = page.getByRole("link", { name, exact: true });
-    await expect(matches).toHaveCount(name === "Contact" ? 2 : 1);
+    await expect(matches).toHaveCount(1);
     for (const link of await matches.all())
       await expect(link).toHaveAttribute("href", destination);
   }
@@ -461,6 +461,7 @@ test("IT Experience and Contact routes fit mobile width and expose working conta
   await expect(
     page.getByRole("link", {
       name: "LinkedIn (opens in new tab)",
+      exact: true,
     }),
   ).toHaveAttribute("href", "https://www.linkedin.com/in/kadamshahh/");
   await expect
@@ -498,7 +499,7 @@ test("Navbar and Footer links navigate and indicate the active route", async ({
     footer.getByRole("link", { name: "Playing Career", exact: true }),
   ).toHaveAttribute("aria-current", "page");
 
-  await page.getByRole("link", { name: "KADAM SHAH." }).first().click();
+  await page.getByRole("link", { name: "KADAM SHAH" }).first().click();
   await expect(page).toHaveURL("/");
 });
 
@@ -896,3 +897,55 @@ test("Native archive and FAQs remain readable without scripts", async ({
   }
   await page.close();
 });
+
+for (const width of [320, 390, 1440]) {
+  test("shared footer at " + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/");
+    const footer = page.locator("footer");
+    const arrows = page.locator(
+      "#home-about .actions .direction, footer button .direction",
+    );
+    await expect(arrows).toHaveCount(3);
+    for (const arrow of await arrows.all()) {
+      await expect(arrow).toHaveAttribute("aria-hidden", "true");
+      expect(
+        await arrow.evaluate(
+          (el) =>
+            getComputedStyle(el).color ===
+            getComputedStyle(el.parentElement).color,
+        ),
+      ).toBe(true);
+    }
+    const boxes = await footer
+      .locator(".social a")
+      .evaluateAll((links) =>
+        links.map((a) => a.getBoundingClientRect().toJSON()),
+      );
+    expect(boxes).toHaveLength(4);
+    for (const box of boxes) {
+      expect(box.y).toBe(boxes[0].y);
+      expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
+    }
+    expect(
+      await footer.evaluate((el) => el.scrollWidth <= el.clientWidth),
+    ).toBe(true);
+    await footer.getByText("Professional Opportunities").click();
+    await expect(page.locator("#professional-opportunities")).toBeInViewport();
+    await expect(page).toHaveURL(/contact#professional-opportunities$/);
+    if (width === 320) {
+      await page.evaluate(() => {
+        document.documentElement.style.fontSize = "200%";
+      });
+      const [explore, connect] = await footer
+        .locator("nav")
+        .evaluateAll((items) =>
+          items.map((item) => item.getBoundingClientRect().toJSON()),
+        );
+      expect(connect.top).toBeGreaterThanOrEqual(explore.bottom);
+      expect(
+        await footer.evaluate((el) => el.scrollWidth <= el.clientWidth),
+      ).toBe(true);
+    }
+  });
+}

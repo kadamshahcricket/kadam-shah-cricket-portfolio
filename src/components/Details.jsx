@@ -1,4 +1,10 @@
 const paths = {
+  arrowDiagonal: "M5 19 19 5M6 5h13v13",
+  arrowDown: "M12 3v18m-8-8 8 8 8-8",
+  arrowUp: "M12 21V3m-8 8 8-8 8 8",
+  arrowRight: "M3 12h18m-8-8 8 8-8 8",
+  arrowLeft: "M21 12H3m8-8-8 8 8 8",
+  arrowExpand: "M4 20 20 4M12 4h8v8M4 12v8h8",
   people:
     "M15 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M12 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M16 4a3 3 0 0 1 0 6m2 4q4 1 4 6",
   target: "M21 12a9 9 0 1 1-9-9m5 9a5 5 0 1 1-5-5m0 5 9-9m-4 0v4h4",
@@ -30,7 +36,7 @@ const paths = {
 export function Icon({ name }) {
   return (
     <svg
-      className="symbol"
+      className={name.startsWith("arrow") ? "direction" : "symbol"}
       aria-hidden="true"
       viewBox="0 0 24 24"
       width="22"

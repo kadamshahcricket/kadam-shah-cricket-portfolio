@@ -1,3 +1,4 @@
+import { Icon } from "./Details";
 const links = [
   "https://www.linkedin.com/in/kadamshahh/",
   "https://www.facebook.com/kadamshah24",
@@ -20,14 +21,18 @@ const names = [
   "Facebook",
   "KhelXI Sports",
 ];
-export default function Social({ ids, descriptions }) {
+export default function Social({ ids, descriptions, iconsOnly = false }) {
   return (
     <div className={descriptions ? "profiles" : "social"}>
       {ids.map((i) => {
         const link = (
           <a
             aria-describedby={descriptions ? "purpose-" + i : undefined}
-            aria-label={names[i] + " (opens in new tab)"}
+            aria-label={
+              (iconsOnly ? "Kadam Shah on " : "") +
+              names[i] +
+              " (opens in new tab)"
+            }
             key={i}
             href={links[i]}
             target="_blank"
@@ -63,8 +68,8 @@ export default function Social({ ids, descriptions }) {
                 />
               )}
             </svg>
-            {names[i]}
-            {descriptions && <span aria-hidden="true">↗</span>}
+            {!iconsOnly && names[i]}
+            {descriptions && <Icon name="arrowDiagonal" />}
           </a>
         );
         return descriptions ? (

@@ -55,11 +55,11 @@
   margin-top: -8px;
 }
 .homepage b,
-.homepage svg,
+.homepage svg:not(.direction),
 .homepage a:not(.btn) {
   color: var(--accent);
 }
-.homepage svg {
+.homepage svg:not(.direction) {
   width: 24px;
   height: 24px;
   flex: none;
@@ -93,9 +93,6 @@
   padding: 0;
   background: transparent;
   color: var(--muted);
-}
-.homepage .btn[href="#journey"]::after {
-  content: "↓" / "";
 }
 .homepage #academy .home-split > :first-child > h3 {
   color: var(--accent);
@@ -135,9 +132,9 @@
   font-weight: 400;
   line-height: 1.45;
 }
-.home-three span {
+.home-three .direction {
   margin-left: auto;
-  font-size: 22px;
+  align-self: center;
 }
 .homepage .nets,
 .academy-note {
@@ -302,7 +299,7 @@
     position: relative;
     padding-bottom: 0;
   }
-  .home-three span {
+  .home-three .direction {
     position: absolute;
     right: 0;
     top: 10px;

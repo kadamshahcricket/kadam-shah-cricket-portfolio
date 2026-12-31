@@ -36,8 +36,9 @@ for (const path of paths) {
     if (href.startsWith("/"))
       assert.ok(paths.includes(href.split("#")[0]), href);
     if (href.includes("#")) {
-      const destination = href.startsWith("/#")
-        ? readFileSync("dist/index.html", "utf8")
+      const [route] = href.split("#");
+      const destination = route.startsWith("/")
+        ? readFileSync("dist/" + (route.slice(1) || "index") + ".html", "utf8")
         : html;
       assert.ok(destination.includes('id="' + href.split("#")[1] + '"'), href);
     }

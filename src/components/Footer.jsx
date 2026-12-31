@@ -1,40 +1,57 @@
 import { Link, NavLink } from "react-router";
-import Social from "../components/Social";
+import { email, whatsapp } from "./Actions";
+import { Icon } from "./Details";
+import Social from "./Social";
 import WhatsApp from "./WhatsApp";
+
 const year = new Date().getFullYear();
+
 export default function Footer() {
   return (
     <footer className="footer">
       <div className="wrap">
-        <div className="row">
-          <div>
+        <div className="footer-columns">
+          <div className="footer-identity">
             <Link className="word" to="/">
-              KADAM <span>SHAH.</span>
+              KADAM <span>SHAH</span>
             </Link>
-            <p>
-              Former Cricketer · Cricket Coach & Mentor · Founder of KhelXI
-              Sports
-            </p>
+            <p>Cricket Coach &amp; Mentor</p>
+            <p>Ahmedabad, India</p>
+            <Social ids={[0, 3, 1, 4]} iconsOnly />
           </div>
-          <div className="foot">
+          <nav aria-label="Explore">
+            <h2>Explore</h2>
+            <NavLink to="/about">About Me</NavLink>
             <NavLink to="/playing-career">Playing Career</NavLink>
-            <Link to="/about">My journey</Link>
-            <Link to="/achievements">Awards</Link>
-            <Link to="/cricket-industry">KhelXI Sports</Link>
-            <Link to="/#sportsgood">Sportsgood</Link>
-            <Link to="/contact">Contact</Link>
-          </div>
+            <NavLink to="/achievements">Achievements</NavLink>
+            <NavLink to="/coaching">Coaching &amp; Mentoring</NavLink>
+          </nav>
+          <nav aria-label="Connect">
+            <h2>Connect</h2>
+            <Link to="/contact#professional-opportunities">
+              Professional Opportunities
+            </Link>
+            <a
+              href={whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp (opens in new tab)"
+            >
+              WhatsApp
+            </a>
+            <a href={email}>Email</a>
+            <NavLink to="/contact">Contact Me</NavLink>
+          </nav>
         </div>
-        <div className="row">
+        <div className="row footer-bottom">
           <small>© {year} Kadam Shah</small>
-          <Social ids={[1, 2, 3, 4]} />
           <button
             onClick={() => {
               window.scrollTo({ top: 0 });
               document.getElementById("top").focus({ preventScroll: true });
             }}
           >
-            Back to top ↑
+            Back to top <Icon name="arrowUp" />
           </button>
         </div>
       </div>

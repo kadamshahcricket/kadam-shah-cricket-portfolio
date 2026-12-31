@@ -67,7 +67,11 @@ export default function Contact() {
               <Actions ids={["business"]} />
             </div>
           </article>
-          <article className="contact-opportunity">
+          <article
+            className="contact-opportunity"
+            id="professional-opportunities"
+            tabIndex={-1}
+          >
             <div>
               <h3 className="with-icon">
                 <Icon name="case" />

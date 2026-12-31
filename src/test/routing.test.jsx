@@ -56,7 +56,7 @@ describe("portfolio routes", () => {
     const { container } = renderAtPath("/");
 
     expect(
-      screen.getByRole("heading", { level: 1, name: "Kadam Shah." }),
+      screen.getByRole("heading", { level: 1, name: "Kadam Shah" }),
     ).toBeTruthy();
     expect(screen.getByText("Cricket Coach & Mentor.")).toBeTruthy();
     expect(screen.getByText("Ahmedabad · In-person & online")).toBeTruthy();
@@ -72,7 +72,9 @@ describe("portfolio routes", () => {
     expect(heroPhoto.getAttribute("fetchpriority")).toBe("high");
     expect(container.querySelectorAll(".homepage > section")).toHaveLength(8);
     expect(
-      screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent),
+      within(screen.getByRole("main"))
+        .getAllByRole("heading", { level: 2 })
+        .map((h) => h.textContent),
     ).toEqual([
       "What brings you here?",
       "My Cricket Journey",
@@ -93,7 +95,7 @@ describe("portfolio routes", () => {
     renderAtPath("/");
 
     for (const [name, href] of [
-      ["My journey", "/about"],
+      ["About Me", "/about"],
       ["Explore My Playing Career", "/playing-career"],
       ["Explore My Achievements", "/achievements"],
       ["Explore All Coaching Services", "/coaching"],
@@ -568,4 +570,40 @@ describe("portfolio routes", () => {
     expect(document.activeElement).toBe(hashLink);
     expect(scrollTo).not.toHaveBeenCalled();
   });
+});
+
+it("preserves the footer destinations and accessible SVG controls", () => {
+  renderAtPath("/");
+  const footer = screen.getByRole("contentinfo");
+  const scope = within(footer);
+  for (const name of ["Explore", "Connect"]) {
+    expect(scope.getByRole("navigation", { name })).toBeTruthy();
+  }
+  expect(
+    within(footer.querySelector(".footer-columns"))
+      .getAllByRole("link")
+      .map((a) => a.getAttribute("href")),
+  ).toEqual([
+    "/",
+    "https://www.linkedin.com/in/kadamshahh/",
+    "https://www.instagram.com/kadam_shah/",
+    "https://www.facebook.com/kadamshah24",
+    "https://www.youtube.com/@kadamshah",
+    "/about",
+    "/playing-career",
+    "/achievements",
+    "/coaching",
+    "/contact#professional-opportunities",
+    "https://wa.me/919510037787",
+    "mailto:kadamshahcric@gmail.com",
+    "/contact",
+  ]);
+  for (const platform of ["LinkedIn", "Instagram", "Facebook", "YouTube"]) {
+    const link = scope.getByRole("link", { name: new RegExp(platform) });
+    expect(link.querySelector("svg")).toHaveProperty("ariaHidden", "true");
+  }
+  expect(
+    scope.getByRole("button", { name: "Back to top" }).querySelector("svg"),
+  ).toHaveProperty("ariaHidden", "true");
+  expect(footer.querySelector(".word").textContent).toBe("KADAM SHAH");
 });

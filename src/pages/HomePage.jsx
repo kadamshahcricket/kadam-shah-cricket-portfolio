@@ -235,7 +235,7 @@ export default function HomePage() {
                   <h3>{title}</h3>
                   <p>{detail}</p>
                 </div>
-                <span aria-hidden="true">→</span>
+                <Icon name="arrowRight" />
               </Link>
             ))}
           </div>
