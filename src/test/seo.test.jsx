@@ -1,8 +1,9 @@
 import { schema, sharePath } from "../config/pages";
-import { render, screen, waitFor } from "@testing-library/react";
-import { MemoryRouter } from "react-router";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { Link, MemoryRouter } from "react-router";
 import { describe, expect, it } from "vitest";
 import App from "../App.jsx";
+import PageMetadata from "../components/PageMetadata.jsx";
 import { SITE_URL } from "../config/site";
 
 const routes = [
@@ -56,6 +57,23 @@ const routes = [
   ],
 ];
 
+function expectSocialImages(path, title) {
+  for (const [attribute, key] of [
+    ["property", "og:image"],
+    ["name", "twitter:image"],
+  ]) {
+    for (const [tag, value] of [
+      [key, SITE_URL + sharePath(path)],
+      [key + ":alt", title],
+    ]) {
+      const matches = document.head.querySelectorAll(
+        `meta[${attribute}="${tag}"]`,
+      );
+      expect([...matches].map((node) => node.content)).toEqual([value]);
+    }
+  }
+}
+
 describe("search metadata and page semantics", () => {
   it.each(routes)(
     "sets a unique title, description and canonical URL for %s",
@@ -74,6 +92,7 @@ describe("search metadata and page semantics", () => {
         }),
       ).toBeTruthy();
       await waitFor(() => expect(document.title).toBe(title));
+      expectSocialImages(path, title);
       expect(document.querySelector('meta[name="description"]')?.content).toBe(
         description,
       );
@@ -85,6 +104,26 @@ describe("search metadata and page semantics", () => {
       );
     },
   );
+
+  it("updates the original social image tags in place across repeated visits", () => {
+    const tags = () => [...document.head.querySelectorAll("meta")];
+    render(
+      <MemoryRouter initialEntries={["/"]}>
+        <PageMetadata />
+        <Link to="/about">Test About</Link>
+        <Link to="/">Test Home</Link>
+      </MemoryRouter>,
+    );
+    const original = tags();
+    for (const [path, , title] of [routes[1], routes[0], routes[1]]) {
+      fireEvent.click(
+        screen.getByText(path === "/" ? "Test Home" : "Test About"),
+      );
+      expectSocialImages(path, title);
+      expect(tags()).toHaveLength(original.length);
+      tags().forEach((tag, index) => expect(tag).toBe(original[index]));
+    }
+  });
 
   it("marks unknown routes as noindex and removes the homepage canonical", async () => {
     render(

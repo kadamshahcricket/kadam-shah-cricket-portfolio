@@ -44,7 +44,8 @@ function PageMetadata() {
           key,
           SITE_URL + sharePath(pagePath),
         );
-        setMeta("meta[" + attr + '="' + key + ':alt"]', attr, key, page.title);
+        const altKey = key + ":alt";
+        setMeta(`meta[${attr}="${altKey}"]`, attr, altKey, page.title);
       }
     }
     setMeta(
